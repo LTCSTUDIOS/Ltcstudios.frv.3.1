@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   PageHero,
   SectionHeading,
@@ -98,6 +99,12 @@ export default function TomALaProdPage() {
         </div>
       </section>
 
+      <section className="content-section" aria-labelledby="studio-portal-title">
+        <p className="eyebrow">Votre parcours studio</p>
+        <h2 id="studio-portal-title">Préparer et suivre vos sessions</h2>
+        <p>Découvrez le futur espace studio. En attendant son ouverture, préparez votre demande directement ci-dessous.</p>
+        <Link className="button button--ink" href="/espace-studio">Découvrir l’espace studio</Link>
+      </section>
       <ProjectBrief brand="studio" />
     </>
   );
