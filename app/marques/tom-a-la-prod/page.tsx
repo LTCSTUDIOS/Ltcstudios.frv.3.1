@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import {
   PageHero,
   SectionHeading,
-  TextLink,
 } from "../../components/Elements";
-import { site } from "../../data/site";
+import StudioBrief from "./StudioBrief";
 
 export const metadata: Metadata = {
   title: "Tom à la Prod",
@@ -41,9 +40,7 @@ export default function TomALaProdPage() {
           </p>
           <a
             className="button button--ink"
-            href={`mailto:${site.email}?subject=${encodeURIComponent(
-              "Session studio — Tom à la Prod",
-            )}`}
+            href="#brief"
           >
             Présenter un morceau
             <span aria-hidden="true">↗</span>
@@ -101,18 +98,7 @@ export default function TomALaProdPage() {
         </div>
       </section>
 
-      <section className="process-note content-section">
-        <p className="eyebrow">Avant de commencer</p>
-        <div>
-          <h2>Le bon service dépend du bon diagnostic.</h2>
-          <p>
-            Envoyez une écoute, les pistes disponibles, les références utiles
-            et votre échéance. Le périmètre, les livrables et le devis sont
-            définis avant le démarrage.
-          </p>
-          <TextLink href="/contact">Préparer la demande</TextLink>
-        </div>
-      </section>
+      <StudioBrief />
     </>
   );
 }

@@ -1,0 +1,26 @@
+.brief {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: clamp(2rem, 7vw, 8rem);
+  scroll-margin-top: 6rem;
+}
+.brief h2 { font: 500 clamp(2.6rem, 5vw, 5rem)/1.02 var(--font-serif); margin: 1rem 0 1.5rem; }
+.brief p { max-width: 46ch; }
+.email { text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.form, .form label { display: grid; gap: .5rem; }
+.form { gap: 1.2rem; }
+.form label { font-weight: 600; }
+.form input, .form select, .form textarea {
+  width: 100%; min-width: 0; border: 1px solid var(--olive); border-radius: 0;
+  background: var(--paper-soft); color: var(--ink); padding: .85rem; font-weight: 400;
+}
+.form textarea { resize: vertical; }
+.form button, .actions button { cursor: pointer; }
+.form button { justify-self: start; }
+.form small { font-size: .9rem; }
+.status { margin: .8rem 0; }
+.review { padding: 1.4rem; background: var(--paper-deep); border-top: 3px solid var(--ink); }
+.message { white-space: pre-wrap; overflow-wrap: anywhere; }
+.actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+.actions button { background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: .7rem 1rem; }
+@media (max-width: 720px) { .brief { grid-template-columns: minmax(0, 1fr); } }
