@@ -1,12 +1,13 @@
+import MusicHero from "../../components/MusicHero";
+import ProjectBrief from "../../components/ProjectBrief";
 import type { Metadata } from "next";
 import {
-  PageHero,
   PlatformList,
   ProjectCoverImage,
   SectionHeading,
   TextLink,
 } from "../../components/Elements";
-import { platformLinks, projects, site } from "../../data/site";
+import { platformLinks, projects } from "../../data/site";
 
 export const metadata: Metadata = {
   title: "WOLFIBEAT",
@@ -20,14 +21,16 @@ export default function WolfibeatPage() {
     (project) => project.title === ".wav | volume.1",
   );
 
+  const shop = platformLinks.wolfibeat.find(link => link.label === "BeatStars");
+
   return (
     <>
-      <PageHero
-        index="02"
-        eyebrow="Production musicale"
-        title="WOLFIBEAT"
-        introduction="Des compositions originales bâties autour de mélodies fortes, d’espaces nocturnes et de rythmiques capables de porter une voix."
-      />
+      <MusicHero name="WOLFIBEAT" role="Beatmaker · LTC Studios"
+        introduction="Pianos mélancoliques, cordes et drums trap. Choisissez une instru pour poser votre voix, ou partons de votre maquette pour en composer une."
+        cover={catalogue?.cover} caption={catalogue && catalogue.title + " · Archive inédite"}>
+        {shop && <a className="button button--paper" href={shop.href}>Explorer les instrus sur BeatStars</a>}
+        <a href="#brief">Demander une prod</a>
+      </MusicHero>
 
       <section className="brand-manifesto content-section">
         <div className="brand-manifesto__title">
@@ -81,16 +84,10 @@ export default function WolfibeatPage() {
             </p>
           </article>
         </div>
-        <a
-          className="button button--paper"
-          href={`mailto:${site.email}?subject=${encodeURIComponent(
-            "Production ou licence WOLFIBEAT",
-          )}`}
-        >
-          Demander une production
-          <span aria-hidden="true">↗</span>
-        </a>
+        <a className="button button--paper" href="#brief">Décrire mon projet</a>
       </section>
+
+      <ProjectBrief brand="wolfibeat" />
 
       {catalogue ? (
         <section className="featured-record featured-record--visual content-section">

@@ -22,17 +22,23 @@ const contactReasons = [
     title: "Production WOLFIBEAT",
     description:
       "Demander une licence, une adaptation ou une composition sur mesure.",
-    subject: "Production ou licence — WOLFIBEAT",
+    href: "/marques/wolfibeat#brief",
   },
   {
     index: "03",
     title: "Studio & mixage",
     description:
       "Organiser une prise de son, un mixage, un mastering ou un diagnostic.",
-    subject: "Studio, mixage ou mastering — Tom à la Prod",
+    href: "/marques/tom-a-la-prod#brief",
   },
   {
     index: "04",
+    title: "Inviter SeaKlone",
+    description: "Proposer un featuring, une session live ou une interview.",
+    href: "/marques/seaklone#brief",
+  },
+  {
+    index: "05",
     title: "Partenariat",
     description:
       "Échanger autour d’un catalogue, d’une œuvre, d’un média ou d’une collaboration.",
@@ -59,11 +65,9 @@ export default function ContactPage() {
               <p>{reason.description}</p>
             </div>
             <a
-              href={`mailto:${site.email}?subject=${encodeURIComponent(
-                reason.subject,
-              )}`}
+              href={reason.href ?? `mailto:${site.email}?subject=${encodeURIComponent(reason.subject ?? "")}`}
             >
-              Écrire
+              {reason.href ? "Préparer ma demande" : "Écrire"}
               <span aria-hidden="true">↗</span>
             </a>
           </article>

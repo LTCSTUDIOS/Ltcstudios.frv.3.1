@@ -80,13 +80,13 @@ export default function Home() {
         {brands.slice(1).map((brand) => (
           <Link key={brand.href} href={brand.href}>
             <span className="universe-index__meta">
-              <small>Univers</small>
+              <small>{brand.role}</small>
               <small>{brand.index}</small>
             </span>
             <strong>{brand.name}</strong>
             <span className="universe-index__footer">
-              <small>FR</small>
-              <span aria-hidden="true">○</span>
+              <small>{brand.cta}</small>
+
             </span>
           </Link>
         ))}

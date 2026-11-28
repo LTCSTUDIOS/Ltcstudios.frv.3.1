@@ -1,6 +1,7 @@
+import MusicHero from "../../components/MusicHero";
+import ProjectBrief from "../../components/ProjectBrief";
 import type { Metadata } from "next";
 import {
-  PageHero,
   PlatformList,
   ProjectCoverImage,
   SectionHeading,
@@ -20,41 +21,24 @@ export default function SeaKlonePage() {
     (project) => project.owner === "SeaKlone",
   );
 
+  const latest = seakloneProjects.find(project => project.isLatestRelease);
+  const listen = latest?.links.find(link => link.label === "Écouter le projet");
+
   return (
     <>
-      <PageHero
-        index="01"
-        eyebrow="Projet artistique"
-        title="SeaKlone"
-        introduction="Un rap introspectif, émotionnel et cinématique. SeaKlone transforme les périodes de rupture, les contradictions et la recherche de sens en œuvres directes, nocturnes et durables."
-      />
+      <MusicHero name="SeaKlone" role="Artiste · LTC Studios"
+        introduction="Du rap français où le piano, les silences et la voix portent des textes sur le manque et les liens qui restent."
+        cover={latest?.cover} caption={latest?.title}>
+        {listen && <a className="button button--paper" href={listen.href}>Écouter {latest?.title}</a>}
+        <a href="#discographie">Discographie</a>
+        <a href="#brief">Proposer une collaboration</a>
+      </MusicHero>
 
-      <section className="brand-manifesto content-section">
-        <div className="brand-manifesto__title">
-          <p className="eyebrow">Univers 01</p>
-          <h2>Dire vrai, même quand la forme tremble.</h2>
-        </div>
-        <div className="brand-manifesto__body">
-          <p>
-            SeaKlone est le projet artistique porté par Tom Loup. Il constitue
-            le laboratoire créatif de LTC Studios : un espace où l’écriture,
-            l’interprétation, le son et l’image se développent ensemble.
-          </p>
-          <p>
-            La direction ne cherche pas à courir après chaque tendance. Elle
-            construit un catalogue cohérent autour d’une voix, d’une
-            sensibilité et de thèmes qui peuvent encore résonner plusieurs
-            années après leur sortie.
-          </p>
-          <PlatformList links={platformLinks.seaklone} />
-        </div>
-      </section>
-
-      <section className="projects-section content-section content-section--ink">
+      <section id="discographie" className="projects-section content-section content-section--ink">
         <SectionHeading
           light
           eyebrow="Sélection 2026"
-          title="Les derniers chapitres."
+          title="Discographie."
         />
         <div className="project-grid project-grid--dark">
           {seakloneProjects.map((project) => (
@@ -115,6 +99,29 @@ export default function SeaKlonePage() {
           <span aria-hidden="true">↗</span>
         </a>
       </section>
+
+      <section className="brand-manifesto content-section">
+        <div className="brand-manifesto__title">
+          <p className="eyebrow">Univers 01</p>
+          <h2>Dire vrai, même quand la forme tremble.</h2>
+        </div>
+        <div className="brand-manifesto__body">
+          <p>
+            SeaKlone est le projet artistique porté par Tom Loup. Il constitue
+            le laboratoire créatif de LTC Studios : un espace où l’écriture,
+            l’interprétation, le son et l’image se développent ensemble.
+          </p>
+          <p>
+            La direction ne cherche pas à courir après chaque tendance. Elle
+            construit un catalogue cohérent autour d’une voix, d’une
+            sensibilité et de thèmes qui peuvent encore résonner plusieurs
+            années après leur sortie.
+          </p>
+          <PlatformList links={platformLinks.seaklone} />
+        </div>
+      </section>
+
+      <ProjectBrief brand="seaklone" />
 
       <section className="next-panel content-section">
         <p className="eyebrow">Prochaine entrée</p>

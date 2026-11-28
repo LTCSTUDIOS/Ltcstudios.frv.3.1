@@ -34,7 +34,7 @@ export const brands = [
     description:
       "Un rap introspectif, mélancolique et cinématique porté par Tom Loup — laboratoire créatif et vitrine artistique de la maison.",
     href: "/marques/seaklone",
-    cta: "Entrer dans l’univers",
+    cta: "Écouter les EP",
   },
   {
     index: "02",
@@ -43,7 +43,7 @@ export const brands = [
     description:
       "Des productions originales, émotionnelles et mélodiques, pensées pour les artistes et développées comme un catalogue à long terme.",
     href: "/marques/wolfibeat",
-    cta: "Explorer les productions",
+    cta: "Trouver une instru",
   },
   {
     index: "03",
@@ -52,7 +52,7 @@ export const brands = [
     description:
       "Enregistrement, réalisation artistique, mixage et mastering au service d’une intention claire et d’un son qui tient dans le temps.",
     href: "/marques/tom-a-la-prod",
-    cta: "Voir l’accompagnement",
+    cta: "Préparer une session",
   },
 ];
 

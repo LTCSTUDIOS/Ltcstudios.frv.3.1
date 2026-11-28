@@ -3,7 +3,7 @@ import {
   PageHero,
   SectionHeading,
 } from "../../components/Elements";
-import StudioBrief from "./StudioBrief";
+import ProjectBrief from "../../components/ProjectBrief";
 
 export const metadata: Metadata = {
   title: "Tom à la Prod",
@@ -98,7 +98,7 @@ export default function TomALaProdPage() {
         </div>
       </section>
 
-      <StudioBrief />
+      <ProjectBrief brand="studio" />
     </>
   );
 }

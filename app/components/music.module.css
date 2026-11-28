@@ -1,0 +1,18 @@
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: center; gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(3rem, 6vw, 7rem) max(var(--page-padding), calc((100vw - var(--content-width)) / 2 + var(--page-padding)));
+  background: var(--ink); color: var(--paper);
+}
+.copy h1 { font: 480 clamp(3.1rem, 7.4vw, 8rem)/1 var(--font-serif); letter-spacing: -.065em; margin: 1.2rem 0; }
+.intro { font-size: clamp(1.05rem, 1.7vw, 1.45rem); max-width: 39ch; }
+.actions { display: flex; gap: 1rem 1.6rem; flex-wrap: wrap; align-items: center; margin-top: 2rem; }
+.actions a:not([class]) { text-decoration: underline; text-underline-offset: .3em; }
+.art { margin: 0; max-width: 33rem; width: 100%; }
+.art img { border: 1px solid var(--line-light); width: 100%; }
+.art figcaption { padding-top: .6rem; color: var(--paper); font-size: .9rem; }
+@media(max-width: 700px) {
+  .hero { grid-template-columns: minmax(0,1fr); }
+  .art { width: min(100%, 24rem); }
+  .copy h1 { font-size: clamp(3.1rem, 11vw, 5rem); }
+}
