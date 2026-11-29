@@ -13,6 +13,8 @@ const routes = [
   "/services",
   "/projets",
   "/contact",
+  "/projets/vide",
+  "/residences",
   "/mentions-legales",
   "/confidentialite",
 ];
@@ -20,7 +22,6 @@ const routes = [
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
     url: `${site.domain}${route}`,
-    lastModified: new Date("2026-07-26"),
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1 : route.startsWith("/marques/") ? 0.8 : 0.7,
   }));

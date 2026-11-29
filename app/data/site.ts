@@ -14,6 +14,7 @@ export const primaryNavigation = [
   { label: "Univers", href: "/marques" },
   { label: "Services", href: "/services" },
   { label: "Catalogue", href: "/projets" },
+  { label: "Résidences", href: "/residences" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -122,10 +123,10 @@ export const projects: Project[] = [
       "Cinq titres autour du manque, de la tension intérieure et de ce qui subsiste quand le bruit retombe.",
     details: ["5 titres", "Sorti le 15 juillet 2026", "Production : Prymus"],
     cover: {
-      src: "/media/seaklone/vide-cover.jpeg",
+      src: "/media/seaklone/vide-cover.webp",
       alt: "Pochette officielle de l’EP « VIDE » de SeaKlone",
-      width: 1536,
-      height: 1536,
+      width: 960,
+      height: 960,
     },
     isLatestRelease: true,
     links: [
@@ -179,10 +180,10 @@ export const projects: Project[] = [
     details: ["Projet inédit", "Volume fondateur", "Catalogue WOLFIBEAT"],
     status: "Non publié",
     cover: {
-      src: "/media/wolfibeat/wav-volume-1.jpg",
+      src: "/media/wolfibeat/wav-volume-1.webp",
       alt: "Pochette officielle du projet inédit « .wav | volume.1 » de WOLFIBEAT",
-      width: 1536,
-      height: 1536,
+      width: 960,
+      height: 960,
     },
     links: [
       {

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHero, ProjectCoverImage } from "../components/Elements";
 import { projects } from "../data/site";
@@ -52,7 +53,7 @@ export default function ProjetsPage() {
                   <span className="catalogue-list__status">{project.status}</span>
                 ) : null}
               </div>
-              <h2>{project.title}</h2>
+              <h2>{project.title === "VIDE" ? <Link href="/projets/vide">{project.title}</Link> : project.title}</h2>
               <p>{project.description}</p>
               {project.details ? (
                 <ul className="catalogue-list__details">

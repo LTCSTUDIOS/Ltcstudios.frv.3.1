@@ -2171,3 +2171,8 @@ p {
     transition-duration: 0.01ms !important;
   }
 }
+
+.beat-references {margin:1.5rem 0}.beat-references div {display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.9rem 0;border-block-start:1px solid var(--line)}
+.beat-references dt {font:500 clamp(1.5rem,3vw,2.6rem)/1.2 var(--font-serif)}.beat-references dd {margin:0}
+.project-grid--dark .project-card__meta {color:#e7c568}
+@media(max-width:600px){.page-hero{grid-template-columns:minmax(0,1fr)}.page-hero h1{min-width:0;overflow-wrap:anywhere;font-size:clamp(2.55rem,11.2vw,4.3rem)}}

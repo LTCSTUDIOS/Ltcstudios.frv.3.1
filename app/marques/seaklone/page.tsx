@@ -1,3 +1,4 @@
+import Link from "next/link";
 import MusicHero from "../../components/MusicHero";
 import ProjectBrief from "../../components/ProjectBrief";
 import type { Metadata } from "next";
@@ -30,6 +31,7 @@ export default function SeaKlonePage() {
         introduction="Du rap français où le piano, les silences et la voix portent des textes sur le manque et les liens qui restent."
         cover={latest?.cover} caption={latest?.title}>
         {listen && <a className="button button--paper" href={listen.href}>Écouter {latest?.title}</a>}
+        <Link href="/projets/vide">Découvrir l’EP VIDE</Link>
         <a href="#discographie">Discographie</a>
         <a href="#brief">Proposer une collaboration</a>
       </MusicHero>

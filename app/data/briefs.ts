@@ -1,4 +1,11 @@
 export const briefs = {
+  residences: {
+    name: "Résidences LTC", eyebrow: "Lieux & collaborations", title: "Imaginer une résidence ensemble.",
+    intro: "Indiquez la région, les dates et les possibilités pour écrire, enregistrer ou filmer.",
+    services: ["Proposer un lieu", "Participer à une résidence", "Proposer une captation"],
+    field: "Votre proposition", hint: "Nous disposons d’un lieu calme pour deux artistes…",
+    link: "Lien vers le lieu ou le projet", greeting: "Bonjour LTC Studios,", recipient: "LTC Studios",
+  },
   studio: {
     name: "Tom à la Prod", eyebrow: "Contact studio", title: "Parlez-moi de votre morceau.",
     intro: "Une maquette, des pistes à mixer ou une première idée ? Dites-moi où vous en êtes et ce que vous aimeriez entendre.",

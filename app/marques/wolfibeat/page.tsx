@@ -32,6 +32,10 @@ export default function WolfibeatPage() {
         <a href="#brief">Demander une prod</a>
       </MusicHero>
 
+      <section className="content-section" aria-labelledby="reperes"><p className="eyebrow">Sélection WOLFIBEAT</p><h2 id="reperes">Trois repères pour votre voix.</h2>
+        <dl className="beat-references">{[["Golden Hour","112 BPM · mi mineur"],["After Rain","138 BPM · ré dièse mineur"],["3AM","142 BPM · fa dièse mineur"]].map(([name,key])=><div key={name}><dt>{name}</dt><dd>{key}</dd></div>)}</dl>
+        <a className="text-link" href="#brief">Décrire une direction musicale →</a>
+      </section>
       <section className="brand-manifesto content-section">
         <div className="brand-manifesto__title">
           <p className="eyebrow">Univers 02</p>
