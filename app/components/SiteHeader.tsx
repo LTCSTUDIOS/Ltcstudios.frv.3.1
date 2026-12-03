@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { primaryNavigation } from "../data/site";
 
@@ -30,7 +32,7 @@ export function SiteHeader() {
             </summary>
             <nav aria-label="Navigation mobile">
               {primaryNavigation.map((item, index) => (
-                <Link key={item.href} href={item.href}>
+                <Link key={item.href} href={item.href} onClick={e => e.currentTarget.closest("details")?.removeAttribute("open")}>
                   <span>{String(index + 1).padStart(2, "0")}</span>
                   {item.label}
                 </Link>

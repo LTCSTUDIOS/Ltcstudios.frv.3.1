@@ -11,10 +11,11 @@ export const site = {
 
 export const primaryNavigation = [
   { label: "La maison", href: "/ltc-studios" },
-  { label: "Univers", href: "/marques" },
+  { label: "Écosystème", href: "/ecosysteme" },
   { label: "Services", href: "/services" },
   { label: "Catalogue", href: "/projets" },
   { label: "Résidences", href: "/residences" },
+  { label: "Mon espace", href: "/espace" },
   { label: "Contact", href: "/contact" },
 ];
 

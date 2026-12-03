@@ -13,7 +13,7 @@ export default function StudioPortal() {
   return <>
     <section className={styles.cover}><div><p>Tom à la Prod · Préparation</p><h1>Votre espace studio.</h1>
       <p>Préparez votre morceau avant le premier échange avec Tom.</p>
-      <a href="#fiche">Préparer ma fiche ↓</a></div>
+      <a href="#fiche">Préparer ma fiche ↓</a><p><Link href="/espace">Accéder à mon projet privé →</Link></p></div>
       <aside><h2>Demander une session</h2><p>Présentez votre projet et vos disponibilités dans le brief. Tom confirme personnellement le périmètre et le créneau.</p>
       <Link href="/marques/tom-a-la-prod#brief">Ouvrir le brief studio →</Link></aside>
     </section><SessionSheet />

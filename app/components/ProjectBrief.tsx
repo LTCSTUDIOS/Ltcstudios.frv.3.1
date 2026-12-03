@@ -8,7 +8,7 @@ import { briefs } from "../data/briefs";
 
 export default function ProjectBrief({ brand }: { brand: keyof typeof briefs }) {
   const brief = briefs[brand];
-  const [draft, setDraft] = useState<{ subject: string; body: string } | null>(null);
+  const [draft, setDraft] = useState<{ subject: string; body: string; calendar?: string } | null>(null);
   const [status, setStatus] = useState("");
 
   function prepare(event: FormEvent<HTMLFormElement>) {
@@ -22,9 +22,19 @@ export default function ProjectBrief({ brand }: { brand: keyof typeof briefs }) 
       input.reportValidity();
       return;
     }
+    const requested = value("slot");
+    const start = requested ? new Date(requested) : null;
+    const duration = Number(value("duration")) || 60;
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const dates = start && stamp(start) + "/" + stamp(new Date(start.getTime() + duration * 60000));
     setDraft({
+      calendar: dates ? "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+        action: "TEMPLATE", text: "Option studio · à confirmer avec Tom", dates,
+      }) : undefined,
       subject: value("service") + " — " + brief.name,
       body: [brief.greeting, value("service"), value("project"),
+        start && "Créneau souhaité : " + start.toLocaleString("fr-FR", {timeZone: timezone}) + " (" + timezone + "), " + duration + " min",
         value("listen") && brief.link + " : " + value("listen"),
         value("deadline") && "Échéance : " + value("deadline")].filter(Boolean).join("\n\n"),
     });
@@ -55,6 +65,11 @@ export default function ProjectBrief({ brand }: { brand: keyof typeof briefs }) 
           <label>{brief.field}<textarea required name="project" rows={4} maxLength={1200} placeholder={brief.hint}
             onInput={e => e.currentTarget.setCustomValidity("")} /></label>
           <label>{brief.link} (facultatif)<input type="url" name="listen" maxLength={500} placeholder="https://" /></label>
+          {brand === "studio" && <fieldset><legend>Demander un créneau (facultatif)</legend>
+            <label>Date et heure locales<input type="datetime-local" name="slot" /></label>
+            <label>Durée souhaitée<select name="duration"><option value="60">1 heure</option><option value="120">2 heures</option><option value="240">4 heures</option></select></label>
+            <small>Votre fuseau est joint à la demande. Tom confirmera la disponibilité par email.</small>
+          </fieldset>}
           <label>Échéance (facultatif)<input name="deadline" maxLength={100} placeholder="Par exemple, avant ma session de décembre" /></label>
           <button type="submit" className="button button--ink">Relire mon message</button>
           <small>Le brouillon reste sur cette page. Vous choisissez quand l’envoyer.</small>
@@ -65,6 +80,7 @@ export default function ProjectBrief({ brand }: { brand: keyof typeof briefs }) 
           <p className={styles.message}>{draft.body}</p>
           <div className={styles.actions}>
             <a className="button button--ink" href={`mailto:${site.email}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`}>Ouvrir ma messagerie</a>
+            {draft.calendar && <a href={draft.calendar} target="_blank" rel="noreferrer">Garder une option dans mon Google Agenda ↗</a>}
             <button type="button" onClick={copy}>Copier le message</button>
           </div>
         </div>}

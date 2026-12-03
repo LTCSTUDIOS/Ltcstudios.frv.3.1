@@ -1,0 +1,30 @@
+import Link from "next/link";
+import { available, currentMember, listeningLink } from "./access";
+import { signIn, signOut } from "./actions";
+import styles from "../components/carnet.module.css";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Mon espace", alternates: { canonical: "/espace" }, robots: { index: false, follow: false } };
+
+export default async function MemberSpace({searchParams}: {searchParams: Promise<{acces?: string}>}) {
+  const member = await currentMember();
+  const url = listeningLink(member?.listeningUrl);
+  return <section className={styles.cover}>
+    <div><p>LTC Studios · Espace personnel</p><h1>{member ? member.name : "Mon espace."}</h1>
+      <p>{member ? member.role : "Retrouvez la note de suivi et les écoutes que le studio a préparées pour votre projet."}</p>
+      <Link href="/espace-studio">Préparer une session sans compte →</Link></div>
+    <aside>{member ? <>
+      <h2>{member.project}</h2><p>{member.note}</p>
+      {url && <p><a href={url} rel="noreferrer" target="_blank">Écouter sur [untitled] ↗</a></p>}
+      <form action={signOut}><button className="button button--paper">Se déconnecter</button></form>
+    </> : <>
+      <h2>Accès sur invitation</h2>
+      {available() ? <form action={signIn} className={styles.inputs}>
+        <label>Clé personnelle fournie par le studio<input name="invitation" type="password" autoComplete="current-password" required maxLength={100}/></label>
+        {(await searchParams).acces === "refuse" && <p role="alert">Clé non reconnue. Vérifiez la clé transmise par le studio.</p>}
+        <button className="button button--paper">Ouvrir mon espace</button>
+      </form> : <p>Les invitations sont fermées sur cette version.</p>}
+      <Link href="/contact">Contacter le studio →</Link>
+    </>}</aside>
+  </section>;
+}

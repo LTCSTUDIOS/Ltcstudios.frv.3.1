@@ -32,6 +32,7 @@ export default function SeaKlonePage() {
         cover={latest?.cover} caption={latest?.title}>
         {listen && <a className="button button--paper" href={listen.href}>Écouter {latest?.title}</a>}
         <Link href="/projets/vide">Découvrir l’EP VIDE</Link>
+        <Link href="/booking">Press kit · Booking</Link>
         <a href="#discographie">Discographie</a>
         <a href="#brief">Proposer une collaboration</a>
       </MusicHero>

@@ -29,5 +29,15 @@ npm run dev
 npm run check
 ```
 
-Le build est entièrement statique et produit le dossier `out/`. La production
+Sur cette branche, Next.js précompile les pages publiques et sert /espace dynamiquement. La production
 est déployée automatiquement sur Vercel depuis la branche `main`.
+
+## Prévisualisation digitale 2027
+
+Le portail /espace lit exclusivement deux variables serveur. Réserver leur cible à la branche de prévisualisation. LTC_SESSION_KEY est un secret aléatoire d’au moins 32 caractères. LTC_MEMBERS est une liste JSON de fiches individuelles (id, name, role, project, note, digest et listeningUrl facultatif). Rôles admis : Client, Artiste, Professionnel. Utiliser uniquement des données fictives sur cette preview.
+
+Une invitation individuelle est une clé de 32 octets aléatoires encodée en base64url (43 caractères). Conserver uniquement son empreinte SHA-256 hexadécimale dans digest. Transmettre la clé hors site. La session chiffrée expire après quatre heures. Chaque lecture recoupe la session avec la fiche serveur. Le changement de digest ou le retrait de la fiche prend effet sur les déploiements reconstruits ; un ancien déploiement conserve son ancienne configuration et doit voir son accès retiré avant tout usage réel. La déconnexion retire le cookie local. Les liens [untitled] sont limités aux domaines du service ; leur partage et leur révocation se gèrent aussi chez [untitled].
+
+Le brief studio ouvre un email et un brouillon Google Agenda individuel. Aucun événement n’est créé sur les agendas de l’équipe. Les PDF sont des ressources publiques. Les guides payants sont au stade éditorial.
+
+Retour arrière : utiliser la preview du commit 12b8187 sur work/continuite-studio-residences. La version publique suit main.

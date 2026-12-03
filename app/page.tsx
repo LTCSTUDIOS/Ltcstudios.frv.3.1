@@ -47,8 +47,8 @@ export default function Home() {
             catalogues.
           </p>
           <div className="action-row">
-            <Link className="button button--ink" href="/ltc-studios">
-              Découvrir la maison
+            <Link className="button button--ink" href="/ecosysteme">
+              Explorer les univers
             </Link>
             <Link className="button-link" href="/contact">
               Parler d’un projet

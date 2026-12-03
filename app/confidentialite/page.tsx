@@ -23,9 +23,7 @@ export default function ConfidentialitePage() {
         <article>
           <h2>Données collectées par le site</h2>
           <p>
-            Cette version ne comporte ni compte utilisateur, ni formulaire, ni
-            outil d’analyse d’audience, ni cookie publicitaire. LTC Studios ne
-            dépose donc aucun traceur non essentiel depuis ses pages.
+            Les briefs publics se préparent dans votre navigateur. L’espace sur invitation utilise une clé personnelle et un cookie de session de quatre heures pour afficher le suivi associé. La déconnexion retire le cookie du navigateur. Les écoutes externes et Google Agenda s’ouvrent uniquement à votre demande.
           </p>
         </article>
 

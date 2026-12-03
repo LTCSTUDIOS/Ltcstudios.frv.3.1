@@ -24,3 +24,6 @@
 .actions { display: flex; gap: .8rem; flex-wrap: wrap; }
 .actions button { background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: .7rem 1rem; }
 @media (max-width: 720px) { .brief { grid-template-columns: minmax(0, 1fr); } }
+
+.form fieldset { display:grid; gap:.75rem; min-width:0; border:1px solid currentColor; padding:1rem }
+.form input,.form select { min-width:0; max-width:100% }

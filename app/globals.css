@@ -2176,3 +2176,8 @@ p {
 .beat-references dt {font:500 clamp(1.5rem,3vw,2.6rem)/1.2 var(--font-serif)}.beat-references dd {margin:0}
 .project-grid--dark .project-card__meta {color:#e7c568}
 @media(max-width:600px){.page-hero{grid-template-columns:minmax(0,1fr)}.page-hero h1{min-width:0;overflow-wrap:anywhere;font-size:clamp(2.55rem,11.2vw,4.3rem)}}
+
+@media (max-width: 880px) {
+  .mobile-nav[open] nav { max-height: 72dvh; overflow-y: auto; overscroll-behavior: contain; }
+  .mobile-nav nav a { min-height: 44px; }
+}
