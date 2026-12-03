@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { minimumStudioHours, studioPrice, studioRate } from "../data/studio";
 import { site } from "../data/site";
 import styles from "./brief.module.css";
 
@@ -9,6 +10,7 @@ import { briefs } from "../data/briefs";
 export default function ProjectBrief({ brand, reservation = false }: { brand: keyof typeof briefs; reservation?: boolean }) {
   const brief = briefs[brand];
   const [draft, setDraft] = useState<{ subject: string; body: string; calendar?: string } | null>(null);
+  const [hours, setHours] = useState(String(minimumStudioHours));
   const [status, setStatus] = useState("");
 
   function prepare(event: FormEvent<HTMLFormElement>) {
@@ -30,7 +32,7 @@ export default function ProjectBrief({ brand, reservation = false }: { brand: ke
       field.reportValidity();
       return;
     }
-    const duration = Number(value("duration")) || 60;
+    const duration = Number(hours) * 60;
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const dates = start && stamp(start) + "/" + stamp(new Date(start.getTime() + duration * 60000));
@@ -42,6 +44,7 @@ export default function ProjectBrief({ brand, reservation = false }: { brand: ke
       body: [brief.greeting, value("service"), value("project"),
         value("contact") && "Contact : " + value("contact"),
         start && "Créneau souhaité : " + start.toLocaleString("fr-FR", {timeZone: timezone}) + " (" + timezone + "), " + duration + " min",
+        start && "Studio à Gréoux-les-Bains : " + studioRate + " €/h · Total pour la durée souhaitée : " + studioPrice(Number(hours)),
         value("listen") && brief.link + " : " + value("listen"),
         value("deadline") && "Échéance : " + value("deadline")].filter(Boolean).join("\n\n"),
     });
@@ -72,9 +75,11 @@ export default function ProjectBrief({ brand, reservation = false }: { brand: ke
           <label>{brief.field}<textarea required name="project" rows={4} maxLength={1200} placeholder={brief.hint}
             onInput={e => e.currentTarget.setCustomValidity("")} /></label>
           <label>{brief.link} (facultatif)<input type="url" name="listen" maxLength={500} placeholder="https://" /></label>
-          {brand === "studio" && <fieldset><legend>{reservation ? "Créneau souhaité" : "Demander un créneau (facultatif)"}</legend>
+          {brand === "studio" && <fieldset><legend>{reservation ? "Créneau souhaité" : "Session au studio à Gréoux-les-Bains (facultatif)"}</legend>
             <label>Date et heure locales<input type="datetime-local" name="slot" required={reservation} onInput={e => e.currentTarget.setCustomValidity("")} /></label>
-            <label>Durée souhaitée<select name="duration"><option value="60">1 heure</option><option value="120">2 heures</option><option value="240">4 heures</option></select></label>
+            <label>Durée souhaitée en heures<input type="number" name="hours" min={minimumStudioHours} step="any"
+              required value={hours} onChange={e => setHours(e.target.value)}/></label>
+            <p aria-live="polite">{Number(hours) >= minimumStudioHours ? studioPrice(Number(hours)) + " pour " + hours.replace(".", ",") + " h au studio" : "Minimum de 2 heures au studio."}</p>
             <small>Votre fuseau est joint à la demande. Tom confirmera la disponibilité par email.</small>
           </fieldset>}
           {reservation && <label>Email de réponse<input required name="contact" type="email" autoComplete="email" maxLength={180}/></label>}
