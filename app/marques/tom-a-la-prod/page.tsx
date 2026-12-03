@@ -26,7 +26,7 @@ export default function TomALaProdPage() {
 
       <section id="session-mobile" className={styles.cover}><div><p>Tom à la Prod · Carnet de session</p>
         <h2>Une prod et une voix, sur place.</h2><p>Au cours d’une session mobile de quatre heures, Tom compose une instrumentale au piano en do dièse mineur, enregistre la voix et prépare une première version écoutée avec l’artiste en voiture.</p></div>
-        <aside><h2>La prise de voix</h2><p>SM7B et Zen Go. L’artiste entend un retour traité dans le casque, tandis que la voix sèche reste disponible pour le mix.</p><Link href="/espace-studio">Préparer ma session →</Link></aside></section>
+        <aside><h2>La prise de voix</h2><p>SM7B et Zen Go. L’artiste entend un retour traité dans le casque, tandis que la voix sèche reste disponible pour le mix.</p><Link href="/reserver">Réserver une session →</Link></aside></section>
       <section className="brand-manifesto content-section">
         <div className="brand-manifesto__title">
           <p className="eyebrow">Univers 03</p>

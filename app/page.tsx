@@ -50,8 +50,8 @@ export default function Home() {
             <Link className="button button--ink" href="/ecosysteme">
               Explorer les univers
             </Link>
-            <Link className="button-link" href="/contact">
-              Parler d’un projet
+            <Link className="button-link" href="/reserver">
+              Réserver une session
               <span aria-hidden="true">→</span>
             </Link>
           </div>

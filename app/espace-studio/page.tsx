@@ -15,7 +15,7 @@ export default function StudioPortal() {
       <p>Préparez votre morceau avant le premier échange avec Tom.</p>
       <a href="#fiche">Préparer ma fiche ↓</a><p><Link href="/espace">Accéder à mon projet privé →</Link></p></div>
       <aside><h2>Demander une session</h2><p>Présentez votre projet et vos disponibilités dans le brief. Tom confirme personnellement le périmètre et le créneau.</p>
-      <Link href="/marques/tom-a-la-prod#brief">Ouvrir le brief studio →</Link></aside>
+      <Link href="/reserver">Demander un créneau →</Link></aside>
     </section><SessionSheet />
   </>;
 }

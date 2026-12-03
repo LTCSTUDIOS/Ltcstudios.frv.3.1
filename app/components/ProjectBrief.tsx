@@ -6,7 +6,7 @@ import styles from "./brief.module.css";
 
 import { briefs } from "../data/briefs";
 
-export default function ProjectBrief({ brand }: { brand: keyof typeof briefs }) {
+export default function ProjectBrief({ brand, reservation = false }: { brand: keyof typeof briefs; reservation?: boolean }) {
   const brief = briefs[brand];
   const [draft, setDraft] = useState<{ subject: string; body: string; calendar?: string } | null>(null);
   const [status, setStatus] = useState("");
@@ -24,6 +24,12 @@ export default function ProjectBrief({ brand }: { brand: keyof typeof briefs }) 
     }
     const requested = value("slot");
     const start = requested ? new Date(requested) : null;
+    if (start && (!Number.isFinite(start.getTime()) || start.getTime() <= Date.now())) {
+      const field = form.elements.namedItem("slot") as HTMLInputElement;
+      field.setCustomValidity("Choisissez un créneau dans le futur.");
+      field.reportValidity();
+      return;
+    }
     const duration = Number(value("duration")) || 60;
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
@@ -34,6 +40,7 @@ export default function ProjectBrief({ brand }: { brand: keyof typeof briefs }) 
       }) : undefined,
       subject: value("service") + " — " + brief.name,
       body: [brief.greeting, value("service"), value("project"),
+        value("contact") && "Contact : " + value("contact"),
         start && "Créneau souhaité : " + start.toLocaleString("fr-FR", {timeZone: timezone}) + " (" + timezone + "), " + duration + " min",
         value("listen") && brief.link + " : " + value("listen"),
         value("deadline") && "Échéance : " + value("deadline")].filter(Boolean).join("\n\n"),
@@ -55,8 +62,8 @@ export default function ProjectBrief({ brand }: { brand: keyof typeof briefs }) 
     <section id="brief" className={`content-section ${styles.brief}`} aria-labelledby="brief-title">
       <div>
         <p className="eyebrow">{brief.eyebrow}</p>
-        <h2 id="brief-title">{brief.title}</h2>
-        <p>{brief.intro}</p>
+        <h2 id="brief-title">{reservation ? "Votre demande de session" : brief.title}</h2>
+        <p>{reservation ? "Relisez la demande puis envoyez-la avec votre messagerie. Le créneau est réservé après confirmation de Tom." : brief.intro}</p>
         <a className={styles.email} href={`mailto:${site.email}`}>{site.email}</a>
       </div>
       <div>
@@ -65,11 +72,12 @@ export default function ProjectBrief({ brand }: { brand: keyof typeof briefs }) 
           <label>{brief.field}<textarea required name="project" rows={4} maxLength={1200} placeholder={brief.hint}
             onInput={e => e.currentTarget.setCustomValidity("")} /></label>
           <label>{brief.link} (facultatif)<input type="url" name="listen" maxLength={500} placeholder="https://" /></label>
-          {brand === "studio" && <fieldset><legend>Demander un créneau (facultatif)</legend>
-            <label>Date et heure locales<input type="datetime-local" name="slot" /></label>
+          {brand === "studio" && <fieldset><legend>{reservation ? "Créneau souhaité" : "Demander un créneau (facultatif)"}</legend>
+            <label>Date et heure locales<input type="datetime-local" name="slot" required={reservation} onInput={e => e.currentTarget.setCustomValidity("")} /></label>
             <label>Durée souhaitée<select name="duration"><option value="60">1 heure</option><option value="120">2 heures</option><option value="240">4 heures</option></select></label>
             <small>Votre fuseau est joint à la demande. Tom confirmera la disponibilité par email.</small>
           </fieldset>}
+          {reservation && <label>Email de réponse<input required name="contact" type="email" autoComplete="email" maxLength={180}/></label>}
           <label>Échéance (facultatif)<input name="deadline" maxLength={100} placeholder="Par exemple, avant ma session de décembre" /></label>
           <button type="submit" className="button button--ink">Relire mon message</button>
           <small>Le brouillon reste sur cette page. Vous choisissez quand l’envoyer.</small>

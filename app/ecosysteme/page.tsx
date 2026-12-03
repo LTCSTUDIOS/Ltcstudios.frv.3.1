@@ -8,7 +8,8 @@ const entries = [
   ...brands.map(b => ({name:b.name, href:b.href, caption:b.cta})),
   {name:"LTC Residencies", href:"/residences", caption:"Proposer un lieu ou rejoindre une résidence"},
   {name:"LTC Academy", href:"/academy", caption:"Préparer ses pistes et ses sessions"},
-  {name:"Scène & booking", href:"/booking", caption:"Programmer SeaKlone · FR / EN"},
+  {name:"Sessions studio", href:"/reserver", caption:"Réserver avec Tom à la Prod"},
+  {name:"Scène & booking", href:"/booking", caption:"Proposer une date à SeaKlone ou Skylen"},
   {name:"Mon espace", href:"/espace", caption:"Retrouver mon projet"},
 ];
 export default function Ecosystem() {

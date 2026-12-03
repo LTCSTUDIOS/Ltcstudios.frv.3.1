@@ -17,6 +17,7 @@ const routes = [
   "/residences",
   "/academy",
   "/booking",
+  "/reserver",
   "/ecosysteme",
   "/mentions-legales",
   "/confidentialite",

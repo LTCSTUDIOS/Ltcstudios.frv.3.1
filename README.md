@@ -41,3 +41,7 @@ Une invitation individuelle est une clé de 32 octets aléatoires encodée en ba
 Le brief studio ouvre un email et un brouillon Google Agenda individuel. Aucun événement n’est créé sur les agendas de l’équipe. Les PDF sont des ressources publiques. Les guides payants sont au stade éditorial.
 
 Retour arrière : utiliser la preview du commit 12b8187 sur work/continuite-studio-residences. La version publique suit main.
+
+### Réservations
+
+La page /reserver propose une demande par email à confirmer par Tom. Pour ouvrir la prise de rendez-vous directe, renseigner LTC_STUDIO_BOOKING_URL avec le lien public du planning Google Agenda approuvé, puis reconstruire la preview. Les durées, disponibilités et confirmations sont gérées dans ce planning. Un lien absent ou invalide conserve le parcours assisté. La page /booking#scene prépare les propositions de scène en français et anglais pour SeaKlone, Skylen ou le duo.
