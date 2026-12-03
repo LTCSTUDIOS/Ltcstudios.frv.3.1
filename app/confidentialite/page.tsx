@@ -23,7 +23,7 @@ export default function ConfidentialitePage() {
         <article>
           <h2>Données collectées par le site</h2>
           <p>
-            Les briefs publics se préparent dans votre navigateur. L’espace sur invitation utilise une clé personnelle et un cookie de session de quatre heures pour afficher le suivi associé. La déconnexion retire le cookie du navigateur. Les écoutes externes et Google Agenda s’ouvrent uniquement à votre demande.
+            Les briefs publics se préparent dans votre navigateur. L’espace sur invitation utilise une clé personnelle et un cookie de session de quatre heures pour afficher le suivi associé. La déconnexion retire le cookie du navigateur. Si vous ouvrez l’invitation Google Agenda, le nom, l’email, le créneau et la note saisis sont transmis à Google pour préparer cette invitation. L’envoi au studio se fait dans votre agenda ou votre messagerie. Les écoutes externes s’ouvrent à votre demande.
           </p>
         </article>
 

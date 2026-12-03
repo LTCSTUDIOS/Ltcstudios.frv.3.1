@@ -1,0 +1,8 @@
+.planner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.5rem,5vw,5rem);max-width:76rem;margin:auto;padding:clamp(1rem,5vw,4rem) var(--page-padding);scroll-margin-top:5rem}
+.card,.details{min-width:0}.card{padding:clamp(1rem,3vw,2.4rem);background:#eee9da;border-top:4px solid #284944;align-self:start}
+.planner h2{font:500 clamp(2rem,4vw,3.8rem)/1.05 var(--font-serif);margin:0 0 .6rem}
+.month,.total{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.month{margin:1.6rem 0 .8rem;text-transform:capitalize}
+.month button,.grid button{background:transparent;color:inherit;cursor:pointer;border:1px solid #b2ad9e;min-height:44px}.month button{width:44px}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}.grid small{padding:.35rem 0}.grid button[aria-pressed=true]{background:#193633;color:white}.planner button:disabled{opacity:.42;cursor:default}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.4rem 0}.planner label,.details{display:grid;gap:.5rem}.details{align-content:start;gap:1rem}.planner input,.planner textarea,.planner select{border:1px solid #a6a18f;padding:.72rem;background:#fffdf6;width:100%;min-width:0;color:#191915}
+.total{background:#193633;color:white;padding:1rem;flex-wrap:wrap}.total strong{font:500 2rem var(--font-serif)}.total span{font-size:.92rem}.review{background:#eee9da;padding:1rem}.summary{white-space:pre-line;overflow-wrap:anywhere}.review a{text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:760px){.planner{grid-template-columns:1fr}.card{padding:.85rem}.pair{gap:.6rem}.grid button{padding:0}}
