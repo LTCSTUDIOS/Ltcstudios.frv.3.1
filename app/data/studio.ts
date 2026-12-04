@@ -6,3 +6,7 @@ export function studioPrice(hours: number) {
     style: "currency", currency: "EUR", maximumFractionDigits: 2,
   }).format(hours * studioRate);
 }
+
+export function validStudioHours(hours: number) {
+  return Number.isSafeInteger(hours) && hours >= minimumStudioHours;
+}

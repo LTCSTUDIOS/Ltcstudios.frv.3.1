@@ -45,3 +45,9 @@ Retour arrière : utiliser la preview du commit 12b8187 sur work/continuite-stud
 ### Réservations
 
 La page /reserver propose une demande par email à confirmer par Tom. Pour ouvrir la prise de rendez-vous directe, renseigner LTC_STUDIO_BOOKING_URL avec le lien public du planning Google Agenda approuvé, puis reconstruire la preview. Les durées, disponibilités et confirmations sont gérées dans ce planning. Un lien absent ou invalide conserve le parcours assisté. La page /booking#scene prépare les propositions de scène en français et anglais pour SeaKlone, Skylen ou le duo.
+
+### Vérification de disponibilité
+
+Sur /reserver, le serveur interroge Google Calendar FreeBusy pour l’intervalle choisi à la relecture. Le navigateur reçoit uniquement un statut. Un chevauchement bloque la proposition. Une panne ou une installation sans identifiants conserve la confirmation manuelle. Cette lecture ne pose aucun verrou de réservation.
+
+Pour activer la lecture en production, partager uniquement l’agenda studio en mode libre/occupé avec le compte de service Google dédié (Calendar API activée). Renseigner ses variables serveur LTC_GOOGLE_STUDIO_CALENDAR_ID, LTC_GOOGLE_SERVICE_EMAIL et LTC_GOOGLE_PRIVATE_KEY dans Vercel, puis redéployer. Garder la clé hors du dépôt et du navigateur.

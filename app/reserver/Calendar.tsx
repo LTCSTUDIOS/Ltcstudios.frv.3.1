@@ -1,7 +1,8 @@
 "use client";
-import {useState, type FormEvent} from "react";
+import {useState, useRef, type FormEvent} from "react";
+import {checkSlot} from "./availability";
 import {site} from "../data/site";
-import {minimumStudioHours, studioPrice, studioRate} from "../data/studio";
+import {minimumStudioHours, studioPrice, studioRate, validStudioHours} from "../data/studio";
 import {adjacentMonth, googleStamp, monthDays, studioStart, studioZone} from "./dates";
 import s from "./calendar.module.css";
 
@@ -16,14 +17,17 @@ export default function Calendar({today}: {today:string}) {
   const [hours,setHours]=useState(String(minimumStudioHours));
   const [error,setError]=useState("");
   const [draft,setDraft]=useState<{calendar:string;email:string;body:string}>();
+  const generation=useRef(0);
+  const [checking,setChecking]=useState(false);
+  const [notice,setNotice]=useState("");
   const {offset,length}=monthDays(month);
   const duration=Number(hours);
-  const price=Number.isFinite(duration) && duration>=minimumStudioHours ? studioPrice(duration) : "";
+  const price=validStudioHours(duration) ? studioPrice(duration) : "";
   const start=studioStart(day,time);
   const end=start && new Date(start.getTime()+duration*3600000);
   const validEnd=end && Number.isFinite(end.getTime());
-  function clear(){setDraft(undefined);setError("");}
-  function handleSubmit(event:FormEvent<HTMLFormElement>) {
+  function clear(){generation.current++;setChecking(false);setNotice("");setDraft(undefined);setError("");}
+  async function handleSubmit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!day) {setError("Choisissez le jour souhaité dans le calendrier.");return;}
     if (!start) {setError("Cette heure est ambiguë ou inexistante au changement d’heure. Choisissez un autre horaire.");return;}
@@ -36,6 +40,14 @@ export default function Calendar({today}: {today:string}) {
       "Gréoux-les-Bains · sur confirmation de Tom", "Réponse : "+fields.get("email"), String(fields.get("note") || "")].filter(Boolean).join("\n");
     const calendar=new URLSearchParams({action:"TEMPLATE",text:title,dates:googleStamp(start)+"/"+googleStamp(end),ctz:studioZone,
       add:site.email,location:"Gréoux-les-Bains, France",details:body});
+    const request=++generation.current;
+    setChecking(true);
+    const status=await checkSlot(day,time,duration).catch(()=>"unavailable");
+    if (generation.current!==request) return;
+    setChecking(false);
+    if (status==="busy") {setDraft(undefined);setError("Ce créneau est occupé. Choisissez un autre horaire.");return;}
+    setNotice(status==="free" ? "Créneau libre à la vérification. La réservation sera confirmée par Tom." :
+      status==="unavailable" ? "Agenda momentanément indisponible. Tom vérifiera votre demande." : "Tom vérifiera votre créneau à réception.");
     setDraft({calendar:"https://calendar.google.com/calendar/render?"+calendar,email:"mailto:"+site.email+"?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent(body),body});
   }
   return <form id="calendrier" className={s.planner} onSubmit={handleSubmit} onChange={clear}>
@@ -53,8 +65,8 @@ export default function Calendar({today}: {today:string}) {
         })}
       </div>
       <div className={s.pair}><label>Début · heure de Paris<input type="time" value={time} onChange={e=>setTime(e.target.value)} required/></label>
-        <label>Durée en heures<input type="number" min={minimumStudioHours} step="any" value={hours} onChange={e=>setHours(e.target.value)} required/></label></div>
-      <div className={s.total} aria-live="polite"><strong>{price || "2 h minimum"}</strong>
+        <label>Durée en heures<input type="number" min={minimumStudioHours} step="1" value={hours} onChange={e=>setHours(e.target.value)} required/></label></div>
+      <div className={s.total} aria-live="polite"><strong>{price || "Durée en heures entières"}</strong>
         <span>{start && validEnd ? display.format(start)+" → "+display.format(end) : day ? dateLabel.format(new Date(day+"T12:00:00Z")) : "40 €/h · 2 h minimum"}</span></div>
     </section>
     <section className={s.details}><h2>Votre session</h2>
@@ -62,9 +74,9 @@ export default function Calendar({today}: {today:string}) {
       <label>Email de réponse<input name="email" type="email" autoComplete="email" required maxLength={180}/></label>
       <label>Type de session<select name="service"><option>Prise de voix</option><option>Production musicale</option><option>Mixage</option><option>Autre projet studio</option></select></label>
       <label>Un mot sur le projet (facultatif)<textarea name="note" rows={2} maxLength={600}/></label>
-      <button className="button button--ink">Relire ma demande</button>
+      <button disabled={checking} className="button button--ink">{checking ? "Vérification en cours…" : "Relire ma demande"}</button>
       {error && <p role="alert">{error}</p>}
-      {draft && <div className={s.review} aria-live="polite"><h3>Transmettre à Tom</h3><p className={s.summary}>{draft.body}</p>
+      {draft && <div className={s.review} aria-live="polite"><h3>Transmettre à Tom</h3><p>{notice}</p><p className={s.summary}>{draft.body}</p>
         <a className="button button--ink" href={draft.calendar} target="_blank" rel="noreferrer">Ouvrir l’invitation Google Agenda ↗</a>
         <p>Dans Google Agenda, enregistrez puis envoyez l’invitation au studio. Tom vous confirme la session ou propose un autre horaire.</p>
         <a href={draft.email}>Envoyer la demande par email</a>

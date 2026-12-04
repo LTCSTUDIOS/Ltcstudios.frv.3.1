@@ -84,26 +84,10 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="scope-panel content-section">
-        <div>
-          <p className="eyebrow">Tarification</p>
-          <h2>Sur devis, selon le besoin réel.</h2>
-        </div>
-        <div>
-          <p>
-            Pas de faux forfait universel : une prise de voix, un mix complet et
-            une réalisation de projet n’impliquent ni le même temps ni les mêmes
-            responsabilités.
-          </p>
-          <a
-            className="button button--ink"
-            href={`mailto:${site.email}?subject=${encodeURIComponent(
-              "Demande de devis — LTC Studios",
-            )}`}
-          >
-            Décrire le projet
-            <span aria-hidden="true">↗</span>
-          </a>
+      <section id="mix" className="scope-panel content-section">
+        <div><p className="eyebrow">Tom à la Prod · Mixage</p><h2>100 € le mix.</h2></div>
+        <div><p>Un forfait pour mixer un morceau à partir de vos pistes séparées. Indiquez le nombre de pistes et joignez une écoute témoin. Tom confirme que le morceau entre dans le forfait avant de commencer.</p>
+          <a className="button button--ink" href={`mailto:${site.email}?subject=Demande%20de%20mix%20%E2%80%94%20100%20%E2%82%AC&body=${encodeURIComponent("Bonjour Tom,\nTitre du morceau :\nNombre de pistes séparées :\nLien d’écoute :\nPriorité pour le mix :\nÉchéance souhaitée :")}`}>Demander le forfait mix →</a>
         </div>
       </section>
     </>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { minimumStudioHours, studioPrice, studioRate } from "../data/studio";
+import { minimumStudioHours, studioPrice, studioRate, validStudioHours } from "../data/studio";
 import { site } from "../data/site";
 import styles from "./brief.module.css";
 
@@ -77,9 +77,9 @@ export default function ProjectBrief({ brand, reservation = false }: { brand: ke
           <label>{brief.link} (facultatif)<input type="url" name="listen" maxLength={500} placeholder="https://" /></label>
           {brand === "studio" && <fieldset><legend>{reservation ? "Créneau souhaité" : "Session au studio à Gréoux-les-Bains (facultatif)"}</legend>
             <label>Date et heure locales<input type="datetime-local" name="slot" required={reservation} onInput={e => e.currentTarget.setCustomValidity("")} /></label>
-            <label>Durée souhaitée en heures<input type="number" name="hours" min={minimumStudioHours} step="any"
+            <label>Durée souhaitée en heures<input type="number" name="hours" min={minimumStudioHours} step="1"
               required value={hours} onChange={e => setHours(e.target.value)}/></label>
-            <p aria-live="polite">{Number(hours) >= minimumStudioHours ? studioPrice(Number(hours)) + " pour " + hours.replace(".", ",") + " h au studio" : "Minimum de 2 heures au studio."}</p>
+            <p aria-live="polite">{validStudioHours(Number(hours)) ? studioPrice(Number(hours)) + " pour " + hours.replace(".", ",") + " h au studio" : "Choisissez au moins 2 heures, par heures entières."}</p>
             <small>Votre fuseau est joint à la demande. Tom confirmera la disponibilité par email.</small>
           </fieldset>}
           {reservation && <label>Email de réponse<input required name="contact" type="email" autoComplete="email" maxLength={180}/></label>}

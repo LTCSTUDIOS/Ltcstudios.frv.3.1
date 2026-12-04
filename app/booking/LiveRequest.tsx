@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { site } from "../data/site";
 import s from "../components/brief.module.css";
 
-export default function LiveRequest() {
+export default function LiveRequest({artist}: {artist:string}) {
   const [draft,setDraft] = useState<{subject:string; body:string}>();
   function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,7 +24,7 @@ export default function LiveRequest() {
       <p lang="en">Select an artist and tell us about your event. The artists will confirm availability and terms after reviewing your proposal.</p>
       <a className={s.email} href={"mailto:" + site.email}>{site.email}</a></div>
     <div><form className={s.form} onSubmit={prepare} onChange={()=>setDraft(undefined)}>
-      <label>Artiste / Artist<select name="artist"><option>SeaKlone</option><option>Skylen</option><option>SeaKlone × Skylen</option></select></label>
+      <label>Artiste / Artist<select name="artist" defaultValue={artist}><option>SeaKlone</option><option>Skylen</option><option>SeaKlone × Skylen</option></select></label>
       <label>Format<select name="format"><option>Concert</option><option>Showcase</option><option>Live filmé / Filmed session</option></select></label>
       <label>Salle, ville, pays / Venue, city, country<input required name="place" maxLength={150}/></label>
       <label>Date envisagée / Proposed date<input type="date" name="date"/></label>

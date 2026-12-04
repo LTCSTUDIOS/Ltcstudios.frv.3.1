@@ -109,6 +109,7 @@ export default function TomALaProdPage() {
         <p>Retrouvez les fichiers à préparer pour une prise de voix, un mix ou un mastering. Vous pouvez télécharger votre fiche avant de contacter Tom.</p>
         <Link className="button button--ink" href="/espace-studio">Découvrir l’espace studio</Link>
       </section>
+      <section className="scope-panel content-section"><h2>Faire mixer un morceau</h2><Link href="/services#mix">Voir le forfait mix à 100 € →</Link></section>
       <ProjectBrief brand="studio" />
     </>
   );
