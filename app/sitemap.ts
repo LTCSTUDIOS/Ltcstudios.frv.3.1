@@ -18,6 +18,8 @@ const routes = [
   "/academy",
   "/booking",
   "/artistes/skylen",
+  "/artistes/skylen/sorties",
+  "/marques/seaklone/sorties",
   "/reserver",
   "/ecosysteme",
   "/mentions-legales",

@@ -33,7 +33,9 @@ export default function SeaKlonePage() {
         {listen && <a className="button button--paper" href={listen.href}>Écouter {latest?.title}</a>}
         <Link href="/projets/vide">Découvrir l’EP VIDE</Link>
         <Link href="/booking">Press kit · Booking</Link>
-        <a href="#discographie">Discographie</a>
+        <a href={latest?.links.find(link => link.label === "Voir le clip")?.href}>Voir le clip de VIDE ↗</a>
+        <a href="https://linktr.ee/SeaKlone.ltc">Linktree ↗</a>
+        <Link href="/marques/seaklone/sorties">Toutes les sorties →</Link>
         <a href="#brief">Proposer une collaboration</a>
       </MusicHero>
 

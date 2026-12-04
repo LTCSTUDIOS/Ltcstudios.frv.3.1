@@ -10,7 +10,7 @@ export const site = {
 };
 
 export const primaryNavigation = [
-  { label: "La maison", href: "/ltc-studios" },
+  { label: "Réservations", href: "/reserver" },
   { label: "Écosystème", href: "/ecosysteme" },
   { label: "Services", href: "/services" },
   { label: "Catalogue", href: "/projets" },
