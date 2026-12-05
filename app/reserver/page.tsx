@@ -46,8 +46,9 @@ export default function Reservations() {
       </aside>
     </section>
 
-    <section className="working-rules content-section" aria-labelledby="booking-process-title">
+    <section className="working-rules content-section content-section--ink" aria-labelledby="booking-process-title">
       <SectionHeading
+        light
         eyebrow="Réservation"
         title="Trois étapes, sans faux créneau confirmé."
         introduction="Le site prépare et vérifie votre demande quand l’agenda technique est disponible. La session n’est considérée comme réservée qu’après confirmation de Tom."
