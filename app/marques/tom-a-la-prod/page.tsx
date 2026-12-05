@@ -6,6 +6,7 @@ import {
   SectionHeading,
 } from "../../components/Elements";
 import ProjectBrief from "../../components/ProjectBrief";
+import { minimumStudioHours, studioPrice, studioRate } from "../../data/studio";
 
 export const metadata: Metadata = {
   title: "Tom à la Prod",
@@ -50,6 +51,23 @@ export default function TomALaProdPage() {
             Présenter un morceau
             <span aria-hidden="true">↗</span>
           </a>
+        </div>
+      </section>
+
+      <section className="scope-panel content-section" aria-labelledby="tom-path-title">
+        <div>
+          <p className="eyebrow">Choisir le bon parcours</p>
+          <h2 id="tom-path-title">Un besoin clair, une porte simple.</h2>
+        </div>
+        <div>
+          <p>
+            Pour une session au studio, le tarif affiché est de <strong>{studioRate} €/h</strong>,
+            avec {minimumStudioHours} h minimum, soit <strong>{studioPrice(minimumStudioHours)}</strong>.
+            Les autres projets sont cadrés avant devis ou production.
+          </p>
+          <p><Link href="/reserver">Réserver une session studio →</Link></p>
+          <p><Link href="/services#mix">Faire mixer un morceau →</Link></p>
+          <p><a href="#brief">Production, réalisation ou autre besoin →</a></p>
         </div>
       </section>
 

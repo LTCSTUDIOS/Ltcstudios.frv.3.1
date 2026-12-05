@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHero, SectionHeading } from "../components/Elements";
 import { services, site } from "../data/site";
 
@@ -30,14 +31,10 @@ export default function ServicesPage() {
               <h2>{service.title}</h2>
               <p>{service.description}</p>
             </div>
-            <a
-              href={`mailto:${site.email}?subject=${encodeURIComponent(
-                `${service.title} — demande LTC Studios`,
-              )}`}
-            >
-              Demander un devis
-              <span aria-hidden="true">↗</span>
-            </a>
+            <Link href={service.href}>
+              {service.cta}
+              <span aria-hidden="true">→</span>
+            </Link>
           </article>
         ))}
       </section>

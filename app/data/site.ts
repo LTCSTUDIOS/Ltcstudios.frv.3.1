@@ -65,6 +65,8 @@ export const services = [
     brand: "WOLFIBEAT",
     description:
       "Instrumentaux originaux, composition sur mesure et licences adaptées au projet.",
+    href: "/marques/wolfibeat#brief",
+    cta: "Choisir une production",
   },
   {
     index: "02",
@@ -72,6 +74,8 @@ export const services = [
     brand: "Tom à la Prod",
     description:
       "De la maquette à la version finale : direction, prise de son et cohérence d’ensemble.",
+    href: "/marques/tom-a-la-prod#brief",
+    cta: "Présenter un morceau",
   },
   {
     index: "03",
@@ -79,6 +83,8 @@ export const services = [
     brand: "Tom à la Prod",
     description:
       "Un traitement précis, musical et adapté aux standards de diffusion actuels.",
+    href: "/services#mix",
+    cta: "Voir le forfait mix",
   },
   {
     index: "04",
@@ -86,6 +92,8 @@ export const services = [
     brand: "LTC Studios",
     description:
       "Structuration des œuvres, métadonnées, droits et trajectoires d’exploitation sur le long terme.",
+    href: "/contact",
+    cta: "Parler du catalogue",
   },
 ];
 

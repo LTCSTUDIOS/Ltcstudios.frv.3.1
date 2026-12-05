@@ -7,6 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/espace"],
     },
     sitemap: "https://www.ltcstudios.fr/sitemap.xml",
     host: "https://www.ltcstudios.fr",
