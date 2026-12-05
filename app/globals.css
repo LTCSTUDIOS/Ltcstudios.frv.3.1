@@ -643,6 +643,12 @@ p {
   line-height: 1.65;
 }
 
+.service-list .text-link {
+  width: fit-content;
+  color: var(--paper);
+  font-size: 0.78rem;
+}
+
 .services-section > .text-link {
   color: var(--paper);
 }
@@ -1767,8 +1773,8 @@ p {
     grid-template-columns: 3rem 1fr 1.1fr;
   }
 
-  .service-list small {
-    display: none;
+  .service-list .text-link {
+    grid-column: 2 / -1;
   }
 
   .method-list,
@@ -1923,6 +1929,10 @@ p {
   }
 
   .service-list p {
+    grid-column: 2;
+  }
+
+  .service-list .text-link {
     grid-column: 2;
   }
 
