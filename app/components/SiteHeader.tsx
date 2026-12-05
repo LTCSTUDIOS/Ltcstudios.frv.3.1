@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { primaryNavigation } from "../data/site";
 
 export function SiteHeader() {
+  const pathname = usePathname();
+
   return (
     <>
       <a className="skip-link" href="#contenu">
@@ -17,7 +20,11 @@ export function SiteHeader() {
 
           <nav className="desktop-nav" aria-label="Navigation principale">
             {primaryNavigation.map((item) => (
-              <Link key={item.href} href={item.href}>
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
+              >
                 {item.label}
               </Link>
             ))}
@@ -32,7 +39,12 @@ export function SiteHeader() {
             </summary>
             <nav aria-label="Navigation mobile">
               {primaryNavigation.map((item, index) => (
-                <Link key={item.href} href={item.href} onClick={e => e.currentTarget.closest("details")?.removeAttribute("open")}>
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  onClick={e => e.currentTarget.closest("details")?.removeAttribute("open")}
+                >
                   <span>{String(index + 1).padStart(2, "0")}</span>
                   {item.label}
                 </Link>

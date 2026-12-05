@@ -179,9 +179,14 @@ p {
   color: var(--ink);
 }
 
-.desktop-nav a:hover::after {
+.desktop-nav a:hover::after,
+.desktop-nav a[aria-current="page"]::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+.desktop-nav a[aria-current="page"] {
+  color: var(--ink);
 }
 
 .mobile-nav {
@@ -1854,6 +1859,10 @@ p {
   .mobile-nav nav a span {
     color: var(--copper);
     font-size: 0.65rem;
+  }
+
+  .mobile-nav nav a[aria-current="page"] {
+    font-weight: 700;
   }
 
   .home-hero {
