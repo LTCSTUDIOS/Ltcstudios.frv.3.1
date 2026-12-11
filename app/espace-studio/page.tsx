@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   title: "Espace studio — Tom à la Prod",
   description: "Préparez une prise de voix, un mix ou un mastering avec Tom.",
   alternates: { canonical: "/espace-studio" },
-  robots: { index: false, follow: false },
 };
 export default function StudioPortal() {
   return <>

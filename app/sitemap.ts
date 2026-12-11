@@ -21,6 +21,7 @@ const routes = [
   "/artistes/skylen/sorties",
   "/marques/seaklone/sorties",
   "/reserver",
+  "/espace-studio",
   "/ecosysteme",
   "/mentions-legales",
   "/confidentialite",

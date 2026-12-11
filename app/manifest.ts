@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Creative House indépendante — création, production et catalogues musicaux.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f3eee3",
-    theme_color: "#151512",
+    background_color: "#ffffff",
+    theme_color: "#111111",
     lang: "fr",
     icons: [
       {
