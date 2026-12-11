@@ -15,7 +15,7 @@ export const primaryNavigation = [
   { label: "Services", href: "/services" },
   { label: "Catalogue", href: "/projets" },
   { label: "Résidences", href: "/residences" },
-  { label: "Mon espace", href: "/espace" },
+  { label: "Espace studio", href: "/espace-studio" },
   { label: "Contact", href: "/contact" },
 ];
 
