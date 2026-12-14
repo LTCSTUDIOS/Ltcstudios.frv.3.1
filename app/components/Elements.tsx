@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ResilientArtwork from "./ResilientArtwork";
 import Link from "next/link";
 import type { ProjectCover } from "../data/site";
 
@@ -111,13 +112,7 @@ export function ProjectCoverImage({
 }: ProjectCoverImageProps) {
   return (
     <figure className={className}>
-      <Image
-        src={cover.src}
-        alt={cover.alt}
-        width={cover.width}
-        height={cover.height}
-        sizes={sizes}
-      />
+      <ResilientArtwork cover={cover} sizes={sizes} />
     </figure>
   );
 }

@@ -2442,3 +2442,29 @@ body:has(.site-header[data-universe="rdlo"]){--universe-bg:#101112;--universe-pa
 @media(min-width:1200px){.home-hero h1{font-size:clamp(4.5rem,6.6vw,7.6rem)}}
 @media(max-width:850px){.house-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.studio-terminal-ticker span{animation:none;padding-left:1rem}}
+
+/* Catalogue compact : same visual density as artist discographies. */
+.catalogue-compact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:clamp(1rem,3vw,2.5rem);align-items:start;padding-top:1rem}
+.catalogue-compact article{display:flex;flex-direction:column;gap:1rem;padding:0 0 1.5rem;min-width:0}
+.catalogue-compact .catalogue-list__cover,.catalogue-compact .catalogue-list__visual{width:100%;max-width:260px;box-shadow:none}
+.catalogue-compact .catalogue-list__body{justify-content:flex-start}
+.catalogue-compact .catalogue-list__body h2{font-size:clamp(1.35rem,2.6vw,2.4rem);line-height:1.1;margin:.8rem 0}
+.catalogue-compact .catalogue-list__body>p{font-size:.9rem;line-height:1.5}
+.catalogue-compact .catalogue-list__meta{gap:.4rem .8rem}
+.catalogue-compact .catalogue-list__details{font-size:.85rem}
+.catalogue-compact .catalogue-list__links{gap:.5rem 1rem}
+.artwork-fallback{height:100%;min-height:120px;display:grid;place-content:center;text-align:center;padding:.5rem;color:#eee;background:linear-gradient(145deg,#222b39,#101b2d);font:600 .85rem/1.4 var(--font-sans)}
+.official-clip__poster{width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1rem;padding:clamp(.65rem,3vw,2rem)}
+.official-clip__poster img{width:100%;max-height:100%;object-fit:contain}
+.official-clip__poster>div{display:grid;gap:1rem;justify-items:start}
+.official-clip__screen .clip-inline,.clip-inline{position:static;display:inline-flex;min-height:44px;align-items:center;background:transparent;color:inherit;border:1px solid currentColor;padding:.45rem .65rem;font-size:.8rem;cursor:pointer;text-align:left}
+.studio-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;padding-block:1.4rem}
+.studio-quick-actions a{display:grid;gap:.65rem;border:1px solid #77ff9e66;background:#0d2115;padding:clamp(.75rem,2vw,1.5rem)}
+.studio-quick-actions a strong{font:650 clamp(1.1rem,2vw,1.7rem)/1.2 ui-monospace,monospace}
+.studio-quick-actions small,.studio-quick-actions a span{font-size:.8rem}
+body:has(.site-header[data-universe="studio"]) main h1{font-size:clamp(2rem,5.2vw,5.5rem)}
+body:has(.site-header[data-universe="studio"]) main h2{font-size:clamp(1.45rem,3vw,2.8rem);line-height:1.2}
+body:has(.site-header[data-universe="studio"]) main h3{font-size:clamp(1.05rem,2vw,1.65rem)}
+body:has(.site-header[data-universe="studio"]) main{padding-bottom:4rem}
+body:has(.site-header[data-universe="studio"]) :is(#calendrier,#mix,#brief){scroll-margin-top:7rem}
+@media(max-width:600px){.catalogue-compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.studio-quick-actions{grid-template-columns:1fr}.official-clip__poster{grid-template-columns:1fr 1fr}.official-clip__poster .button{font-size:.72rem;min-height:40px;padding:.45rem}.official-clip__screen .clip-inline{font-size:.65rem}}

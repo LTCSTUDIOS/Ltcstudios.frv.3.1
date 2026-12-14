@@ -20,7 +20,7 @@ export default function ProjetsPage() {
         introduction="Une sélection volontairement concise de projets publiés et de catalogues en développement. Les crédits détaillés restent disponibles sur les plateformes de diffusion."
       />
 
-      <section className="catalogue-list content-section">
+      <section className="catalogue-list catalogue-compact content-section">
         {projects.map((project, index) => (
           <article
             className={
@@ -29,11 +29,7 @@ export default function ProjetsPage() {
             key={project.title}
           >
             {project.cover ? (
-              <ProjectCoverImage
-                className="catalogue-list__cover"
-                cover={project.cover}
-                sizes="(max-width: 880px) calc(100vw - 2.5rem), 32vw"
-              />
+              <Link href={project.links.find(l=>l.label==="Écouter le projet")?.href??(project.title==="VIDE"?"/projets/vide":"/marques/wolfibeat")} aria-label={"Découvrir "+project.title}><ProjectCoverImage className="catalogue-list__cover" cover={project.cover} sizes="(max-width: 600px) 45vw, 260px"/></Link>
             ) : (
               <div className="catalogue-list__visual" aria-hidden="true">
                 <span>{String(index + 1).padStart(2, "0")}</span>
