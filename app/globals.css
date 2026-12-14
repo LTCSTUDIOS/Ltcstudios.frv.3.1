@@ -2631,3 +2631,17 @@ body:has(.site-header[data-universe="studio"]) .controller-shell:not([data-contr
 .rec-intro{padding-bottom:.5rem}.master-checklist{padding-left:1.2rem;line-height:1.6}.remote-service .master-confirm{display:flex;align-items:flex-start;gap:.65rem}.remote-service .master-confirm input{width:1.2rem;height:1.2rem;flex:none;margin-top:.15rem;accent-color:#77ff9e}
 @media(max-width:700px){.service-selector{grid-template-columns:1fr}.controller-quick{right:.65rem;bottom:max(.65rem,env(safe-area-inset-bottom));font-size:.65rem;padding:.55rem .65rem}}
 @media(prefers-reduced-motion:reduce){.orbit-pulse{display:none}}
+
+.radio-console[data-station="skylen"]{--radio-accent:#83b0ff}
+.radio-console[data-station="seaklone"]{--radio-accent:#a8c6e8}
+.radio-console[data-station="wolfibeat"]{--radio-accent:#e2d6a9}
+.radio-console[data-station="studio"]{--radio-accent:#77ff9e}
+.radio-console[data-station="rdlo"]{--radio-accent:#bfc0c3}
+.radio-console[data-station="ltc"]{--radio-accent:#e2c700}
+.radio-console{border-bottom-color:var(--radio-accent)}
+.radio-console .radio-console__dial button[aria-pressed=true]{background:var(--radio-accent);color:#111;border-color:var(--radio-accent)}
+.radio-track-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:.6rem;margin-top:1rem}
+.radio-track-grid button{display:grid;grid-template-columns:2rem minmax(0,1fr) 1rem;gap:.65rem;align-items:center;text-align:left;min-height:64px;padding:.65rem;border:1px solid #666;background:#191c1b;color:white;cursor:pointer}
+.radio-track-grid button[aria-pressed=true]{border-color:var(--radio-accent);box-shadow:inset 3px 0 var(--radio-accent)}
+.radio-track-grid small{display:block;color:#ccc;margin-top:.25rem}
+.radio-track-index{color:var(--radio-accent);font-family:monospace}.radio-skip{display:flex;gap:.25rem}

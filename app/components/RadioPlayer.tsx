@@ -2,27 +2,34 @@
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {getRadioTracks,radioNames,type RadioUniverse} from "../data/media";
+type Tune={station:RadioUniverse;index?:number;play?:boolean};
 export default function RadioPlayer({universe}:{universe:RadioUniverse}){
  const [manual,setManual]=useState<RadioUniverse|null>(null);
- const station=manual??universe;
- const tracks=getRadioTracks(station);
+ const station=manual??universe,tracks=getRadioTracks(station);
  const [selection,setSelection]=useState<{station:RadioUniverse;index:number}>({station:"ltc",index:0});
  const [status,setStatus]=useState("");
- const audio=useRef<HTMLAudioElement>(null);
- const index=selection.station===station?selection.index%Math.max(1,tracks.length):0;
- const track=tracks[index];
+ const audio=useRef<HTMLAudioElement>(null),resume=useRef(false);
+ const index=selection.station===station?Math.min(selection.index,Math.max(0,tracks.length-1)):0;
+ const track=tracks[index],src=track?.src;
  useEffect(()=>{
-   function choose(e:Event){const s=(e as CustomEvent<RadioUniverse>).detail;if(Object.hasOwn(radioNames,s)){setManual(s);setStatus("");setSelection({station:s,index:0});}}
-   function follow(){setManual(null);}
-   function pauseVideo(e:Event){if(e.target instanceof HTMLVideoElement&&!e.target.muted)audio.current?.pause();}
+   function choose(e:Event){const detail=(e as CustomEvent<RadioUniverse|Tune>).detail;const t=typeof detail==="string"?{station:detail}:detail;
+   if(!t||!Object.hasOwn(radioNames,t.station))return;
+   const list=getRadioTracks(t.station),i=Number.isInteger(t.index)&&t.index!>=0&&t.index!<list.length?t.index!:0;
+   resume.current=Boolean(t.play||audio.current&&!audio.current.paused);
+   setManual(t.station);setSelection({station:t.station,index:i});setStatus("");
+   if(t.play&&audio.current?.getAttribute("src")===list[i]?.src){void audio.current.play().catch(()=>setStatus("Appuyez sur lecture pour démarrer."));resume.current=false;}
+   }
+   function follow(){resume.current=false;audio.current?.pause();setManual(null);}
+   function pauseVideo(e:Event){if(e.target instanceof HTMLVideoElement&&!e.target.muted){resume.current=false;audio.current?.pause()}}
    window.addEventListener("ltc:radio:station",choose);window.addEventListener("ltc:radio:follow",follow);document.addEventListener("play",pauseVideo,true);
    return()=>{window.removeEventListener("ltc:radio:station",choose);window.removeEventListener("ltc:radio:follow",follow);document.removeEventListener("play",pauseVideo,true);};
  },[]);
- function next(){setSelection({station,index:(index+1)%Math.max(1,tracks.length)});setStatus("");}
- return <div id="ltc-radio-player" className="ltc-radio" aria-label={radioNames[station]}><div className="ltc-radio__copy">
+ useEffect(()=>{const a=audio.current;if(resume.current&&src&&a){resume.current=false;void a.play().catch(()=>setStatus("Appuyez sur lecture pour démarrer."))}},[src]);
+ function move(offset:number,ended=false){if(!tracks.length)return;resume.current=ended||Boolean(audio.current&&!audio.current.paused);const next=(index+offset+tracks.length)%tracks.length;if(next===index){if(audio.current&&resume.current){audio.current.currentTime=0;void audio.current.play().catch(()=>setStatus("Appuyez sur lecture pour démarrer."))}resume.current=false;return;}setSelection({station,index:next});setStatus("")}
+ return <div id="ltc-radio-player" data-station={station} data-track={track?.id} className="ltc-radio" aria-label={radioNames[station]}><div className="ltc-radio__copy">
  <Link href="/radio"><strong>{radioNames[station]}</strong></Link>
- {track?<><span>{track.artist} — {track.title}</span><audio ref={audio} src={track.src} controls preload="none" aria-label={track.title} onPlay={()=>{document.querySelectorAll("video").forEach(v=>{if(!v.muted)v.pause()});setStatus("")}} onError={()=>setStatus("Audio indisponible")} onEnded={next}/></>:<span>Programmation à venir</span>}
+ {track?<><span>{track.artist} — {track.title}</span><audio ref={audio} src={src} controls preload="none" aria-label={track.title} onPlay={()=>{setManual(station);document.querySelectorAll("video").forEach(v=>{if(!v.muted)v.pause()});setStatus("")}} onError={()=>setStatus("Audio indisponible")} onEnded={()=>move(1,true)}/></>:<span>Programmation à venir</span>}
  {status&&<span role="status">{status}</span>}</div>
- {tracks.length>1&&<button type="button" onClick={next} aria-label="Morceau suivant">›</button>}
+ {tracks.length>1&&<div className="radio-skip"><button type="button" onClick={()=>move(-1)} aria-label="Morceau précédent">‹</button><button type="button" onClick={()=>move(1)} aria-label="Morceau suivant">›</button></div>}
  </div>;
 }
