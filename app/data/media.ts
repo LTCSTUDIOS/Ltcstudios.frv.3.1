@@ -9,7 +9,7 @@ export function getRadioTracks(universe: RadioUniverse): RadioTrack[] {
   return universe === "ltc" ? radioTracks : radioTracks.filter(track => track.universes.includes(universe));
 }
 
-export const radioNames:Record<RadioUniverse,string>={ltc:"LTC RADIO",skylen:"SKY RADIO",seaklone:"CYCLONE RADIO",wolfibeat:"WOLF RADIO",studio:"STUDIO RADIO",rdlo:"RDLO RADIO"};
+export const radioNames:Record<RadioUniverse,string>={ltc:"LTC RADIO",skylen:"SKY RADIO",seaklone:"CYCLONE RADIO",wolfibeat:"WOLF RADIO",studio:"TALP RADIO",rdlo:"RDLO RADIO"};
 
 export const radioRoutes:Record<RadioUniverse,string>={ltc:"/radio",skylen:"/artistes/skylen/radio",seaklone:"/artistes/seaklone/radio",wolfibeat:"/beatmakers/wolfibeat/radio",studio:"/ingenieurs-son/tom-a-la-prod/radio",rdlo:"/artistes/rdlo/radio"};
 export const skylenDVDs:SkyDVD[]=[];

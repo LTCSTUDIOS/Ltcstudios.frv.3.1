@@ -2788,3 +2788,46 @@ body:has(.site-header[data-universe="skylen"]) .site-header{background:#000}
 .sky-video-bank button[aria-pressed=true]{border-color:#eee;box-shadow:inset 2px 0 #eee;background:#333}
 .sky-video-bank button small{color:#bbb}.sky-tv-bottom>span{min-width:0;overflow-wrap:anywhere;font-size:.65rem}.sky-tv-bottom button:disabled{opacity:.4}
 .sky-tv-unit .skylen-video:has(video){aspect-ratio:16/9;min-height:0}.sky-tv-unit .skylen-video video{object-fit:contain;max-height:65svh}
+
+/* POCKET 2077 — transport status, tactile hardware, distinct host skins. */
+.radio-signal{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:22px;color:inherit;flex:none}
+.radio-signal i{display:block;width:3px;height:15px;border-radius:2px;background:currentColor;transform:scaleY(.25);opacity:.55}
+.radio-signal[data-playing=true] i{animation:signal-level .85s ease-in-out infinite alternate;opacity:1}
+.radio-signal i:nth-child(2){animation-delay:-.38s;height:20px}.radio-signal i:nth-child(3){animation-delay:-.61s;height:13px}.radio-signal i:nth-child(4){animation-delay:-.19s;height:19px}.radio-signal i:nth-child(5){animation-delay:-.5s;height:10px}
+@keyframes signal-level{0%{transform:scaleY(.25)}100%{transform:scaleY(1)}}
+.ltc-radio{container-type:normal;display:flex;align-items:center;gap:.45rem;min-height:54px;padding:.45rem .6rem;border-radius:.75rem;background:color-mix(in srgb,var(--universe-bg,#f0eee6) 93%,var(--universe-fg,#151515));box-shadow:inset 0 1px #ffffff18,0 .2rem .8rem #0001}
+.ltc-radio__copy{display:grid;grid-template-columns:minmax(0,1fr) 36px;column-gap:.35rem;align-items:center}
+.ltc-radio__copy a{grid-column:1;display:flex;align-items:center;gap:.35rem;min-width:0}.ltc-radio__copy>span{grid-column:1}
+.ltc-radio__copy audio{display:none!important}.ltc-radio .compact-play{grid-column:2;grid-row:1/3;display:grid;place-items:center;min-height:36px;width:36px;border-radius:50%;background:var(--universe-accent,#e2c700);color:var(--universe-bg,#151515);border:1px solid currentColor}
+.header-radio-mark{color:var(--universe-accent,#756100);display:grid;place-items:center;width:25px;flex:none}
+.header-radio-state{font:650 .53rem ui-monospace,monospace;white-space:nowrap;opacity:.8}
+.ltc-radio[data-playing=true] .header-radio-state{color:var(--universe-accent,#756100)}
+.ltc-radio .header-radio-open{min-height:36px;min-width:28px;display:grid;place-items:center;padding:0;border-radius:.4rem}
+.ltc-radio .radio-skip{display:none}
+.pocket-hardware{display:flex;align-items:center;justify-content:space-between;font:600 .55rem ui-monospace,monospace;letter-spacing:.1em;opacity:.7;padding:.25rem .4rem .55rem}
+.pocket-hardware i{width:7px;height:7px;border-radius:50%;background:#0007;box-shadow:inset 0 1px 2px #000b}
+.pocket-device{position:relative;max-width:350px;border:2px solid var(--player-edge);border-radius:2.1rem;background:linear-gradient(145deg,#ffffff22,transparent 35%,#0004),var(--player-shell);box-shadow:0 2rem 4rem #0008,inset 0 0 0 3px #ffffff12,inset 0 -7px 10px #0004}
+.pocket-screen{box-shadow:inset 0 0 1.6rem #0009,0 1px 1px #fff3;min-height:13rem}
+.pocket-screen__signal,.dock-signal-line{display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:var(--player-accent,var(--dock-accent));font:600 .58rem ui-monospace,monospace;margin-top:.4rem}
+.pocket-wheel{background:radial-gradient(circle,var(--player-shell) 0 29%,#ffffff18 30%,#0002 70%);border:2px solid var(--player-edge);box-shadow:inset 0 2px 3px #fff3,0 5px 10px #0005}
+.pocket-wheel button:active{background:#0002;transform:scale(.96)}
+.pocket-speaker{height:13px;width:65%;margin:.65rem auto .3rem;background:radial-gradient(circle,#0008 1.5px,transparent 2px) 0 0/7px 7px;opacity:.8}
+.pocket-radio[data-skin="studio"] .pocket-device,.pocket-radio[data-skin="studio"] .pocket-screen{border-radius:.5rem}.pocket-radio[data-skin="studio"] .pocket-screen{background:repeating-linear-gradient(0deg,#77ff9e08 0 1px,transparent 1px 4px),#030b06}
+.pocket-radio[data-skin="wolfibeat"] .pocket-device{border-radius:.85rem}.pocket-radio[data-skin="wolfibeat"] .pocket-wheel{border-radius:.8rem}
+.pocket-radio[data-skin="seaklone"] .pocket-cover{border-radius:50%}
+.pocket-radio[data-skin="skylen"] .pocket-device{background:linear-gradient(135deg,#242424,#070707 55%,#111)}
+.radio-dock__trigger .radio-signal{color:var(--dock-accent);height:18px}.radio-dock__panel{box-shadow:0 1.5rem 4rem #0008,inset 0 0 0 3px #ffffff09}
+.terminal-live{display:flex;align-items:center;gap:.4rem}.terminal-live i{width:.45rem;height:.45rem;background:#77ff9e;border-radius:50%;box-shadow:0 0 7px #77ff9e}
+.terminal-cursor{animation:terminal-blink 1.4s steps(2,end) infinite}.pad-indicators{letter-spacing:.18em;color:#e2d6a9}
+@keyframes terminal-blink{50%{opacity:0}}
+.universe-controller[data-controller="studio"] nav{background:repeating-linear-gradient(0deg,#77ff9e08 0 1px,transparent 1px 5px),#050d08;box-shadow:0 1rem 2rem #0008,inset 0 0 20px #77ff9e12}
+.universe-controller[data-controller="studio"] nav a::before{content:">";color:#77ff9e;position:absolute;left:.35rem;top:.5rem}.universe-controller[data-controller="studio"] nav a{position:relative;padding-left:1.2rem}
+.universe-video-library{padding:clamp(1rem,4vw,4rem) var(--page-padding);background:var(--universe-bg,#111);color:var(--universe-fg,#eee)}
+.universe-video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),230px));gap:.8rem;margin-block:1.5rem}
+.universe-video-grid button{display:grid;gap:.75rem;text-align:left;min-height:140px;padding:.8rem;border:1px solid var(--universe-accent,#aaa);background:var(--universe-panel,#191919);color:inherit;cursor:pointer}
+.universe-video-grid button[aria-pressed=true]{box-shadow:inset 3px 0 var(--universe-accent,#aaa)}
+.universe-video-grid img{width:100%;height:auto;max-height:160px;object-fit:contain}
+.universe-video-library .official-clip{padding:0!important}.universe-video-library .official-clip__screen{max-width:850px;margin-inline:auto}
+.universe-video-empty{border:1px solid currentColor;padding:1rem;max-width:680px;opacity:.9}
+@media(max-width:600px){.header-radio-mark{width:16px}.header-radio-state{display:none}.ltc-radio{gap:.25rem;padding:.3rem;min-height:46px}.ltc-radio .header-radio-open{min-width:24px}.ltc-radio .compact-play{width:30px;min-height:34px}.ltc-radio__copy{grid-template-columns:minmax(0,1fr) 30px}.radio-dock__trigger .radio-signal{display:none}}
+@media(prefers-reduced-motion:reduce){.radio-signal i,.terminal-cursor{animation:none!important}}
