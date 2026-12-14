@@ -2519,3 +2519,25 @@ body:has(.site-header[data-universe="studio"]) main .page-hero{background-image:
 .official-clip__message a{color:white;border-bottom:1px solid white}
 @media(max-width:780px){.sky-tv-shell{grid-template-columns:1fr}.sky-remote__channels{grid-template-columns:repeat(5,minmax(0,1fr))}.sky-remote__channels a{font-size:.62rem}.studio-equipment-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.sky-tv-unit .skylen-crt::after{background-position:0 0}.universe-signal{display:none}}
+
+.studio-service-tabs{display:flex;flex-wrap:wrap;gap:.65rem;padding-block:1rem}
+.studio-service-tabs a,.clip-controls button{border:1px solid currentColor;padding:.75rem;min-height:44px}
+.studio-service-tabs a:hover{background:var(--universe-accent,var(--ltc-yellow));color:var(--ink)}
+.remote-service{scroll-margin-top:7rem;display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,4vw,3rem)}
+.remote-service form{display:grid;gap:.8rem}
+.remote-service label{display:grid;gap:.25rem;font-size:.85rem}
+.remote-service :is(input,textarea){width:100%;padding:.75rem;border:1px solid var(--line);border-radius:0}
+.remote-service h2{font-size:clamp(1.7rem,3vw,2.7rem)}
+.clip-controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}.clip-note{font-size:.85rem}
+.universe-signal[data-signal="seaklone"]{animation-duration:1960ms;color:#b5d2f3}
+.universe-signal[data-signal="seaklone"] .studio-deconstruct{background:#101b2d;color:#d4e5ff}
+.universe-signal[data-signal="seaklone"] .studio-deconstruct span{color:#82b5ef}
+.universe-signal[data-signal="seaklone"] .universe-signal__copy{animation:cyclone-arrival 1750ms ease-out both}
+@keyframes cyclone-arrival{0%,32%{opacity:0;transform:scale(.85) rotate(-5deg)}60%{opacity:1;transform:scale(1.015);text-shadow:2px 0 #83b0ff}85%,100%{opacity:1;transform:none;text-shadow:none}}
+.site-header[data-universe="seaklone"] .universe-wordmark{animation:none}
+.wolf-collabs{display:grid;gap:.65rem;max-width:48rem}.wolf-collabs a{border-bottom:1px solid currentColor;padding:.6rem 0}
+.resource-status{font-size:.9rem}.resource-status span{color:var(--universe-accent);margin-right:.5rem}
+body:has(.site-header[data-universe="wolfibeat"]) main h1{font-size:clamp(2.5rem,6.5vw,6.5rem)}
+body:has(.site-header[data-universe="wolfibeat"]) main h2{font-size:clamp(1.5rem,3.8vw,3.25rem)}
+@media(max-width:720px){.remote-service{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.universe-signal{display:none}}

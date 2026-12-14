@@ -98,7 +98,7 @@ export default function SeaKlonePage() {
       <section className="next-panel content-section">
         <p className="eyebrow">Prochaine entrée</p>
         <h2>Les productions qui nourrissent la maison.</h2>
-        <TextLink href="/beatmakers/wolfibeat">Découvrir WOLFIBEAT</TextLink>
+        <div className="action-row"><TextLink href="/">← Entrée 00 / LTC Studios</TextLink><TextLink href="/beatmakers/wolfibeat">Entrée 02 / WOLFIBEAT</TextLink></div>
       </section>
     </>
   );

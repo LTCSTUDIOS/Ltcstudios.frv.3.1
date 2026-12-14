@@ -4,11 +4,11 @@ import ProjectBrief from "../../components/ProjectBrief";
 import type { Metadata } from "next";
 import {
   PlatformList,
-  ProjectCoverImage,
   SectionHeading,
   TextLink,
 } from "../../components/Elements";
-import { platformLinks, projects } from "../../data/site";
+import { platformLinks } from "../../data/site";
+import tracks from "../../data/seaklone-tracks.json";
 
 export const metadata: Metadata = {
   title: "WOLFIBEAT",
@@ -18,27 +18,20 @@ export const metadata: Metadata = {
 };
 
 export default function WolfibeatPage() {
-  const catalogue = projects.find(
-    (project) => project.title === ".wav | volume.1",
-  );
-
   const shop = platformLinks.wolfibeat.find(link => link.label === "BeatStars");
 
   return (
     <>
       <MusicHero name="WOLFIBEAT" role="Beatmaker · LTC Studios"
         introduction="Pianos mélancoliques, cordes et drums trap. Choisissez une instru pour poser votre voix, ou partons de votre maquette pour en composer une."
-        cover={catalogue?.cover} caption={catalogue && catalogue.title + " · Archive inédite"}>
+        >
         {shop && <Link className="button button--paper" href="/beatmakers/wolfibeat/store">Écouter et acheter des productions</Link>}
         <a href="#brief">Commander une prod sur mesure</a>
         <a href="#artist-contact">Contact WOLFIBEAT ↓</a>
       </MusicHero>
 
-      <section className="content-section" aria-labelledby="reperes"><p className="eyebrow">Sélection WOLFIBEAT</p><h2 id="reperes">Trois repères pour votre voix.</h2>
-        <dl className="beat-references">{[["Golden Hour","112 BPM · mi mineur"],["After Rain","138 BPM · ré dièse mineur"],["3AM","142 BPM · fa dièse mineur"]].map(([name,key])=><div key={name}><dt>{name}</dt><dd>{key}</dd></div>)}</dl>
-        <Link className="text-link" href="/beatmakers/wolfibeat/store">Écouter le catalogue Beat Store →</Link>
-        <p><a className="text-link" href="#brief">Décrire une direction musicale →</a></p>
-      </section>
+      <section className="content-section" aria-labelledby="reperes"><p className="eyebrow">WOLFIBEAT / LISTEN</p><h2 id="reperes">Écouter les productions.</h2><p>Le catalogue commercial est accessible sur BeatStars. Les écoutes internes seront ouvertes après ajout des fichiers autorisés.</p><div className="action-row"><Link className="button button--paper" href="/beatmakers/wolfibeat/store">Beat Store →</Link><a className="text-link" href="https://www.youtube.com/@WOLFIBEAT" target="_blank" rel="noopener">YouTube WOLFIBEAT ↗</a></div>
+      <h3>Collaborations avec SeaKlone</h3><div className="wolf-collabs">{tracks.filter(t=>/wolfibeat/i.test(t.title)).map(t=><a key={t.url} href={t.url} target="_blank" rel="noopener">{t.title} · {t.year} ↗</a>)}</div></section>
       <section className="brand-manifesto content-section">
         <div className="brand-manifesto__title">
           <p className="eyebrow">Univers 02</p>
@@ -100,51 +93,9 @@ export default function WolfibeatPage() {
           <article><span>01</span><h3>Drum kits</h3><p>Kicks, snares, hi-hats et percussions originales.</p></article>
           <article><span>02</span><h3>Loop & sample packs</h3><p>Matières mélodiques et textures, avec conditions de licence explicites.</p></article>
           <article><span>03</span><h3>Guides PDF</h3><p>Beatmaking, composition et organisation de projet.</p></article>
-        </div><p>Aucun achat ni téléchargement ouvert pour le moment.</p>
+        </div><p className="resource-status"><span aria-hidden="true">▰ ▰ ▱ ▱</span> En préparation — aucun téléchargement ni achat ouvert.</p>
       </section>
       <ProjectBrief brand="wolfibeat" />
-
-      {catalogue ? (
-        <section className="featured-record featured-record--visual content-section">
-          {catalogue.cover ? (
-            <ProjectCoverImage
-              className="featured-record__cover"
-              cover={catalogue.cover}
-              sizes="(max-width: 880px) calc(100vw - 2.5rem), 42vw"
-            />
-          ) : null}
-          <div>
-            <p className="eyebrow">Pièce d’archive · {catalogue.status}</p>
-            <h2>{catalogue.title}</h2>
-            <p>{catalogue.description}</p>
-            {catalogue.details ? (
-              <ul className="featured-record__details">
-                {catalogue.details.map((detail) => (
-                  <li key={detail}>{detail}</li>
-                ))}
-              </ul>
-            ) : null}
-            <p className="featured-record__note">
-              Cette pochette témoigne d’un projet instrumental conçu mais
-              jamais commercialisé. Elle est présentée comme archive créative,
-              pas comme une sortie disponible.
-            </p>
-          </div>
-          <div className="featured-record__links">
-            {catalogue.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {link.label}
-                <span aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </div>
-        </section>
-      ) : null}
 
       <section className="next-panel content-section">
         <p className="eyebrow">Prochaine entrée</p>

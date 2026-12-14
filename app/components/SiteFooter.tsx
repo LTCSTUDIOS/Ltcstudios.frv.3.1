@@ -7,7 +7,7 @@ import { creativeUniverses, primaryNavigation, site, universeThemes } from "../d
 export function SiteFooter() {
   const pathname=usePathname();
   const universe=universeThemes.find(({path})=>pathname===path||pathname?.startsWith(path+"/"));
-  const contact=universe?.key==="skylen"?{href:"https://linktr.ee/skylenthecreator",label:"Contacter SKYLEN. · Réseaux"}:universe?.key==="seaklone"?{href:"mailto:seaklone.ltc@gmail.com",label:"seaklone.ltc@gmail.com"}:universe?.key==="studio"?{href:"mailto:tomalaprod.ltc@gmail.com",label:"tomalaprod.ltc@gmail.com"}:universe?.key==="wolfibeat"?{href:"https://www.instagram.com/wolfibeat.ltc/",label:"WOLFIBEAT · Instagram"}:{href:"mailto:"+site.email,label:site.email};
+  const contact=universe?.key==="skylen"?{href:"https://linktr.ee/skylenthecreator",label:"Contacter SKYLEN. · Réseaux"}:universe?.key==="seaklone"?{href:"mailto:"+site.email+"?subject=SeaKlone%20-%20Booking",label:"Booking SeaKlone · "+site.email}:universe?.key==="studio"?{href:"mailto:tomalaprod.ltc@gmail.com",label:"tomalaprod.ltc@gmail.com"}:universe?.key==="wolfibeat"?{href:"https://www.instagram.com/wolfibeat.ltc/",label:"WOLFIBEAT · Instagram"}:{href:"mailto:"+site.email,label:site.email};
   return (
     <footer className="site-footer" id="artist-contact">
       <div className="site-footer__lead">

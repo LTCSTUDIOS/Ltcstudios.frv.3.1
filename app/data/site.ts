@@ -204,32 +204,7 @@ export const projects: Project[] = [
       },
     ],
   },
-  {
-    year: "Archives",
-    title: ".wav | volume.1",
-    kind: "Album instrumental",
-    owner: "WOLFIBEAT",
-    description:
-      "Une tape instrumentale conçue comme un objet physique : studio nocturne, textures analogiques et productions émotionnelles.",
-    details: ["Projet inédit", "Volume fondateur", "Catalogue WOLFIBEAT"],
-    status: "Non publié",
-    cover: {
-      src: "/media/wolfibeat/wav-volume-1.webp",
-      alt: "Pochette officielle du projet inédit « .wav | volume.1 » de WOLFIBEAT",
-      width: 960,
-      height: 960,
-    },
-    links: [
-      {
-        label: "Chaîne YouTube WOLFIBEAT",
-        href: "https://www.youtube.com/@WOLFIBEAT",
-      },
-      {
-        label: "Beat Store — licences",
-        href: "/beatmakers/wolfibeat/store",
-      },
-    ],
-  },
+
 ];
 
 export const platformLinks = {

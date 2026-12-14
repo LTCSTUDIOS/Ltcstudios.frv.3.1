@@ -27,7 +27,7 @@ export default function TomALaProdPage() {
         introduction="Enregistrer l’intention, organiser l’énergie et livrer un son qui fonctionne partout sans effacer ce qui rend l’artiste reconnaissable."
       />
 
-      <section className="studio-quick-actions content-section" aria-label="Réservations rapides"><Link href="/ingenieurs-son/tom-a-la-prod/reserver#calendrier"><small>01 / RECORD</small><strong>2 h de studio</strong><span>80 € · Demander un créneau →</span></Link><Link href="#mix"><small>02 / MIX</small><strong>Mixage à distance</strong><span>100 € · Voir le forfait →</span></Link><Link href="#brief"><small>03 / PROJECT</small><strong>Sur mesure</strong><span>Présenter mon projet →</span></Link></section>
+      <section className="studio-quick-actions content-section" aria-label="Réservations rapides"><Link href="/ingenieurs-son/tom-a-la-prod/reserver#calendrier"><small>01 / RECORD</small><strong>2 h de studio</strong><span>80 € · Demander un créneau →</span></Link><Link href="/ingenieurs-son/tom-a-la-prod/reserver#mixage"><small>02 / MIX</small><strong>Mixage à distance</strong><span>100 € · Voir le forfait →</span></Link><Link href="/ingenieurs-son/tom-a-la-prod/reserver#mastering"><small>03 / MASTER</small><strong>Mastering stéréo</strong><span>40 € · Demander un master →</span></Link></section>
       <section id="session-mobile" className="content-section studio-mobile-info">
         <p className="eyebrow">MOBILE / RECORD</p><h2>Studio mobile.</h2><p>Enregistrement et production sur place, selon le lieu et les conditions techniques. Déplacement et matériel à convenir avant la session.</p>
         <Link className="button button--paper" href="#brief">Demander une session mobile</Link>
@@ -115,7 +115,7 @@ export default function TomALaProdPage() {
         <p>Retrouvez les fichiers à préparer pour une prise de voix, un mix ou un mastering. Vous pouvez télécharger votre fiche avant de contacter Tom.</p>
         <Link className="button button--ink" href="/ingenieurs-son/tom-a-la-prod/espace-studio">Découvrir l’espace studio</Link>
       </section>
-      <section id="mix" className="scope-panel content-section"><h2>Faire mixer un morceau</h2><p>Travail à distance possible. Présentez votre titre, le nombre de pistes et votre échéance.</p><Link href="#brief">Demander un mix à partir du forfait à 100 € →</Link></section>
+      <section id="mix" className="scope-panel content-section"><h2>Faire mixer un morceau</h2><p>Travail à distance possible. Présentez votre titre, le nombre de pistes et votre échéance.</p><Link href="/ingenieurs-son/tom-a-la-prod/reserver#mixage">Demander un mix à partir du forfait à 100 € →</Link></section>
       <ProjectBrief brand="studio" />
     </>
   );

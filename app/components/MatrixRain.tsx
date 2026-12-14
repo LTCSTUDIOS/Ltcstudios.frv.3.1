@@ -91,7 +91,7 @@ export default function MatrixRain() {
   return <div className={styles.layer}>
     {enabled && <canvas ref={canvas} className={styles.rain} aria-hidden="true"/>}
     <div className={styles.dock}>
-      {!booking&&<><Link className={styles.action} href="/marques/tom-a-la-prod/reserver#calendrier">Studio 2 h · 80 €</Link><Link className={styles.action} href="/marques/tom-a-la-prod#mix">Mix · 100 €</Link></>}
+      {!booking&&<><Link className={styles.action} href="/ingenieurs-son/tom-a-la-prod/reserver#calendrier">Studio 2 h · 80 €</Link><Link className={styles.action} href="/ingenieurs-son/tom-a-la-prod/reserver#mixage">Mix · 100 €</Link></>}
     <button className={styles.toggle} type="button" aria-pressed={enabled} onClick={()=>setEnabled(v=>!v)}>
       {enabled ? "MATRIX / ON" : "MATRIX / OFF"}
     </button>
