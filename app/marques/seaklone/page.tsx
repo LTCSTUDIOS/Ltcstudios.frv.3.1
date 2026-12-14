@@ -31,11 +31,11 @@ export default function SeaKlonePage() {
       <MusicHero name="SeaKlone" role="Artiste · LTC Studios"
         introduction="Du rap français où le piano, les silences et la voix portent des textes sur le manque et les liens qui restent."
         >
-        {listen && <a className="button button--paper" href={listen.href}>Écouter {latest?.title}</a>}
+        {listen && <a target="_blank" rel="noopener noreferrer" className="button button--paper" href={listen.href}>Écouter {latest?.title}</a>}
         <Link href="/projets/vide">Découvrir l’EP VIDE</Link>
         <Link href="/artistes/seaklone/booking">Press kit · Booking</Link>
         <a href="#clip">Voir le clip de VIDE ↓</a>
-        <a href="https://linktr.ee/SeaKlone.ltc">Linktree ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://linktr.ee/SeaKlone.ltc">Linktree ↗</a>
         <Link href="/artistes/seaklone/sorties">Toutes les sorties →</Link>
         <a href="#brief">Proposer une collaboration</a>
       </MusicHero>
@@ -50,12 +50,12 @@ export default function SeaKlonePage() {
           {seakloneProjects.map(project=>{
             const url=project.links.find(link=>link.label==="Écouter le projet")?.href;
             return <article className="release-mini" key={project.title}>
-              {project.cover && url && <a className="release-mini__cover" href={url} aria-label={"Écouter "+project.title}>
+              {project.cover && url && <a target="_blank" rel="noopener noreferrer" className="release-mini__cover" href={url} aria-label={"Écouter "+project.title}>
                 <ProjectCoverImage className="release-mini__image" cover={project.cover} sizes="(max-width: 600px) 30vw, 240px"/>
               </a>}
               <p className="release-mini__meta">{project.year} / {project.kind}</p>
               <h3>{project.title}</h3>
-              {url && <a className="text-link" href={url}>Écouter le projet ↗</a>}
+              {url && <a target="_blank" rel="noopener noreferrer" className="text-link" href={url}>Écouter le projet ↗</a>}
             </article>;
           })}
         </div>

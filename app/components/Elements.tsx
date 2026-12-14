@@ -1,4 +1,3 @@
-import Image from "next/image";
 import ResilientArtwork from "./ResilientArtwork";
 import Link from "next/link";
 import type { ProjectCover } from "../data/site";

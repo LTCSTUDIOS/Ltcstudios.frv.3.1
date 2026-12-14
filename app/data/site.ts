@@ -180,7 +180,7 @@ export const projects: Project[] = [
     description:
       "Un projet resserré qui transforme l’élan contrarié en point de départ artistique.",
     details: ["5 titres", "Sorti le 1er mai 2026", "SeaKlone × KYLO"],
-    cover: { src:"/api/artwork/faux-depart", alt:"Pochette officielle FAUX DÉPART",width:592,height:592 },
+    cover: { src:"/media/seaklone/faux-depart.jpg", alt:"Pochette officielle FAUX DÉPART",width:800,height:800 },
     links: [
       {
         label: "Écouter le projet",
@@ -196,7 +196,7 @@ export const projects: Project[] = [
     description:
       "Une collection de morceaux habités par la nuit, le lien et la sensation d’être de passage.",
     details: ["5 titres", "Sorti le 9 mars 2026", "Production : OJEEZ II"],
-    cover: { src:"/api/artwork/residents",alt:"Pochette officielle RÉSIDENTS",width:592,height:592 },
+    cover: { src:"/media/seaklone/residents.jpg",alt:"Pochette officielle RÉSIDENTS",width:800,height:800 },
     links: [
       {
         label: "Écouter le projet",

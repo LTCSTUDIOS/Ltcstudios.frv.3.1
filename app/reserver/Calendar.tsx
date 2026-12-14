@@ -3,14 +3,15 @@ import {useState, useRef, type FormEvent} from "react";
 import {checkSlot} from "./availability";
 import {site} from "../data/site";
 import {minimumStudioHours, studioPrice, studioRate, validStudioHours} from "../data/studio";
-import {adjacentMonth, googleStamp, monthDays, studioStart, studioZone} from "./dates";
+import {adjacentMonth, googleStamp, monthDays, dayOpen, locations, residency, sessionStart, startTimes, type LocationId, studioZone} from "./dates";
 import s from "./calendar.module.css";
 
 const monthName = new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric",timeZone:"UTC"});
 const display = new Intl.DateTimeFormat("fr-FR",{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:studioZone});
 const dateLabel = new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
 
-export default function Calendar({today}: {today:string}) {
+export default function Calendar({today,now}: {today:string;now:number}) {
+  const [location,setLocation]=useState<LocationId>("hq");
   const [day,setDay]=useState("");
   const [month,setMonth]=useState(today.slice(0,7));
   const [time,setTime]=useState("");
@@ -19,32 +20,34 @@ export default function Calendar({today}: {today:string}) {
   const [draft,setDraft]=useState<{calendar:string;email:string;body:string}>();
   const generation=useRef(0);
   const [checking,setChecking]=useState(false);
+  const [copied,setCopied]=useState("");
   const [notice,setNotice]=useState("");
   const {offset,length}=monthDays(month);
   const duration=Number(hours);
-  const price=validStudioHours(duration) ? studioPrice(duration) : "";
-  const start=studioStart(day,time);
+  const price=validStudioHours(duration) ? location==="hq" ? studioPrice(duration) : "Sur devis" : "";
+  const start=sessionStart(location,day,time,duration);
   const end=start && new Date(start.getTime()+duration*3600000);
   const validEnd=end && Number.isFinite(end.getTime());
-  function clear(){generation.current++;setChecking(false);setNotice("");setDraft(undefined);setError("");}
+  function clear(){setCopied("");generation.current++;setChecking(false);setNotice("");setDraft(undefined);setError("");}
   async function handleSubmit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!day) {setError("Choisissez le jour souhaité dans le calendrier.");return;}
-    if (!start) {setError("Cette heure est ambiguë ou inexistante au changement d’heure. Choisissez un autre horaire.");return;}
+    if (!start) {setError("Horaire indisponible pour ce lieu ou cette durée. Choisissez un autre horaire.");return;}
     if (start.getTime() <= performance.timeOrigin + event.timeStamp) {setError("Choisissez un créneau dans le futur.");return;}
     if (!price || !validEnd) {setError("Vérifiez la durée de votre session.");return;}
     const fields=new FormData(event.currentTarget);
     const title="Demande studio · " + fields.get("artist") + " · " + fields.get("service");
     const body=[title,display.format(start)+" → "+display.format(end)+" (heure de Paris)",
-      hours.replace(".",",")+" h × "+studioRate+" €/h · "+price,
-      "Gréoux-les-Bains · sur confirmation de Tom", "Réponse : "+fields.get("email"), String(fields.get("note") || "")].filter(Boolean).join("\n");
+      hours+" h · "+price,
+      locations[location]+" · sur confirmation de Tom", "Réponse : "+fields.get("email"), String(fields.get("note") || "")].filter(Boolean).join("\n");
     const calendar=new URLSearchParams({action:"TEMPLATE",text:title,dates:googleStamp(start)+"/"+googleStamp(end),ctz:studioZone,
-      add:site.email,location:"Gréoux-les-Bains, France",details:body});
+      add:site.email,location:locations[location],details:body});
     const request=++generation.current;
     setChecking(true);
-    const status=await checkSlot(day,time,duration).catch(()=>"unavailable");
+    const status=await checkSlot(day,time,duration,location).catch(()=>"unavailable");
     if (generation.current!==request) return;
     setChecking(false);
+    if(status==="invalid"){setError("Créneau invalide ou passé. Choisissez un autre horaire.");return;}
     if (status==="busy") {setDraft(undefined);setError("Ce créneau est occupé. Choisissez un autre horaire.");return;}
     setNotice(status==="free" ? "Créneau libre à la vérification. La réservation sera confirmée par Tom." :
       status==="unavailable" ? "Agenda momentanément indisponible. Tom vérifiera votre demande." : "Tom vérifiera votre créneau à réception.");
@@ -53,6 +56,13 @@ export default function Calendar({today}: {today:string}) {
   return <form id="calendrier" className={s.planner} onSubmit={handleSubmit} onChange={clear}>
     <section className={s.card}><h2>REC — choisir un jour</h2>
       <p>Réservation horaire en studio. Première mise à plat si les 20 dernières minutes sont disponibles. Pour un mix ou un master à distance, choisissez la prestation dédiée.</p>
+      {today<=residency.last && <>
+        <label>Lieu de la session<select value={location} onChange={e=>{setLocation(e.target.value as LocationId);setDay("");setTime("");setMonth(today.slice(0,7))}}>
+          <option value="hq">{locations.hq}</option>
+          <option value="madrid">Madrid · sur devis</option>
+        </select></label>
+        <p>Du 14 au 18 décembre 2026 inclus, sessions à Madrid sur devis. Reprise au QG le 19 décembre.</p>
+      </>}
       <div className={s.month}><button type="button" aria-label="Mois précédent" disabled={month<=today.slice(0,7)} onClick={()=>setMonth(adjacentMonth(month,-1))}>←</button>
         <strong aria-live="polite">{monthName.format(new Date(month+"-01T12:00:00Z"))}</strong>
         <button type="button" aria-label="Mois suivant" onClick={()=>setMonth(adjacentMonth(month,1))}>→</button></div>
@@ -60,14 +70,21 @@ export default function Calendar({today}: {today:string}) {
         {Array.from({length:offset},(_,i)=><span key={"empty"+i}/>)}
         {Array.from({length},(_,i)=>{
           const iso=month+"-"+String(i+1).padStart(2,"0");
-          return <button type="button" key={iso} disabled={iso<today} aria-pressed={day===iso}
-            aria-label={dateLabel.format(new Date(iso+"T12:00:00Z"))} onClick={()=>{setDay(iso);clear();}}>{i+1}</button>;
+          return <button type="button" key={iso} disabled={iso<today||!dayOpen(location,iso)} aria-pressed={day===iso}
+            aria-label={dateLabel.format(new Date(iso+"T12:00:00Z"))} onClick={()=>{setDay(iso);setTime("");clear();}}>{i+1}</button>;
         })}
       </div>
-      <div className={s.pair}><label>Début · heure de Paris<input type="time" value={time} onChange={e=>setTime(e.target.value)} required/></label>
-        <label>Durée en heures<input type="number" min={minimumStudioHours} step="1" value={hours} onChange={e=>setHours(e.target.value)} required/></label></div>
+      <div className={s.pair}><label>Début · Paris / Madrid
+        <select required disabled={!day} value={time} onChange={e=>setTime(e.target.value)}>
+          <option value="">Choisir</option>
+          {startTimes.map(t=>{
+            const slot=sessionStart(location,day,t,duration);
+            return <option key={t} disabled={!slot||slot.getTime()<=now} value={t}>{t}</option>
+          })}
+        </select></label>
+        <label>Durée en heures<input type="number" min={minimumStudioHours} step="1" value={hours} onChange={e=>{setHours(e.target.value);if(!sessionStart(location,day,time,Number(e.target.value)))setTime("")}} required/></label></div>
       <div className={s.total} aria-live="polite"><strong>{price || "Durée en heures entières"}</strong>
-        <span>{start && validEnd ? display.format(start)+" → "+display.format(end) : day ? dateLabel.format(new Date(day+"T12:00:00Z")) : "40 €/h · 2 h minimum"}</span></div>
+        <span>{start && validEnd ? display.format(start)+" → "+display.format(end) : day ? dateLabel.format(new Date(day+"T12:00:00Z")) : location==="hq"?studioRate+" €/h · "+minimumStudioHours+" h minimum":"Madrid · sur devis"}</span></div>
     </section>
     <section className={s.details}><h2>Votre enregistrement</h2>
       <label>Nom ou nom d’artiste<input name="artist" autoComplete="name" required maxLength={100}/></label>
@@ -79,7 +96,12 @@ export default function Calendar({today}: {today:string}) {
       {draft && <div className={s.review} aria-live="polite"><h3>Transmettre à Tom</h3><p>{notice}</p><p className={s.summary}>{draft.body}</p>
         <a className="button button--ink" href={draft.calendar} target="_blank" rel="noreferrer">Ouvrir l’invitation Google Agenda ↗</a>
         <p>Dans Google Agenda, enregistrez puis envoyez l’invitation au studio. Tom vous confirme la session ou propose un autre horaire.</p>
-        <a href={draft.email}>Envoyer la demande par email</a>
+        <a href={draft.email}>Ouvrir ma messagerie</a>
+        <p><button className="button button--ink" type="button" onClick={async()=>{
+          try{await navigator.clipboard.writeText(draft.body);setCopied("Demande copiée.")}
+          catch{setCopied("Sélectionnez le résumé ci-dessus pour le copier.")}
+        }}>Copier la demande</button> {copied}</p>
+        <p>Rien n’a encore été envoyé par le site. Envoyez l’invitation ou le message à {site.email}. Seule la réponse du studio confirme le créneau.</p>
       </div>}
     </section>
   </form>;

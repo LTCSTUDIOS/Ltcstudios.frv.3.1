@@ -2,9 +2,9 @@
 
 import { sign } from "node:crypto";
 import { validStudioHours } from "../data/studio";
-import { studioStart } from "./dates";
+import { sessionStart, type LocationId } from "./dates";
 
-export type Availability = "free" | "busy" | "manual" | "unavailable";
+export type Availability = "invalid" | "free" | "busy" | "manual" | "unavailable";
 let cachedToken: { value: string; until: number } | undefined;
 
 async function accessToken(email: string, key: string) {
@@ -24,15 +24,16 @@ async function accessToken(email: string, key: string) {
   return cachedToken.value;
 }
 
-export async function checkSlot(day: string, time: string, hours: number): Promise<Availability> {
+export async function checkSlot(day: string, time: string, hours: number, location: LocationId): Promise<Availability> {
   const id = process.env.LTC_GOOGLE_STUDIO_CALENDAR_ID;
   const email = process.env.LTC_GOOGLE_SERVICE_EMAIL;
   const key = process.env.LTC_GOOGLE_PRIVATE_KEY;
-  if (!id || !email || !key) return "manual";
+
   if (typeof day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day) || typeof time !== "string" ||
-      !/^\d{2}:\d{2}$/.test(time) || !validStudioHours(hours)) return "unavailable";
-  const start = studioStart(day, time);
-  if (!start || start.getTime() <= Date.now()) return "unavailable";
+      !/^\d{2}:\d{2}$/.test(time) || !validStudioHours(hours)) return "invalid";
+  const start = sessionStart(location, day, time, hours);
+  if (!start || start.getTime() <= Date.now()) return "invalid";
+  if (!id || !email || !key) return "manual";
   try {
     const token = await accessToken(email, key);
     const response = await fetch("https://www.googleapis.com/calendar/v3/freeBusy", {

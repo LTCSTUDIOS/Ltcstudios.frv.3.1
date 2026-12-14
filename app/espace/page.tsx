@@ -1,3 +1,4 @@
+import Dashboard from "./Dashboard";
 import Link from "next/link";
 import { available, currentMember, listeningLink } from "./access";
 import { signIn, signOut } from "./actions";
@@ -9,7 +10,7 @@ export const metadata = { title: "Mon espace", alternates: { canonical: "/espace
 export default async function MemberSpace({searchParams}: {searchParams: Promise<{acces?: string}>}) {
   const member = await currentMember();
   const url = listeningLink(member?.listeningUrl);
-  return <section className={styles.cover}>
+  return <><section className={styles.cover}>
     <div><p>LTC Studios · Espace personnel</p><h1>{member ? member.name : "Mon espace."}</h1>
       <p>{member ? member.role : "Retrouvez la note de suivi et les écoutes que le studio a préparées pour votre projet."}</p>
       <Link href="/espace-studio">Préparer une session sans compte →</Link></div>
@@ -26,5 +27,5 @@ export default async function MemberSpace({searchParams}: {searchParams: Promise
       </form> : <p>Les invitations sont fermées sur cette version.</p>}
       <Link href="/contact">Contacter le studio →</Link>
     </>}</aside>
-  </section>;
+  </section>{member && <Dashboard member={member}/>}</>;
 }

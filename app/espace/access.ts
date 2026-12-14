@@ -3,7 +3,9 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { getIronSession } from "iron-session";
 
-type Member = {
+export type Member = {
+  dashboard?: "tom" | "sky";
+  updates?: Record<string,string>;
   id: string;
   digest: string;
   name: string;

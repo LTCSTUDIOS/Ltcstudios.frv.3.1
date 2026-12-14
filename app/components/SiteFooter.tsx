@@ -15,7 +15,7 @@ export function SiteFooter() {
         <h2>{universe?.key==="skylen"?"Restons sur la même fréquence.":universe?.key==="studio"?"Prêt à enregistrer ?":universe?.key==="seaklone"?"Proposer une collaboration.":universe?.key==="wolfibeat"?"Créons la prochaine production.":"Construisons quelque chose qui mérite de durer."}</h2>
         <a
           className="button button--paper"
-          href={contact.href}
+          href={contact.href} target={contact.href.startsWith("https:")?"_blank":undefined} rel="noopener noreferrer"
         >
           Parler d’un projet
           <span aria-hidden="true">↗</span>
@@ -59,8 +59,8 @@ export function SiteFooter() {
         <div>
           <p className="footer-label">{universe? "Contact & informations":"Informations"}</p>
           <nav aria-label="Informations légales">
-            <a href={contact.href}>{contact.label}</a>
-            {universe?.key==="wolfibeat"&&<><a href={"mailto:"+site.email+"?subject=WOLFIBEAT%20-%20Contact"}>Email professionnel WOLFIBEAT (via LTC)</a><a href="https://www.youtube.com/@WOLFIBEAT">YouTube WOLFIBEAT ↗</a><Link href="/beatmakers/wolfibeat/store">Beat Store</Link></>}
+            <a href={contact.href} target={contact.href.startsWith("https:")?"_blank":undefined} rel="noopener noreferrer">{contact.label}</a>
+            {universe?.key==="wolfibeat"&&<><a href={"mailto:"+site.email+"?subject=WOLFIBEAT%20-%20Contact"}>Email professionnel WOLFIBEAT (via LTC)</a><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@WOLFIBEAT">YouTube WOLFIBEAT ↗</a><Link href="/beatmakers/wolfibeat/store">Beat Store</Link></>}
             {universe && <Link href="/contact">Contact LTC Studios</Link>}
             <Link href="/mentions-legales">Mentions légales</Link>
             <Link href="/confidentialite">Confidentialité</Link>

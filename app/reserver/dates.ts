@@ -37,3 +37,26 @@ export function adjacentMonth(month: string, step: number) {
   date.setUTCMonth(date.getUTCMonth()+step);
   return date.toISOString().slice(0,7);
 }
+export const locations = {
+  hq: "QG · Gréoux-les-Bains",
+  madrid: "Studio mobile · Madrid",
+} as const;
+export type LocationId = keyof typeof locations;
+export const residency = {first: "2026-12-14", last: "2026-12-18"};
+export const startTimes = Array.from({length:24}, (_, hour)=>String(hour).padStart(2,"0")+":00");
+
+export function dayOpen(location: LocationId, day: string) {
+  const away = day >= residency.first && day <= residency.last;
+  return location === "hq" ? !away : location === "madrid" && away;
+}
+
+export function sessionStart(location: LocationId, day: string, time: string, hours: number) {
+  if (!dayOpen(location,day) || !startTimes.includes(time) || !Number.isSafeInteger(hours) || hours <= 0) return;
+  const start = studioStart(day,time);
+  if (!start) return;
+  const last = new Date(start.getTime()+hours*3600000-1);
+  if (!Number.isFinite(last.getTime())) return;
+  const endDay = studioDay(last);
+  if (!dayOpen(location,endDay) || (location==="hq" && day < residency.first && endDay >= residency.first)) return;
+  return start;
+}

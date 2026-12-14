@@ -18,18 +18,21 @@ export default function RadioPlayer({universe}:{universe:RadioUniverse}){
    resume.current=Boolean(list.length&&(t.play||audio.current&&!audio.current.paused));
    setManual(t.station);setSelection({station:t.station,index:i});setStatus("");
    const a=audio.current;
-   if(t.play&&a&&list[i]&&a.getAttribute("src")===list[i].src){void a.play().catch(()=>setStatus("Appuyez sur lecture pour démarrer."));resume.current=false;}
+   if(a&&list[i]&&a.getAttribute("src")===list[i].src){if(t.play)void a.play().catch(()=>setStatus("Appuyez sur lecture pour démarrer."));resume.current=false;}
    }
    function follow(){resume.current=false;audio.current?.pause();setManual(null);}
-   function pauseVideo(e:Event){if(e.target instanceof HTMLVideoElement&&!e.target.muted){resume.current=false;audio.current?.pause()}}
+   function pauseVideo(e:Event){if(e.target instanceof HTMLVideoElement&&!e.target.paused&&!e.target.muted){resume.current=false;audio.current?.pause()}}
+   function silence(){resume.current=false;audio.current?.pause()}
+   window.addEventListener("ltc:video",silence);
+   document.addEventListener("volumechange",pauseVideo,true);
    window.addEventListener("ltc:radio:station",choose);window.addEventListener("ltc:radio:follow",follow);document.addEventListener("play",pauseVideo,true);
-   return()=>{window.removeEventListener("ltc:radio:station",choose);window.removeEventListener("ltc:radio:follow",follow);document.removeEventListener("play",pauseVideo,true);};
+   return()=>{window.removeEventListener("ltc:video",silence);document.removeEventListener("volumechange",pauseVideo,true);window.removeEventListener("ltc:radio:station",choose);window.removeEventListener("ltc:radio:follow",follow);document.removeEventListener("play",pauseVideo,true);};
  },[]);
  useEffect(()=>{const a=audio.current;if(resume.current&&src&&a){resume.current=false;void a.play().catch(()=>setStatus("Appuyez sur lecture pour démarrer."))}},[src]);
  function move(offset:number,ended=false){if(!tracks.length)return;resume.current=ended||Boolean(audio.current&&!audio.current.paused);const next=(index+offset+tracks.length)%tracks.length;if(next===index){if(audio.current&&resume.current){audio.current.currentTime=0;void audio.current.play().catch(()=>setStatus("Appuyez sur lecture pour démarrer."))}resume.current=false;return;}setSelection({station,index:next});setStatus("")}
  return <div id="ltc-radio-player" data-station={station} data-track={track?.id} className="ltc-radio" aria-label={radioNames[station]}><div className="ltc-radio__copy">
  <Link href={radioRoutes[station]}><strong>{radioNames[station]}</strong></Link>
- {track?<><span>{track.artist} — {track.title}</span><audio ref={audio} src={src} controls preload="none" aria-label={track.title} onPlay={()=>{setManual(station);document.querySelectorAll("video").forEach(v=>{if(!v.muted)v.pause()});setStatus("")}} onError={()=>setStatus("Audio indisponible")} onEnded={()=>move(1,true)}/></>:<span>Programmation à venir</span>}
+ {track?<><span>{track.artist} — {track.title}</span><audio ref={audio} src={src} controls preload="none" aria-label={track.title} onPlay={()=>{setManual(station);window.dispatchEvent(new Event("ltc:audio"));document.querySelectorAll("video").forEach(v=>{if(!v.muted)v.pause()});setStatus("")}} onError={()=>setStatus("Audio indisponible")} onEnded={()=>move(1,true)}/></>:<span>Programmation à venir</span>}
  {status&&<span role="status">{status}</span>}</div>
  {tracks.length>1&&<div className="radio-skip"><button type="button" onClick={()=>move(-1)} aria-label="Morceau précédent">‹</button><button type="button" onClick={()=>move(1)} aria-label="Morceau suivant">›</button></div>}
  </div>;

@@ -9,3 +9,12 @@
 
 /* Use the active theme for the entire calendar, not just selected dates. */
 .card,.review{background:var(--universe-panel,#fff);color:var(--universe-fg,#191915)}.card{border-top-color:var(--universe-accent,var(--ltc-yellow))}.month button,.grid button{background:var(--universe-bg,#fff);color:var(--universe-fg,#191915);border-color:var(--universe-accent,#b2ad9e)}.grid small{color:inherit}.grid button[aria-pressed=true]{background:var(--universe-accent,var(--ltc-yellow));color:var(--universe-bg,#191915);font-weight:750}.month button:disabled,.grid button:disabled{opacity:.55}.grid button:not(:disabled):hover,.month button:not(:disabled):hover{outline:2px solid var(--universe-accent,#191915);outline-offset:-2px}.total{background:var(--universe-bg,var(--ink));color:var(--universe-fg,#fff);border:1px solid var(--universe-accent,transparent)}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair label{min-width:0;align-content:end}
+.planner select option{background:white;color:#191915}
+.review{overflow-wrap:anywhere}
+@media(max-width:600px){
+  :global(body):has(.planner) :global(.universe-controller[data-controller="studio"]){bottom:max(.65rem,env(safe-area-inset-bottom));left:.45rem}
+  :global(body):has(.planner) :global(.universe-controller[data-controller="studio"] summary){font-size:.64rem;padding-inline:.5rem}
+  .planner :is(input,textarea,select,button,a){scroll-margin-block:7rem}
+}
