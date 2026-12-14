@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import RadioPlayer from "./RadioPlayer";
+import UniverseSignal from "./UniverseSignal";
 import { primaryNavigation, universeThemes } from "../data/site";
 
 export function SiteHeader() {
@@ -59,6 +60,7 @@ export function SiteHeader() {
           </details>
         </div>
       </header>
+      {universe && <UniverseSignal key={universe.key} universe={universe.key} name={universe.name} /> }
     </>
   );
 }

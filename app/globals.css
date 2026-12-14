@@ -2302,3 +2302,28 @@ body:has(.site-header[data-universe="wolfibeat"]) main h1 { font-weight:780; let
 .merch-collection { min-height:15rem; display:flex; flex-direction:column; justify-content:space-between; }
 .merch-collection h2 { font-size:clamp(2rem,4vw,3.8rem); margin-block:1rem; }
 .merch-collection { scroll-margin-top:6rem; }
+
+/* Signature entrances: finite, decorative, no blocked interaction or sound. */
+.universe-signal { position:fixed; inset:0; z-index:40; pointer-events:none; overflow:hidden; background:var(--universe-bg); color:var(--universe-accent); display:grid; place-items:center; isolation:isolate; animation:signal-out 760ms ease-in-out both; }
+.universe-signal__copy { display:grid; gap:.65rem; position:relative; z-index:2; text-align:center; padding:1rem; }
+.universe-signal__copy strong { font-family:var(--font-serif); font-size:clamp(2rem,9vw,7.5rem); line-height:1; letter-spacing:-.06em; overflow-wrap:anywhere; }
+.universe-signal__copy small,.universe-signal__copy span,.universe-signal__numbers { font:600 .75rem/1.5 ui-monospace,monospace; letter-spacing:.15em; }
+.universe-signal__numbers { position:absolute; inset:8% 4%; display:flex; flex-direction:column; justify-content:space-between; opacity:.25; overflow:hidden; }
+.universe-signal__numbers span:nth-child(even) { text-align:right; }
+.universe-signal__texture { position:absolute; inset:0; z-index:-1; }
+.universe-signal[data-signal="studio"] .universe-signal__texture { background:repeating-linear-gradient(0deg,transparent 0 7px,#77ff9e22 8px 9px),repeating-linear-gradient(90deg,transparent 0 31px,#77ff9e13 32px 33px); animation:signal-jolt 620ms steps(3,end) both; }
+.universe-signal[data-signal="studio"] strong { font-family:ui-monospace,monospace; animation:signal-jolt 620ms steps(3,end) both; }
+.universe-signal[data-signal="seaklone"] .universe-signal__texture { inset:-50%; background:repeating-radial-gradient(ellipse at center,transparent 0 45px,#a9bfd529 46px 48px,transparent 49px 80px); animation:cyclone-turn 760ms ease-out both; }
+.universe-signal[data-signal="skylen"] .universe-signal__texture { background:linear-gradient(115deg,#1646bd 0 42%,transparent 42% 65%,#75a9ff44 65%); animation:frame-cut 650ms cubic-bezier(.2,.8,.2,1) both; }
+.universe-signal[data-signal="wolfibeat"] .universe-signal__texture { background:repeating-linear-gradient(135deg,#46536b55 0 28px,transparent 28px 56px,#e2d6a922 56px 58px); animation:frame-cut 650ms ease-out both; }
+@keyframes signal-out { 0%,35% { opacity:1; visibility:visible; } 100% { opacity:0; visibility:hidden; } }
+@keyframes signal-jolt { 0% { transform:translateX(-10px) skewX(-5deg); } 30% { transform:translateX(8px) skewX(3deg); } 65% { transform:translateX(-3px); } 100% { transform:none; } }
+@keyframes cyclone-turn { from { transform:rotate(-30deg) scale(1.15); } to { transform:rotate(15deg) scale(.8); } }
+@keyframes frame-cut { from { transform:translateX(-18%); } to { transform:translateX(0); } }
+body:has(.site-header[data-universe="seaklone"]) { --font-serif:"Bodoni Moda Variable",Georgia,serif; }
+body:has(.site-header[data-universe="skylen"]) main :is(h1,h2,h3) { font-family:"Archivo Variable",Arial,sans-serif; font-weight:800; letter-spacing:-.045em; }
+body:has(.site-header[data-universe="wolfibeat"]) main :is(h1,h2,h3) { font-family:ui-monospace,Consolas,monospace; font-weight:650; letter-spacing:-.025em; }
+body:has(.site-header[data-universe="studio"]) main :is(h1,h2,h3) { font-family:ui-monospace,Consolas,monospace; }
+body:has(.site-header[data-universe="studio"]) main > section { position:relative; }
+body:has(.site-header[data-universe="studio"]) main > section:not(:first-child)::before { content:"// LTC AUDIO / SIGNAL"; display:block; grid-column:1/-1; color:var(--universe-accent); font:500 .68rem/1.4 ui-monospace,monospace; letter-spacing:.12em; margin-bottom:.8rem; }
+@media(prefers-reduced-motion:reduce) { .universe-signal { display:none; } }
