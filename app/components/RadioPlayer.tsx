@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
-import {getRadioTracks,radioNames,type RadioUniverse} from "../data/media";
+import {getRadioTracks,radioNames,radioRoutes,type RadioUniverse} from "../data/media";
 type Tune={station:RadioUniverse;index?:number;play?:boolean};
 export default function RadioPlayer({universe}:{universe:RadioUniverse}){
  const [manual,setManual]=useState<RadioUniverse|null>(null);
@@ -28,7 +28,7 @@ export default function RadioPlayer({universe}:{universe:RadioUniverse}){
  useEffect(()=>{const a=audio.current;if(resume.current&&src&&a){resume.current=false;void a.play().catch(()=>setStatus("Appuyez sur lecture pour démarrer."))}},[src]);
  function move(offset:number,ended=false){if(!tracks.length)return;resume.current=ended||Boolean(audio.current&&!audio.current.paused);const next=(index+offset+tracks.length)%tracks.length;if(next===index){if(audio.current&&resume.current){audio.current.currentTime=0;void audio.current.play().catch(()=>setStatus("Appuyez sur lecture pour démarrer."))}resume.current=false;return;}setSelection({station,index:next});setStatus("")}
  return <div id="ltc-radio-player" data-station={station} data-track={track?.id} className="ltc-radio" aria-label={radioNames[station]}><div className="ltc-radio__copy">
- <Link href="/radio"><strong>{radioNames[station]}</strong></Link>
+ <Link href={radioRoutes[station]}><strong>{radioNames[station]}</strong></Link>
  {track?<><span>{track.artist} — {track.title}</span><audio ref={audio} src={src} controls preload="none" aria-label={track.title} onPlay={()=>{setManual(station);document.querySelectorAll("video").forEach(v=>{if(!v.muted)v.pause()});setStatus("")}} onError={()=>setStatus("Audio indisponible")} onEnded={()=>move(1,true)}/></>:<span>Programmation à venir</span>}
  {status&&<span role="status">{status}</span>}</div>
  {tracks.length>1&&<div className="radio-skip"><button type="button" onClick={()=>move(-1)} aria-label="Morceau précédent">‹</button><button type="button" onClick={()=>move(1)} aria-label="Morceau suivant">›</button></div>}

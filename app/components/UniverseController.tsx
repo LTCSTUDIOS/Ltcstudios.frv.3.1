@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import {radioRoutes} from "../data/media";
 import {usePathname} from "next/navigation";
 import {useEffect,useRef,useState} from "react";
 type Identity="skylen"|"seaklone"|"wolfibeat"|"studio"|"rdlo";
@@ -18,7 +19,7 @@ export default function UniverseController({identity,navigation,root}:{identity:
  {identity==="wolfibeat"&&<div className="pad-display" aria-hidden="true"><span>WOLF / SAMPLER</span><strong>SELECT BANK</strong><span>● ● ● ▂ ▅ ▃ ▆</span></div>}
  {identity==="studio"&&<div className="pad-display"><span>SYS / ONLINE</span><strong>SELECT COMMAND</strong></div>}
  {navigation.map((item,i)=><Link key={item.href} href={item.href} onClick={activate}><small>{c.code} {String(i+1).padStart(2,"0")}</small>{item.label.replace(/^CH\d+\s*·\s*/,"")}</Link>)}
- <Link href="/radio" onClick={activate}><small>FM</small>RADIO ↗</Link><Link href="/" onClick={activate}><small>EXIT</small>LTC HUB ↗</Link></nav></details>
+ <Link href={radioRoutes[identity]} onClick={activate}><small>FM</small>RADIO ↗</Link><Link href="/" onClick={activate}><small>EXIT</small>LTC HUB ↗</Link></nav></details>
  {identity==="wolfibeat"&&<Link className="controller-quick" href="/beatmakers/wolfibeat/store"><span aria-hidden="true">▦</span> BEAT STORE</Link>}
  {identity==="seaklone"&&pulse>0&&<span key={pulse} className="orbit-pulse" aria-hidden="true"><i/><i/><i/></span>}
  </div>
