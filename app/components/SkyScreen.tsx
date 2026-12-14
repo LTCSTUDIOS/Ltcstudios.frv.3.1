@@ -12,7 +12,7 @@ export default function SkyScreen({disc,intro=false}:{disc:SkyDVD;intro?:boolean
     window.addEventListener("ltc:audio",close);
     return ()=>window.removeEventListener("ltc:audio",close);
   },[]);
-  if(disc.kind==="local")return <video ref={video} controls playsInline muted={intro} loop={intro} preload={intro?"metadata":"none"} src={disc.src} poster={disc.poster} aria-label={disc.title}>
+  if(disc.kind==="local")return <video ref={video} data-radio-preview={intro?"true":"false"} controls playsInline muted={intro} loop={intro} preload={intro?"metadata":"none"} src={disc.src} poster={disc.poster} aria-label={disc.title}>
     {disc.captions&&<track kind="captions" src={disc.captions} srcLang="fr" label="Français"/>}
   </video>;
   return <div className="sky-screen">

@@ -25,8 +25,8 @@ export default function RadioPlayer({universe}:{universe:RadioUniverse}){
    if(a&&list[i]&&a.getAttribute("src")===list[i].src){if(t.play)void a.play().catch(()=>setStatus("Appuyez sur lecture pour démarrer."));resume.current=false;}
    }
    function follow(){resume.current=false;audio.current?.pause();setManual(null);}
-   function pauseVideo(e:Event){if(e.target instanceof HTMLVideoElement&&!e.target.paused&&!e.target.muted){resume.current=false;audio.current?.pause()}}
-   function silence(){resume.current=false;audio.current?.pause()}
+   function silence(){resume.current=false;const a=audio.current;if(a&&!a.paused){a.pause();setStatus("Radio en pause · reprenez votre écoute quand vous le souhaitez.")}}
+   function pauseVideo(e:Event){if(e.target instanceof HTMLVideoElement&&!e.target.paused&&(!e.target.muted||e.target.dataset.radioPreview!=="true"))silence()}
    window.addEventListener("ltc:video",silence);
    document.addEventListener("volumechange",pauseVideo,true);
    window.addEventListener("ltc:radio:station",choose);window.addEventListener("ltc:radio:follow",follow);document.addEventListener("play",pauseVideo,true);

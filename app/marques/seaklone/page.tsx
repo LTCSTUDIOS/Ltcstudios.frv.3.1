@@ -28,6 +28,7 @@ export default function SeaKlonePage() {
 
   return (
     <>
+      <OfficialClip featured />
       <MusicHero name="SeaKlone" role="Artiste · LTC Studios"
         introduction="Du rap français où le piano, les silences et la voix portent des textes sur le manque et les liens qui restent."
         >
@@ -70,7 +71,6 @@ export default function SeaKlonePage() {
         </a>
       </section>
 
-      <OfficialClip />
 
       <section className="brand-manifesto content-section">
         <div className="brand-manifesto__title">

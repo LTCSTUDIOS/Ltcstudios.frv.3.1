@@ -2855,3 +2855,11 @@ body:has(.site-header[data-universe="skylen"]) .site-header{background:#000}
 .track-credits{margin:.75rem 0 0;padding:.65rem;border:1px solid currentColor;border-radius:.4rem;font-size:.72rem;overflow-wrap:anywhere}
 .track-credits summary{cursor:pointer;min-height:30px;font-weight:650}.track-credits dl{display:grid;gap:.45rem;margin:.5rem 0}.track-credits dl div{display:grid;gap:.15rem}.track-credits dt{opacity:.8;font-size:.65rem}.track-credits dd{margin:0;font-weight:600}.track-credits p{font-size:.65rem;opacity:.8}
 @media(max-width:600px){.hub-remote-dock{left:.65rem;bottom:max(.65rem,env(safe-area-inset-bottom))}}
+
+/* SeaKlone / VISION: featured official film before the artist introduction. */
+body:has(.site-header[data-universe="seaklone"]) main > .official-clip--featured{background:radial-gradient(ellipse at 70% 20%,#2d425e 0%,#101b2d 68%);padding-block:clamp(1rem,3vw,2.6rem)}
+.official-clip--featured h2{font-size:clamp(2rem,4vw,3.8rem);margin-block:.4rem 1rem}
+.official-clip--featured .official-clip__screen{max-width:1050px;margin-inline:auto;border-radius:.9rem;box-shadow:0 1.8rem 4rem #0008,0 0 0 4px #a8c6e80d}
+.official-clip--featured .official-clip__poster{min-height:clamp(220px,32vw,420px)}
+.official-clip--featured .official-clip__poster img{object-fit:contain;max-height:clamp(180px,30vw,380px)}
+.official-clip--featured .clip-controls{max-width:1050px;margin-inline:auto}
