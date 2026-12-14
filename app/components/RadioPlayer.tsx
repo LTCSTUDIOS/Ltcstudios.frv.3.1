@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { getRadioTracks, type RadioUniverse } from "../data/media";
 
@@ -28,12 +29,12 @@ export default function RadioPlayer({ universe }: { universe: RadioUniverse }) {
     return () => document.removeEventListener("play", stopRadio, true);
   }, []);
 
-  if (!track) return <div className="ltc-radio ltc-radio--empty" aria-label={names[universe]}><div className="ltc-radio__copy"><strong>{names[universe]}</strong><span>Programmation à venir</span></div></div>;
+  if (!track) return <div className="ltc-radio ltc-radio--empty" aria-label={names[universe]}><div className="ltc-radio__copy"><Link href="/radio"><strong>{names[universe]}</strong></Link><span>Programmation à venir</span></div></div>;
 
   const next = () => { setStatus(""); setSelection({ universe, index:(index+1)%tracks.length }); };
   return <div className="ltc-radio" aria-label={names[universe]}>
     <div className="ltc-radio__copy">
-      <strong>{track.artist} — {track.title}</strong>
+      <Link href="/radio"><strong>{track.artist} — {track.title}</strong></Link>
       <audio ref={audio} src={track.src} controls preload="none" aria-label={track.artist+" — "+track.title}
         onPlay={() => { document.querySelectorAll("video").forEach(video => { if(!video.muted) video.pause(); }); setStatus(""); }}
         onError={() => setStatus("Audio indisponible")}

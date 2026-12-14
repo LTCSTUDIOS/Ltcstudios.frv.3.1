@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { skylenClip } from "../data/media";
 
 export default function SkylenVideo() {
@@ -9,7 +10,7 @@ export default function SkylenVideo() {
       Votre navigateur ne prend pas en charge la vidéo.
     </video> : <div className="skylen-video__empty">
       <p>CH01 / SKYLEN TV · VIDEO SIGNAL</p>
-      <h2>SKYLEN.</h2><p>THE CREATOR</p>
+      <Image className="skylen-screen-logo" src="/media/skylen/logo-small.png" width={144} height={69} alt="SKYLEN." priority/><p>THE CREATOR</p>
       <p>Clip à la une — à venir.</p>
     </div>}
   </section>;

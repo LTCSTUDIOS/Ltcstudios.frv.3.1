@@ -12,6 +12,8 @@ const routes = [
   "/marques/tom-a-la-prod",
   "/services",
   "/merch",
+  "/radio",
+  "/marques/wolfibeat/store",
   "/projets",
   "/contact",
   "/projets/vide",

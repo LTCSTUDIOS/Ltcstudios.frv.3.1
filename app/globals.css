@@ -2406,3 +2406,17 @@ body:has(.site-header[data-universe="skylen"]) main :is(#bio,#photos),body:has(.
 .house-portal-label{display:flex;justify-content:space-between;gap:.8rem;padding:1rem var(--page-padding);border-block:1px solid var(--line);font-size:.75rem;letter-spacing:.08em}
 @media(max-width:600px){.release-mini__meta{font-size:.6rem}.release-mini .text-link{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.universe-signal{display:none}.release-mini__image img{transition:none}}
+
+/* Actual artist-supplied logo, lightweight CRT-sized derivative. */
+.skylen-wordmark-image{width:clamp(90px,10vw,144px);height:auto;object-fit:contain}
+.skylen-signal-logo{width:clamp(200px,44vw,420px);height:auto;image-rendering:auto;filter:drop-shadow(2px 0 #75a9ff88)}
+.skylen-screen-logo{width:clamp(180px,40vw,360px);height:auto;filter:drop-shadow(0 0 1.2rem #75a9ff66)}
+.radio-console{background:#121412;color:#f6f4ea;padding:clamp(1rem,5vw,5rem);border-bottom:4px solid #e2c700}
+.radio-console h1{font:800 clamp(2.4rem,9vw,7.5rem)/.95 var(--font-sans);letter-spacing:-.07em}
+.radio-console__dial{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:.75rem;margin:2rem 0}
+.radio-console__dial button{background:#262a28;color:#fff;border:1px solid #757b76;text-align:left;padding:1rem;cursor:pointer}
+.radio-console__dial button[aria-pressed=true]{background:#e2c700;color:#151512;border-color:#e2c700}
+.radio-console__dial small{display:block;margin-bottom:.6rem;font-family:monospace}
+.radio-console__now{padding:1.2rem;border:1px solid #757b76}
+.radio-console__now audio{width:min(100%,520px)}
+.radio-console button:focus-visible{outline:2px solid white;outline-offset:3px}

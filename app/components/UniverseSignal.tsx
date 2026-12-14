@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { RadioUniverse } from "../data/media";
 
 const signatures = {
@@ -12,7 +13,7 @@ export default function UniverseSignal({ universe, name }: { universe: Exclude<R
   return <div className="universe-signal" data-signal={universe} aria-hidden="true">
     <div className="universe-signal__texture"/>
     <div className="studio-deconstruct" data-origin={universe}><strong>LTC STUDIOS</strong><span>{identity.symbols}</span></div>
-    <div className="universe-signal__copy"><small>{identity.code}</small><strong>{name}</strong><span>{identity.line}</span></div>
+    <div className="universe-signal__copy"><small>{identity.code}</small>{universe==="skylen"?<Image className="skylen-signal-logo" src="/media/skylen/logo-small.png" width={144} height={69} alt="" priority/>:<strong>{name}</strong>}<span>{identity.line}</span></div>
     <div className="universe-signal__numbers">{Array.from({length:6},(_,i)=><span key={i}>{identity.symbols}</span>)}</div>
   </div>;
 }

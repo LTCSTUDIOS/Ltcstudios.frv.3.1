@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import RadioPlayer from "./RadioPlayer";
 import UniverseSignal from "./UniverseSignal";
@@ -21,7 +22,7 @@ export function SiteHeader() {
             {universe ? (
               <>
                 <Link className="wordmark universe-wordmark" key={universe.key} href={universe.path} aria-label={universe.name + " — Accueil"}>
-                  <span>{universe.name}</span>
+                  {universe.key==="skylen"? <Image className="skylen-wordmark-image" src="/media/skylen/logo-small.png" width={144} height={69} alt="SKYLEN." priority/> : <span>{universe.name}</span>}
                 </Link>
                 <Link className="universe-return" href="/">← LTC Studios</Link>
               </>
