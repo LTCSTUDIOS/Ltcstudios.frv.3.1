@@ -1,10 +1,12 @@
 import Link from "next/link";
+import SkylenVideo from "../../components/SkylenVideo";
 import s from "../../components/carnet.module.css";
 
 export const metadata = { title: "Skylen · Artiste", alternates: { canonical: "/artistes/skylen" } };
 
 export default function Skylen() {
   return <>
+    <SkylenVideo />
     <section className={s.cover}><div><p>Artiste · Beatmaker · Graphiste</p><h1>Skylen.</h1>
       <p>Chez Skylen, la spiritualité côtoie la rage. Avec SeaKlone, il passe de l’écriture en solo aux morceaux à deux, du Trièves aux environs de Madrid.</p>
       <a className="button button--paper" href="https://linktr.ee/skylenthecreator">Musique et réseaux · Linktree ↗</a>

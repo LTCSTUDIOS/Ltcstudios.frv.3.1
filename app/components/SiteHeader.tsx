@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import RadioPlayer from "./RadioPlayer";
 import { primaryNavigation, universeThemes } from "../data/site";
 
 export function SiteHeader() {
@@ -28,6 +29,8 @@ export function SiteHeader() {
               </Link>
             )}
           </div>
+
+          <RadioPlayer universe={universe?.key ?? "ltc"} />
 
           <nav className="desktop-nav" aria-label="Navigation principale">
             {primaryNavigation.map((item) => (

@@ -2189,9 +2189,9 @@ p {
 .desktop-nav { gap: clamp(.85rem, 1.65vw, 2rem); }
 .creative-directory { margin-block: 2rem; }
 .creative-directory > h2 { font-size: clamp(1.5rem, 3vw, 2.4rem); margin-block: 0 1rem; }
-body:has(.site-header[data-universe="seaklone"]) { --universe-bg: #101827; --universe-fg: #edf2ff; --universe-accent: #a9c5fa; --universe-panel: #202d46; }
-body:has(.site-header[data-universe="skylen"]) { --universe-bg: #23132c; --universe-fg: #f7e9ff; --universe-accent: #e3a9ff; --universe-panel: #3a2049; }
-body:has(.site-header[data-universe="wolfibeat"]) { --universe-bg: #211a17; --universe-fg: #fff0dc; --universe-accent: #ffba78; --universe-panel: #39291e; }
+body:has(.site-header[data-universe="seaklone"]) { --universe-bg: #101b2d; --universe-fg: #e5ebf5; --universe-accent: #a9bfd5; --universe-panel: #40566d; }
+body:has(.site-header[data-universe="skylen"]) { --universe-bg: #080c16; --universe-fg: #ffffff; --universe-accent: #75a9ff; --universe-panel: #163775; }
+body:has(.site-header[data-universe="wolfibeat"]) { --universe-bg: #24282b; --universe-fg: #f3f1e7; --universe-accent: #e2d6a9; --universe-panel: #46536b; }
 body:has(.site-header[data-universe="studio"]) { --universe-bg: #08130d; --universe-fg: #e0ffeb; --universe-accent: #75ffad; --universe-panel: #142b1e; }
 .site-header[data-universe] { background: var(--universe-bg); color: var(--universe-fg); border-color: var(--universe-accent); }
 .site-header[data-universe] .desktop-nav a { color: var(--universe-fg); }
@@ -2219,3 +2219,29 @@ body:has(.site-header[data-universe="studio"]) main > section:first-child { back
   100% { transform: none; text-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) { .universe-wordmark { animation: none; } }
+
+/* LTC Radio and media entrance */
+.ltc-radio { display:flex; align-items:center; gap:.5rem; min-width:0; max-width:20rem; flex:1 1 11rem; margin-inline:clamp(.5rem,1.4vw,1.5rem); padding:.4rem .65rem; border:1px solid currentColor; border-radius:.4rem; }
+.ltc-radio__copy { display:grid; min-width:0; flex:1; font-size:.72rem; line-height:1.35; }
+.ltc-radio__copy strong, .ltc-radio__copy span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ltc-radio audio { width:100%; min-width:0; height:36px; }
+.ltc-radio button { border:1px solid currentColor; background:transparent; color:inherit; border-radius:.25rem; padding:.25rem .4rem; cursor:pointer; }
+.ltc-radio button:disabled { opacity:.5; cursor:default; }
+.ltc-radio--empty { font-size:.72rem; }
+.ltc-radio__status { font-size:.68rem; }
+.skylen-video { min-height:min(65svh,42rem); background:radial-gradient(ellipse at 75% 15%,#163775,#080c16 70%); color:#fff; position:relative; isolation:isolate; display:grid; align-items:end; overflow:hidden; }
+.skylen-video video { display:block; width:100%; max-height:72svh; object-fit:contain; background:#080c16; }
+.skylen-video__empty { padding:clamp(2rem,6vw,6rem) var(--page-padding); min-height:inherit; display:flex; flex-direction:column; justify-content:flex-end; }
+.skylen-video__empty p { color:#b6d2ff; }
+.skylen-video__empty h2 { font-size:clamp(3rem,9vw,8rem); margin:0; letter-spacing:-.06em; line-height:.95; }
+body:has(.site-header[data-universe="studio"]) main > section:first-child { animation: studio-signal-entry 560ms cubic-bezier(.15,.7,.25,1) both; }
+.site-header[data-universe="studio"] .universe-wordmark { animation: studio-signal-entry 560ms cubic-bezier(.15,.7,.25,1) both; }
+@keyframes studio-signal-entry {
+  0% { transform:translateX(-5px) skewX(-1.5deg); filter:saturate(.6); }
+  25% { transform:translateX(4px) skewX(1deg); }
+  50% { transform:translateX(-2px); }
+  100% { transform:none; filter:none; }
+}
+@media (max-width:1180px) { .ltc-radio { max-width:14rem; } .site-header__inner { gap:.4rem; } }
+@media (max-width:600px) { .ltc-radio { margin-inline:.2rem; flex:1 1 7rem; } .ltc-radio__copy { font-size:.65rem; } .ltc-radio audio { height:32px; } .site-header__inner { padding-inline:.8rem; } }
+@media (prefers-reduced-motion: reduce) { body:has(.site-header[data-universe="studio"]) main > section:first-child, .site-header[data-universe="studio"] .universe-wordmark { animation:none; } }
