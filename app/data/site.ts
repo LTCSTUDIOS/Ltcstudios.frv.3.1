@@ -11,7 +11,7 @@ export const site = {
 
 export const primaryNavigation = [
   { label: "Réservations", href: "/reserver" },
-  { label: "Écosystème", href: "/ecosysteme" },
+  { label: "Artistes & créatifs", href: "/ecosysteme" },
   { label: "Services", href: "/services" },
   { label: "Catalogue", href: "/projets" },
   { label: "Résidences", href: "/residences" },
@@ -57,6 +57,27 @@ export const brands = [
     cta: "Préparer une session",
   },
 ];
+
+// The existing brands remain independent of the directory of creative collaborators.
+export const creativeUniverses = [
+  ...brands.slice(1, 2),
+  {
+    index: "04",
+    name: "Skylen",
+    role: "Artiste · Beatmaker · Graphiste",
+    description: "Musique, création visuelle et collaborations artistiques. Découvrez ses sorties et son univers.",
+    href: "/artistes/skylen",
+    cta: "Entrer dans l’univers",
+  },
+  ...brands.slice(2),
+];
+
+export const universeThemes = [
+  { path: "/marques/seaklone", key: "seaklone", name: "SeaKlone" },
+  { path: "/artistes/skylen", key: "skylen", name: "Skylen" },
+  { path: "/marques/wolfibeat", key: "wolfibeat", name: "WOLFIBEAT" },
+  { path: "/marques/tom-a-la-prod", key: "studio", name: "Tom à la Prod" },
+] as const;
 
 export const services = [
   {

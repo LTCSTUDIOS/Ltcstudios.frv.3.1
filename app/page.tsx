@@ -6,6 +6,7 @@ import {
 } from "./components/Elements";
 import {
   brands,
+  creativeUniverses,
   method,
   platformLinks,
   projects,
@@ -77,7 +78,7 @@ export default function Home() {
       </section>
 
       <nav className="universe-index" aria-label="Accès direct aux univers">
-        {brands.slice(1).map((brand) => (
+        {creativeUniverses.map((brand) => (
           <Link key={brand.href} href={brand.href}>
             <span className="universe-index__meta">
               <small>{brand.role}</small>
@@ -114,12 +115,12 @@ export default function Home() {
 
       <section className="brands-section content-section">
         <SectionHeading
-          eyebrow="02 — Un écosystème cohérent"
-          title="Quatre marques. Une seule direction."
-          introduction="Chaque univers répond à un besoin précis. Ensemble, ils permettent de créer, produire, finaliser et exploiter les œuvres sans perdre le fil."
+          eyebrow="02 — Artistes & créatifs"
+          title="Une maison. Des univers singuliers."
+          introduction="Découvrez les artistes et les créatifs, leurs identités, leurs œuvres et leurs savoir-faire. Chaque univers conserve sa personnalité."
         />
         <div className="brand-grid">
-          {brands.map((brand) => (
+          {[brands[0], ...creativeUniverses].map((brand) => (
             <article className="brand-card" key={brand.href}>
               <div className="brand-card__meta">
                 <span>{brand.index}</span>

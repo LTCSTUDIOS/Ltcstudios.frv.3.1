@@ -1,19 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import { primaryNavigation } from "../data/site";
+import { usePathname } from "next/navigation";
+import { primaryNavigation, universeThemes } from "../data/site";
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  const universe = universeThemes.find(({ path }) => pathname === path || pathname?.startsWith(path + "/"));
   return (
     <>
       <a className="skip-link" href="#contenu">
         Aller au contenu
       </a>
-      <header className="site-header">
+      <header className="site-header" data-universe={universe?.key}>
         <div className="site-header__inner">
-          <Link className="wordmark" href="/" aria-label="LTC Studios — Accueil">
-            <span>LTC</span> Studios
-          </Link>
+          <div className="universe-identity">
+            {universe ? (
+              <>
+                <Link className="wordmark universe-wordmark" key={universe.key} href={universe.path} aria-label={universe.name + " — Accueil"}>
+                  <span>{universe.name}</span>
+                </Link>
+                <Link className="universe-return" href="/">← LTC Studios</Link>
+              </>
+            ) : (
+              <Link className="wordmark" href="/" aria-label="LTC Studios — Accueil">
+                <span>LTC</span> Studios
+              </Link>
+            )}
+          </div>
 
           <nav className="desktop-nav" aria-label="Navigation principale">
             {primaryNavigation.map((item) => (
