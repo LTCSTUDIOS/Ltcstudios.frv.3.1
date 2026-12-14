@@ -15,9 +15,10 @@ export default function RadioPlayer({universe}:{universe:RadioUniverse}){
    function choose(e:Event){const detail=(e as CustomEvent<RadioUniverse|Tune>).detail;const t=typeof detail==="string"?{station:detail}:detail;
    if(!t||!Object.hasOwn(radioNames,t.station))return;
    const list=getRadioTracks(t.station),i=Number.isInteger(t.index)&&t.index!>=0&&t.index!<list.length?t.index!:0;
-   resume.current=Boolean(t.play||audio.current&&!audio.current.paused);
+   resume.current=Boolean(list.length&&(t.play||audio.current&&!audio.current.paused));
    setManual(t.station);setSelection({station:t.station,index:i});setStatus("");
-   if(t.play&&audio.current?.getAttribute("src")===list[i]?.src){void audio.current.play().catch(()=>setStatus("Appuyez sur lecture pour démarrer."));resume.current=false;}
+   const a=audio.current;
+   if(t.play&&a&&list[i]&&a.getAttribute("src")===list[i].src){void a.play().catch(()=>setStatus("Appuyez sur lecture pour démarrer."));resume.current=false;}
    }
    function follow(){resume.current=false;audio.current?.pause();setManual(null);}
    function pauseVideo(e:Event){if(e.target instanceof HTMLVideoElement&&!e.target.muted){resume.current=false;audio.current?.pause()}}
