@@ -6,12 +6,13 @@ import { usePathname } from "next/navigation";
 import UniverseController from "./UniverseController";
 import RadioPlayer from "./RadioPlayer";
 import UniverseSignal from "./UniverseSignal";
+import {radioRoutes} from "../data/media";
 import { primaryNavigation, universeThemes } from "../data/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const universe = universeThemes.find(({ path }) => pathname === path || pathname?.startsWith(path + "/"));
-  const navigation = universe?.navigation ?? primaryNavigation;
+  const navigation = universe ? [...universe.navigation,{label:"Radio",href:radioRoutes[universe.key]}] : primaryNavigation;
   return (
     <>
       <a className="skip-link" href="#contenu">
