@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "SeaKlone",
   description:
     "SeaKlone est le projet artistique fondateur de LTC Studios : un rap introspectif, mélancolique et cinématique.",
-  alternates: { canonical: "/marques/seaklone" },
+  alternates: { canonical: "/artistes/seaklone" },
 };
 
 export default function SeaKlonePage() {
@@ -33,10 +33,10 @@ export default function SeaKlonePage() {
         >
         {listen && <a className="button button--paper" href={listen.href}>Écouter {latest?.title}</a>}
         <Link href="/projets/vide">Découvrir l’EP VIDE</Link>
-        <Link href="/marques/seaklone/booking">Press kit · Booking</Link>
+        <Link href="/artistes/seaklone/booking">Press kit · Booking</Link>
         <a href="#clip">Voir le clip de VIDE ↓</a>
         <a href="https://linktr.ee/SeaKlone.ltc">Linktree ↗</a>
-        <Link href="/marques/seaklone/sorties">Toutes les sorties →</Link>
+        <Link href="/artistes/seaklone/sorties">Toutes les sorties →</Link>
         <a href="#brief">Proposer une collaboration</a>
       </MusicHero>
 
@@ -98,7 +98,7 @@ export default function SeaKlonePage() {
       <section className="next-panel content-section">
         <p className="eyebrow">Prochaine entrée</p>
         <h2>Les productions qui nourrissent la maison.</h2>
-        <TextLink href="/marques/wolfibeat">Découvrir WOLFIBEAT</TextLink>
+        <TextLink href="/beatmakers/wolfibeat">Découvrir WOLFIBEAT</TextLink>
       </section>
     </>
   );

@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import styles from "../../components/carnet.module.css";
 import Link from "next/link";
 import {
   PageHero,
   SectionHeading,
 } from "../../components/Elements";
 import ProjectBrief from "../../components/ProjectBrief";
+import StudioEquipment from "../../components/StudioEquipment";
 import MatrixRain from "../../components/MatrixRain";
 
 export const metadata: Metadata = {
   title: "Tom à la Prod",
   description:
     "Tom à la Prod accompagne l’enregistrement, la réalisation artistique, le mixage et le mastering des projets musicaux.",
-  alternates: { canonical: "/marques/tom-a-la-prod" },
+  alternates: { canonical: "/ingenieurs-son/tom-a-la-prod" },
 };
 
 export default function TomALaProdPage() {
@@ -27,10 +27,12 @@ export default function TomALaProdPage() {
         introduction="Enregistrer l’intention, organiser l’énergie et livrer un son qui fonctionne partout sans effacer ce qui rend l’artiste reconnaissable."
       />
 
-      <section className="studio-quick-actions content-section" aria-label="Réservations rapides"><Link href="/marques/tom-a-la-prod/reserver#calendrier"><small>01 / RECORD</small><strong>2 h de studio</strong><span>80 € · Demander un créneau →</span></Link><Link href="#mix"><small>02 / MIX</small><strong>Mixage à distance</strong><span>100 € · Voir le forfait →</span></Link><Link href="#brief"><small>03 / PROJECT</small><strong>Sur mesure</strong><span>Présenter mon projet →</span></Link></section>
-      <section id="session-mobile" className={styles.cover}><div><p>Tom à la Prod · Carnet de session</p>
-        <h2>Une prod et une voix, sur place.</h2><p>Au cours d’une session mobile de quatre heures, Tom compose une instrumentale au piano en do dièse mineur, enregistre la voix et prépare une première version écoutée avec l’artiste en voiture.</p></div>
-        <aside><h2>La prise de voix</h2><p>SM7B et Zen Go. L’artiste entend un retour traité dans le casque, tandis que la voix sèche reste disponible pour le mix.</p><Link href="/marques/tom-a-la-prod/reserver">Réserver une session →</Link></aside></section>
+      <section className="studio-quick-actions content-section" aria-label="Réservations rapides"><Link href="/ingenieurs-son/tom-a-la-prod/reserver#calendrier"><small>01 / RECORD</small><strong>2 h de studio</strong><span>80 € · Demander un créneau →</span></Link><Link href="#mix"><small>02 / MIX</small><strong>Mixage à distance</strong><span>100 € · Voir le forfait →</span></Link><Link href="#brief"><small>03 / PROJECT</small><strong>Sur mesure</strong><span>Présenter mon projet →</span></Link></section>
+      <section id="session-mobile" className="content-section studio-mobile-info">
+        <p className="eyebrow">MOBILE / RECORD</p><h2>Studio mobile.</h2><p>Enregistrement et production sur place, selon le lieu et les conditions techniques. Déplacement et matériel à convenir avant la session.</p>
+        <Link className="button button--paper" href="#brief">Demander une session mobile</Link>
+      </section>
+      <StudioEquipment />
       <section className="brand-manifesto content-section">
         <div className="brand-manifesto__title">
           <p className="eyebrow">Univers 03</p>
@@ -111,7 +113,7 @@ export default function TomALaProdPage() {
         <p className="eyebrow">Votre parcours studio</p>
         <h2 id="studio-portal-title">Préparer votre session</h2>
         <p>Retrouvez les fichiers à préparer pour une prise de voix, un mix ou un mastering. Vous pouvez télécharger votre fiche avant de contacter Tom.</p>
-        <Link className="button button--ink" href="/marques/tom-a-la-prod/espace-studio">Découvrir l’espace studio</Link>
+        <Link className="button button--ink" href="/ingenieurs-son/tom-a-la-prod/espace-studio">Découvrir l’espace studio</Link>
       </section>
       <section id="mix" className="scope-panel content-section"><h2>Faire mixer un morceau</h2><p>Travail à distance possible. Présentez votre titre, le nombre de pistes et votre échéance.</p><Link href="#brief">Demander un mix à partir du forfait à 100 € →</Link></section>
       <ProjectBrief brand="studio" />

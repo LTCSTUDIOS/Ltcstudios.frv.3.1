@@ -38,7 +38,7 @@ export const brands = [
     role: "Projet artistique",
     description:
       "Un rap introspectif, mélancolique et cinématique porté par Tom Loup — laboratoire créatif et vitrine artistique de la maison.",
-    href: "/marques/seaklone",
+    href: "/artistes/seaklone",
     cta: "Écouter les EP",
   },
   {
@@ -47,7 +47,7 @@ export const brands = [
     role: "Production musicale",
     description:
       "Des productions originales, émotionnelles et mélodiques, pensées pour les artistes et développées comme un catalogue à long terme.",
-    href: "/marques/wolfibeat",
+    href: "/beatmakers/wolfibeat",
     cta: "Trouver une instru",
   },
   {
@@ -56,7 +56,7 @@ export const brands = [
     role: "Studio & ingénierie",
     description:
       "Enregistrement, réalisation artistique, mixage et mastering au service d’une intention claire et d’un son qui tient dans le temps.",
-    href: "/marques/tom-a-la-prod",
+    href: "/ingenieurs-son/tom-a-la-prod",
     cta: "Préparer une session",
   },
 ];
@@ -78,14 +78,14 @@ export const creativeUniverses = [
 
 // Registry: one identity per route, shared infrastructure and independent navigation.
 export const universeThemes = [
-  { path: "/marques/seaklone", slug: "seaklone", key: "seaklone", name: "SeaKlone",
-    navigation: [{label:"Univers",href:"/marques/seaklone"},{label:"Musique",href:"/marques/seaklone/sorties"},{label:"Scène",href:"/marques/seaklone/booking#scene"},{label:"Merch",href:"/merch#seaklone"},{label:"Collab",href:"/marques/seaklone#brief"}] },
+  { path: "/artistes/seaklone", slug: "seaklone", key: "seaklone", name: "SeaKlone",
+    navigation: [{label:"Univers",href:"/artistes/seaklone"},{label:"Musique",href:"/artistes/seaklone/sorties"},{label:"Scène",href:"/artistes/seaklone/booking#scene"},{label:"Merch",href:"/merch#seaklone"},{label:"Collab",href:"/artistes/seaklone#brief"}] },
   { path: "/artistes/skylen", slug: "skylen", key: "skylen", name: "SKYLEN.",
     navigation: [{label:"CH01 · TV",href:"/artistes/skylen"},{label:"CH02 · Musique",href:"/artistes/skylen/sorties"},{label:"CH04 · Bio",href:"/artistes/skylen#bio"},{label:"CH05 · Photos",href:"/artistes/skylen#photos"},{label:"CH03 · Scène",href:"/artistes/skylen/booking#scene"},{label:"Merch",href:"/merch#skylen"}] },
-  { path: "/marques/wolfibeat", slug: "wolfibeat", key: "wolfibeat", name: "WOLFIBEAT",
-    navigation: [{label:"Univers",href:"/marques/wolfibeat"},{label:"Beat Store",href:"/marques/wolfibeat/store"},{label:"Contact",href:"/marques/wolfibeat#artist-contact"},{label:"Sur mesure",href:"/marques/wolfibeat#brief"},{label:"Drum kits & PDF",href:"/marques/wolfibeat#digital"},{label:"Merch",href:"/merch#wolfibeat"}] },
-  { path: "/marques/tom-a-la-prod", slug: "tom-a-la-prod", key: "studio", name: "TOMALAPROD",
-    navigation: [{label:"Studio",href:"/marques/tom-a-la-prod"},{label:"Réserver",href:"/marques/tom-a-la-prod/reserver"},{label:"Session mobile",href:"/marques/tom-a-la-prod#session-mobile"},{label:"Mix & master",href:"/services#mix"},{label:"Contact",href:"/marques/tom-a-la-prod#brief"}] },
+  { path: "/beatmakers/wolfibeat", slug: "wolfibeat", key: "wolfibeat", name: "WOLFIBEAT",
+    navigation: [{label:"Univers",href:"/beatmakers/wolfibeat"},{label:"Beat Store",href:"/beatmakers/wolfibeat/store"},{label:"Contact",href:"/beatmakers/wolfibeat#artist-contact"},{label:"Sur mesure",href:"/beatmakers/wolfibeat#brief"},{label:"Drum kits & PDF",href:"/beatmakers/wolfibeat#digital"},{label:"Merch",href:"/merch#wolfibeat"}] },
+  { path: "/ingenieurs-son/tom-a-la-prod", slug: "tom-a-la-prod", key: "studio", name: "TOMALAPROD",
+    navigation: [{label:"Studio",href:"/ingenieurs-son/tom-a-la-prod"},{label:"Réserver",href:"/ingenieurs-son/tom-a-la-prod/reserver"},{label:"Session mobile",href:"/ingenieurs-son/tom-a-la-prod#session-mobile"},{label:"Mix & master",href:"/ingenieurs-son/tom-a-la-prod#mix"},{label:"Contact",href:"/ingenieurs-son/tom-a-la-prod#brief"}] },
   {path:"/artistes/rdlo",slug:"rdlo",key:"rdlo",name:"RDLO",navigation:[{label:"Univers",href:"/artistes/rdlo"},{label:"Radio",href:"/radio"},{label:"Contact",href:"/artistes/rdlo#contact"}]},
 ] as const;
 
@@ -226,7 +226,7 @@ export const projects: Project[] = [
       },
       {
         label: "Beat Store — licences",
-        href: "/marques/wolfibeat/store",
+        href: "/beatmakers/wolfibeat/store",
       },
     ],
   },

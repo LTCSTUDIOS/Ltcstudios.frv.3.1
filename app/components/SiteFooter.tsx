@@ -11,8 +11,8 @@ export function SiteFooter() {
   return (
     <footer className="site-footer" id="artist-contact">
       <div className="site-footer__lead">
-        <p className="eyebrow eyebrow--light">Un projet, une œuvre, un catalogue</p>
-        <h2>Construisons quelque chose qui mérite de durer.</h2>
+        <p className="eyebrow eyebrow--light">{universe?universe.name+" / CONTACT":"Un projet, une œuvre, un catalogue"}</p>
+        <h2>{universe?.key==="skylen"?"Restons sur la même fréquence.":universe?.key==="studio"?"Prêt à enregistrer ?":universe?.key==="seaklone"?"Proposer une collaboration.":universe?.key==="wolfibeat"?"Créons la prochaine production.":"Construisons quelque chose qui mérite de durer."}</h2>
         <a
           className="button button--paper"
           href={contact.href}

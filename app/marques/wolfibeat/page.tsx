@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: "WOLFIBEAT",
   description:
     "WOLFIBEAT développe un catalogue de productions originales, émotionnelles, mélodiques et cinématiques.",
-  alternates: { canonical: "/marques/wolfibeat" },
+  alternates: { canonical: "/beatmakers/wolfibeat" },
 };
 
 export default function WolfibeatPage() {
@@ -29,14 +29,14 @@ export default function WolfibeatPage() {
       <MusicHero name="WOLFIBEAT" role="Beatmaker · LTC Studios"
         introduction="Pianos mélancoliques, cordes et drums trap. Choisissez une instru pour poser votre voix, ou partons de votre maquette pour en composer une."
         cover={catalogue?.cover} caption={catalogue && catalogue.title + " · Archive inédite"}>
-        {shop && <Link className="button button--paper" href="/marques/wolfibeat/store">Écouter et acheter des productions</Link>}
+        {shop && <Link className="button button--paper" href="/beatmakers/wolfibeat/store">Écouter et acheter des productions</Link>}
         <a href="#brief">Commander une prod sur mesure</a>
         <a href="#artist-contact">Contact WOLFIBEAT ↓</a>
       </MusicHero>
 
       <section className="content-section" aria-labelledby="reperes"><p className="eyebrow">Sélection WOLFIBEAT</p><h2 id="reperes">Trois repères pour votre voix.</h2>
         <dl className="beat-references">{[["Golden Hour","112 BPM · mi mineur"],["After Rain","138 BPM · ré dièse mineur"],["3AM","142 BPM · fa dièse mineur"]].map(([name,key])=><div key={name}><dt>{name}</dt><dd>{key}</dd></div>)}</dl>
-        <Link className="text-link" href="/marques/wolfibeat/store">Écouter le catalogue Beat Store →</Link>
+        <Link className="text-link" href="/beatmakers/wolfibeat/store">Écouter le catalogue Beat Store →</Link>
         <p><a className="text-link" href="#brief">Décrire une direction musicale →</a></p>
       </section>
       <section className="brand-manifesto content-section">
@@ -91,7 +91,7 @@ export default function WolfibeatPage() {
             </p>
           </article>
         </div>
-        <div className="action-row"><Link className="button button--paper" href="/marques/wolfibeat/store">Explorer le Beat Store</Link><a className="text-link" href="#brief">Commander sur mesure →</a></div>
+        <div className="action-row"><Link className="button button--paper" href="/beatmakers/wolfibeat/store">Explorer le Beat Store</Link><a className="text-link" href="#brief">Commander sur mesure →</a></div>
       </section>
 
       <section id="digital" className="content-section">
@@ -149,7 +149,7 @@ export default function WolfibeatPage() {
       <section className="next-panel content-section">
         <p className="eyebrow">Prochaine entrée</p>
         <h2>Quand l’intention devient un master fini.</h2>
-        <TextLink href="/marques/tom-a-la-prod">
+        <TextLink href="/ingenieurs-son/tom-a-la-prod">
           Découvrir Tom à la Prod
         </TextLink>
       </section>

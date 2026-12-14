@@ -1,6 +1,6 @@
 import type {Metadata} from "next";
 import {PageHero} from "../../../components/Elements";
-export const metadata:Metadata={title:"WOLFIBEAT · Beat Store",alternates:{canonical:"/marques/wolfibeat/store"}};
+export const metadata:Metadata={title:"WOLFIBEAT · Beat Store",alternates:{canonical:"/beatmakers/wolfibeat/store"}};
 export const dynamic="force-dynamic";
 export default function BeatStore(){
   let embed:string|undefined;
@@ -10,7 +10,7 @@ export default function BeatStore(){
       {embed&&<iframe title="WOLFIBEAT — Blaze Player" src={embed} loading="lazy" style={{width:"100%",minHeight:"650px",border:0}} allow="encrypted-media" referrerPolicy="strict-origin-when-cross-origin"/>}
       <div className="action-row"><a className="button button--paper" href="https://wolfibeat.beatstars.com">Écouter et acheter sur BeatStars ↗</a><a className="text-link" href="https://www.youtube.com/@WOLFIBEAT">Chaîne YouTube WOLFIBEAT ↗</a></div>
       {!embed&&<p>Le lecteur commercial intégré sera disponible après configuration du Blaze Player. La boutique BeatStars reste accessible dès maintenant.</p>}
-      <p><a className="text-link" href="/marques/wolfibeat#brief">Commander une instrumentale sur mesure →</a></p>
+      <p><a className="text-link" href="/beatmakers/wolfibeat#brief">Commander une instrumentale sur mesure →</a></p>
       <p>Les licences et leurs conditions sont celles affichées dans la boutique au moment de votre achat.</p>
     </section></>;
 }

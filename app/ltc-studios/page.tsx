@@ -1,3 +1,4 @@
+import StudioEquipment from "../components/StudioEquipment";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, SectionHeading, TextLink } from "../components/Elements";
@@ -104,6 +105,7 @@ export default function LtcStudiosPage() {
         </ol>
       </section>
 
+      <StudioEquipment house />
       <section className="next-panel content-section">
         <p className="eyebrow">Les univers</p>
         <h2>Trois expressions opérationnelles de la même maison.</h2>
