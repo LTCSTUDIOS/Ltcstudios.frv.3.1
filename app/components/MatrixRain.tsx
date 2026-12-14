@@ -25,7 +25,7 @@ export default function MatrixRain() {
       node.width = Math.round(width * ratio);
       node.height = Math.round(height * ratio);
       context.setTransform(ratio,0,0,ratio,0,0);
-      columns = Array.from({length:Math.ceil(width / size)},() => -Math.random()*height/size);
+      columns = Array.from({length:Math.ceil(width / size)},() => Math.random()*height/size);
       context.clearRect(0,0,width,height);
     }
     function draw(time: number) {
@@ -42,12 +42,12 @@ export default function MatrixRain() {
           // Leave the central reading area clear; stronger at the outer edges.
           const x=i*size;
           const edge=Math.abs(x-width/2)/(width/2 || 1);
-          if(edge > .62) {
+          if(edge > .48) {
             context.fillStyle= i%7===0 ? "#aaffc8" : "#38e878";
             context.fillText(glyphs[Math.floor(Math.random()*glyphs.length)],x,y*size);
           }
           columns[i]=y+1;
-          if(y*size>height && Math.random()>.94) columns[i]=-Math.random()*18;
+          if(y*size>height && Math.random()>.85) columns[i]=-Math.random()*18;
         });
       }
       frame=requestAnimationFrame(draw);

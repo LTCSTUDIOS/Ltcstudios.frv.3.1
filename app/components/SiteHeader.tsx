@@ -52,8 +52,7 @@ export function SiteHeader() {
             <nav aria-label="Navigation mobile">
               {navigation.map((item, index) => (
                 <Link key={item.href} href={item.href} onClick={e => e.currentTarget.closest("details")?.removeAttribute("open")}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  {item.label}
+                  <span className="menu-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}.</span>{" "}<span className="menu-label">{item.label}</span>
                 </Link>
               ))}
             </nav>

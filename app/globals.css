@@ -2343,3 +2343,10 @@ body:has(.site-header[data-universe="skylen"]) main :is(#bio,#photos),body:has(.
 .universe-signal[data-signal="skylen"] .universe-signal__texture { animation-duration: 900ms; }
 .universe-signal[data-signal="studio"] .universe-signal__texture,.universe-signal[data-signal="studio"] strong { animation-duration: 800ms; }
 @media(prefers-reduced-motion:reduce){.universe-signal{display:none}}
+
+/* Navigation spacing and analogue CRT texture */
+.mobile-nav nav a { display:flex; align-items:baseline; gap:.9rem; }
+.mobile-nav nav a .menu-index { flex:0 0 2.3em; font:600 .72rem/1.5 ui-monospace,monospace; color:var(--copper); letter-spacing:.08em; }
+.mobile-nav nav a .menu-label { color:inherit; font:inherit; }
+.skylen-crt::before { content:""; position:absolute; inset:0; z-index:2; pointer-events:none; opacity:.2; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E"); mix-blend-mode:soft-light; }
+.skylen-crt::after { background:repeating-linear-gradient(0deg,transparent 0 3px,#0004 4px 5px); box-shadow:inset 0 0 4rem #0008; }
