@@ -37,7 +37,7 @@ export default function Home() {
 
       <section className="home-hero">
         <div className="home-hero__copy">
-          <p className="eyebrow">Creative House indépendante</p>
+          <p className="eyebrow house-signal"><span className="house-signal__dot" aria-hidden="true"/> Creative House indépendante</p>
           <h1>
             Créer. Produire.
             <br />
@@ -77,6 +77,7 @@ export default function Home() {
         </figure>
       </section>
 
+      <div className="house-portal-label"><span>01 — IDENTITÉS</span><span>Choisissez votre univers ↓</span></div>
       <nav className="universe-index" aria-label="Accès direct aux univers">
         {creativeUniverses.map((brand) => (
           <Link key={brand.href} href={brand.href} data-portal={brand.index}>

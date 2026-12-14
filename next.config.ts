@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     unoptimized: true,
+    remotePatterns: [{protocol:"https",hostname:"is1-ssl.mzstatic.com",pathname:"/image/thumb/**"}],
   },
 };
 

@@ -2373,3 +2373,36 @@ body:has(.site-header[data-universe="skylen"]) main :is(#bio,#photos),body:has(.
 [data-portal="04"] :is(h2,h3,strong){font-weight:900;letter-spacing:-.05em}
 :is([data-portal="01"],[data-portal="02"],[data-portal="03"],[data-portal="04"]):is(:hover,:focus-within){box-shadow:inset 0 0 0 2px var(--portal-accent);filter:brightness(1.12)}
 @media(prefers-reduced-motion:reduce){[data-portal]{transition:none}}
+
+/* Compact discography, click-to-load official video, signature entry timing. */
+.seaklone-discography{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,2vw,2rem);margin:2rem 0 3rem}
+.release-mini{min-width:0;max-width:260px;display:grid;align-content:start;gap:.45rem}
+.release-mini__cover{display:block;aspect-ratio:1;overflow:hidden;border:1px solid var(--universe-accent)}
+.release-mini__image{margin:0;width:100%;height:100%}
+.release-mini__image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.release-mini__cover:hover img{transform:scale(1.035)}
+.release-mini__meta{font-size:.7rem;letter-spacing:.08em;margin:.4rem 0 0}
+.release-mini h3{margin:0;font:650 clamp(1rem,2.4vw,2rem)/1.1 var(--font-sans);overflow-wrap:anywhere}
+.release-mini .text-link{font-size:clamp(.68rem,1.3vw,.9rem)}
+.official-clip__screen{width:min(100%,960px);aspect-ratio:16/9;background:#080b13;position:relative;display:grid;place-items:center;overflow:hidden;margin:1.5rem 0}
+.official-clip__screen iframe{width:100%;height:100%;border:0}
+.official-clip__screen button{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:.65rem;background:linear-gradient(0deg,#0009,#0003);color:white;cursor:pointer;border:0;font:inherit}
+.official-clip__screen button strong{font-size:clamp(1.3rem,3vw,2.5rem)}
+.official-clip__screen button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.official-clip__screen:has(button){isolation:isolate}
+.official-clip__screen button:focus-visible{outline:3px solid white;outline-offset:-5px}
+.universe-signal{animation-duration:1370ms}
+.universe-signal[data-signal="studio"]{animation-duration:1550ms}
+.universe-signal .studio-deconstruct{animation-duration:610ms;background:var(--universe-bg)}
+.universe-signal .universe-signal__copy{animation:studio-assemble 1280ms ease-out both}
+.studio-deconstruct[data-origin="seaklone"]{animation:cyclone-break 610ms ease-in forwards}
+.studio-deconstruct[data-origin="wolfibeat"]{animation:wolf-break 610ms ease-in forwards}
+.studio-deconstruct[data-origin="skylen"]{animation:tv-break 610ms ease-in forwards}
+@keyframes cyclone-break{0%,20%{opacity:1;transform:none}100%{opacity:0;transform:rotate(-12deg) scale(.3);visibility:hidden}}
+@keyframes wolf-break{0%,20%{opacity:1;filter:none}100%{opacity:0;filter:grayscale(1) blur(4px);transform:scale(1.12);visibility:hidden}}
+@keyframes tv-break{0%,20%{opacity:1;transform:none}75%{opacity:.7;transform:scaleY(.04)}100%{opacity:0;transform:scaleY(.005);visibility:hidden}}
+.house-signal{display:flex;align-items:center;gap:.6rem}
+.house-signal__dot{width:.55rem;height:.55rem;background:#d3b600;border-radius:50%;box-shadow:0 0 0 4px #d3b60022}
+.house-portal-label{display:flex;justify-content:space-between;gap:.8rem;padding:1rem var(--page-padding);border-block:1px solid var(--line);font-size:.75rem;letter-spacing:.08em}
+@media(max-width:600px){.release-mini__meta{font-size:.6rem}.release-mini .text-link{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.universe-signal{display:none}.release-mini__image img{transition:none}}

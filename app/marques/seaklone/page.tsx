@@ -1,4 +1,5 @@
 import Link from "next/link";
+import OfficialClip from "../../components/OfficialClip";
 import MusicHero from "../../components/MusicHero";
 import ProjectBrief from "../../components/ProjectBrief";
 import type { Metadata } from "next";
@@ -29,11 +30,11 @@ export default function SeaKlonePage() {
     <>
       <MusicHero name="SeaKlone" role="Artiste · LTC Studios"
         introduction="Du rap français où le piano, les silences et la voix portent des textes sur le manque et les liens qui restent."
-        cover={latest?.cover} caption={latest?.title}>
+        >
         {listen && <a className="button button--paper" href={listen.href}>Écouter {latest?.title}</a>}
         <Link href="/projets/vide">Découvrir l’EP VIDE</Link>
-        <Link href="/booking">Press kit · Booking</Link>
-        <a href={latest?.links.find(link => link.label === "Voir le clip")?.href}>Voir le clip de VIDE ↗</a>
+        <Link href="/marques/seaklone/booking">Press kit · Booking</Link>
+        <a href="#clip">Voir le clip de VIDE ↓</a>
         <a href="https://linktr.ee/SeaKlone.ltc">Linktree ↗</a>
         <Link href="/marques/seaklone/sorties">Toutes les sorties →</Link>
         <a href="#brief">Proposer une collaboration</a>
@@ -45,54 +46,18 @@ export default function SeaKlonePage() {
           eyebrow="Sélection 2026"
           title="Discographie."
         />
-        <div className="project-grid project-grid--dark">
-          {seakloneProjects.map((project) => (
-            <article
-              className={`project-card${
-                project.isLatestRelease ? " project-card--featured" : ""
-              }`}
-              key={project.title}
-            >
-              {project.cover ? (
-                <ProjectCoverImage
-                  className="project-card__cover"
-                  cover={project.cover}
-                  sizes="(max-width: 880px) calc(100vw - 2.5rem), 38vw"
-                />
-              ) : null}
-              <div className="project-card__body">
-                <div className="project-card__meta">
-                  <span>{project.year}</span>
-                  <span>{project.kind}</span>
-                  {project.isLatestRelease ? (
-                    <span className="project-card__latest">Dernière sortie</span>
-                  ) : null}
-                </div>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                {project.details ? (
-                  <ul className="project-card__details">
-                    {project.details.map((detail) => (
-                      <li key={detail}>{detail}</li>
-                    ))}
-                  </ul>
-                ) : null}
-                <div className="project-card__links">
-                  {project.links.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {link.label}
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
+        <div className="seaklone-discography">
+          {seakloneProjects.map(project=>{
+            const url=project.links.find(link=>link.label==="Écouter le projet")?.href;
+            return <article className="release-mini" key={project.title}>
+              {project.cover && url && <a className="release-mini__cover" href={url} aria-label={"Écouter "+project.title}>
+                <ProjectCoverImage className="release-mini__image" cover={project.cover} sizes="(max-width: 600px) 30vw, 240px"/>
+              </a>}
+              <p className="release-mini__meta">{project.year} / {project.kind}</p>
+              <h3>{project.title}</h3>
+              {url && <a className="text-link" href={url}>Écouter le projet ↗</a>}
+            </article>;
+          })}
         </div>
         <a
           className="button button--paper"
@@ -104,6 +69,8 @@ export default function SeaKlonePage() {
           <span aria-hidden="true">↗</span>
         </a>
       </section>
+
+      <OfficialClip />
 
       <section className="brand-manifesto content-section">
         <div className="brand-manifesto__title">

@@ -80,7 +80,7 @@ export const universeThemes = [
   { path: "/artistes/skylen", slug: "skylen", key: "skylen", name: "SKYLEN.",
     navigation: [{label:"CH01 · TV",href:"/artistes/skylen"},{label:"CH02 · Musique",href:"/artistes/skylen/sorties"},{label:"CH04 · Bio",href:"/artistes/skylen#bio"},{label:"CH05 · Photos",href:"/artistes/skylen#photos"},{label:"CH03 · Scène",href:"/artistes/skylen/booking#scene"},{label:"Merch",href:"/merch#skylen"}] },
   { path: "/marques/wolfibeat", slug: "wolfibeat", key: "wolfibeat", name: "WOLFIBEAT",
-    navigation: [{label:"Univers",href:"/marques/wolfibeat"},{label:"Productions",href:"/marques/wolfibeat#reperes"},{label:"Sur mesure",href:"/marques/wolfibeat#brief"},{label:"Drum kits & PDF",href:"/marques/wolfibeat#digital"},{label:"Merch",href:"/merch#wolfibeat"}] },
+    navigation: [{label:"Univers",href:"/marques/wolfibeat"},{label:"Beat Store",href:"/marques/wolfibeat/store"},{label:"Productions",href:"/marques/wolfibeat#reperes"},{label:"Sur mesure",href:"/marques/wolfibeat#brief"},{label:"Drum kits & PDF",href:"/marques/wolfibeat#digital"},{label:"Merch",href:"/merch#wolfibeat"}] },
   { path: "/marques/tom-a-la-prod", slug: "tom-a-la-prod", key: "studio", name: "TOMALAPROD",
     navigation: [{label:"Studio",href:"/marques/tom-a-la-prod"},{label:"Réserver",href:"/marques/tom-a-la-prod/reserver"},{label:"Session mobile",href:"/marques/tom-a-la-prod#session-mobile"},{label:"Mix & master",href:"/services#mix"},{label:"Contact",href:"/marques/tom-a-la-prod#brief"}] },
 ] as const;
@@ -176,6 +176,7 @@ export const projects: Project[] = [
     description:
       "Un projet resserré qui transforme l’élan contrarié en point de départ artistique.",
     details: ["5 titres", "Sorti le 1er mai 2026", "SeaKlone × KYLO"],
+    cover: { src:"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/95/85/af/9585af01-2d0c-977c-c90f-18bddfe6cc4d/c461383d-df15-4921-9b60-9dcfcfd28360.jpg/592x592bb.webp", alt:"Pochette officielle FAUX DÉPART",width:592,height:592 },
     links: [
       {
         label: "Écouter le projet",
@@ -191,6 +192,7 @@ export const projects: Project[] = [
     description:
       "Une collection de morceaux habités par la nuit, le lien et la sensation d’être de passage.",
     details: ["5 titres", "Sorti le 9 mars 2026", "Production : OJEEZ II"],
+    cover: { src:"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/6e/79/1e6e790a-59bf-748d-d426-d75bc72e9cef/b75350df-3e7f-4c31-a59f-a0300257c585.jpg/592x592bf.webp",alt:"Pochette officielle RÉSIDENTS",width:592,height:592 },
     links: [
       {
         label: "Écouter le projet",

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getRadioTracks, type RadioUniverse } from "../data/media";
 
-const names: Record<RadioUniverse,string> = { ltc:"LTC Radio", seaklone:"SeaKlone Radio", skylen:"Skylen Radio", wolfibeat:"WOLFIBEAT Radio", studio:"Studio Radio" };
+const names: Record<RadioUniverse,string> = { ltc:"LTC Radio", seaklone:"CYCLONE RADIO", skylen:"SKY RADIO", wolfibeat:"WOLF RADIO", studio:"Studio Radio" };
 
 export default function RadioPlayer({ universe }: { universe: RadioUniverse }) {
   const tracks = getRadioTracks(universe);

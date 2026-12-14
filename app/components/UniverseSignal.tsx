@@ -11,7 +11,7 @@ export default function UniverseSignal({ universe, name }: { universe: Exclude<R
   const identity=signatures[universe];
   return <div className="universe-signal" data-signal={universe} aria-hidden="true">
     <div className="universe-signal__texture"/>
-    {universe === "studio" && <div className="studio-deconstruct"><strong>LTC STUDIOS</strong><span>01001100 01010100 01000011</span></div>}
+    <div className="studio-deconstruct" data-origin={universe}><strong>LTC STUDIOS</strong><span>{identity.symbols}</span></div>
     <div className="universe-signal__copy"><small>{identity.code}</small><strong>{name}</strong><span>{identity.line}</span></div>
     <div className="universe-signal__numbers">{Array.from({length:6},(_,i)=><span key={i}>{identity.symbols}</span>)}</div>
   </div>;

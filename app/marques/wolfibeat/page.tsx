@@ -1,3 +1,4 @@
+import Link from "next/link";
 import MusicHero from "../../components/MusicHero";
 import ProjectBrief from "../../components/ProjectBrief";
 import type { Metadata } from "next";
@@ -28,7 +29,7 @@ export default function WolfibeatPage() {
       <MusicHero name="WOLFIBEAT" role="Beatmaker · LTC Studios"
         introduction="Pianos mélancoliques, cordes et drums trap. Choisissez une instru pour poser votre voix, ou partons de votre maquette pour en composer une."
         cover={catalogue?.cover} caption={catalogue && catalogue.title + " · Archive inédite"}>
-        {shop && <a className="button button--paper" href={shop.href}>Explorer les instrus sur BeatStars</a>}
+        {shop && <Link className="button button--paper" href="/marques/wolfibeat/store">Entrer dans le Beat Store</Link>}
         <a href="#brief">Demander une prod</a>
       </MusicHero>
 
