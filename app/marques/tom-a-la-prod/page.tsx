@@ -19,6 +19,7 @@ export default function TomALaProdPage() {
   return (
     <>
       <MatrixRain />
+      <div className="studio-terminal-ticker" aria-hidden="true"><span>SYS / ONLINE · RECORDING · MIXING · MASTERING · LTC AUDIO ENGINE · SIGNAL / ACTIVE · 01001100 01010100 01000011 · TOMALAPROD</span></div>
       <PageHero
         index="03"
         eyebrow="Studio & ingénierie"

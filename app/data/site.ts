@@ -16,6 +16,7 @@ export const primaryNavigation = [
   { label: "Catalogue", href: "/projets" },
   { label: "Merch", href: "/merch" },
   { label: "Radio", href: "/radio" },
+  { label: "Club", href: "/club" },
   { label: "Résidences", href: "/residences" },
   { label: "Mon espace", href: "/espace" },
   { label: "Contact", href: "/contact" },
@@ -72,6 +73,7 @@ export const creativeUniverses = [
     cta: "Entrer dans l’univers",
   },
   ...brands.slice(2),
+  {index:"05",name:"RDLO",role:"Rappeurs de l’ombre",description:"Un projet collectif de création musicale et de scène. Univers en construction.",href:"/artistes/rdlo",cta:"Découvrir le projet"},
 ];
 
 // Registry: one identity per route, shared infrastructure and independent navigation.
@@ -84,6 +86,7 @@ export const universeThemes = [
     navigation: [{label:"Univers",href:"/marques/wolfibeat"},{label:"Beat Store",href:"/marques/wolfibeat/store"},{label:"Productions",href:"/marques/wolfibeat#reperes"},{label:"Sur mesure",href:"/marques/wolfibeat#brief"},{label:"Drum kits & PDF",href:"/marques/wolfibeat#digital"},{label:"Merch",href:"/merch#wolfibeat"}] },
   { path: "/marques/tom-a-la-prod", slug: "tom-a-la-prod", key: "studio", name: "TOMALAPROD",
     navigation: [{label:"Studio",href:"/marques/tom-a-la-prod"},{label:"Réserver",href:"/marques/tom-a-la-prod/reserver"},{label:"Session mobile",href:"/marques/tom-a-la-prod#session-mobile"},{label:"Mix & master",href:"/services#mix"},{label:"Contact",href:"/marques/tom-a-la-prod#brief"}] },
+  {path:"/artistes/rdlo",slug:"rdlo",key:"rdlo",name:"RDLO",navigation:[{label:"Univers",href:"/artistes/rdlo"},{label:"Radio",href:"/radio"},{label:"Contact",href:"/artistes/rdlo#contact"}]},
 ] as const;
 
 export const services = [

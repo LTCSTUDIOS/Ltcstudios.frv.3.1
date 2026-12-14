@@ -94,6 +94,7 @@ export default function Home() {
         ))}
       </nav>
 
+      <section className="house-action-grid content-section" aria-label="Accès rapides"><Link href="/marques/tom-a-la-prod/reserver"><small>01 / STUDIO</small><strong>Réserver une session</strong><span>→</span></Link><Link href="/marques/wolfibeat/store"><small>02 / PRODUCTION</small><strong>Choisir une instrumentale</strong><span>→</span></Link><Link href="/radio"><small>03 / RADIO</small><strong>Écouter la maison</strong><span>→</span></Link><Link href="/booking"><small>04 / LIVE</small><strong>Booker un artiste</strong><span>→</span></Link></section>
       <section className="statement-section content-section">
         <div className="statement-section__index">
           <span>01</span>

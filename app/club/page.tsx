@@ -1,0 +1,4 @@
+import type {Metadata} from "next";
+import {PageHero} from "../components/Elements";
+export const metadata:Metadata={title:"LTC Club",alternates:{canonical:"/club"}};
+export default function Club(){return <><PageHero index="CLUB" eyebrow="LTC STUDIOS / COMMUNAUTÉ" title="LTC Club." introduction="Un futur espace pour soutenir la création indépendante et accéder à des contenus et avantages dédiés."/><section className="content-section"><h2>Carte de membre — en préparation.</h2><p>Formules mensuelles et annuelles à l’étude : écoutes anticipées, contenus exclusifs, invitations et avantages sur une sélection de produits et prestations.</p><p>Aucun abonnement, paiement ou engagement n’est actuellement proposé. Il ne s’agit pas d’une adhésion à une association.</p><a className="text-link" href="mailto:ltc.studios.label@gmail.com?subject=LTC%20Club">Nous contacter ↗</a></section></>;}

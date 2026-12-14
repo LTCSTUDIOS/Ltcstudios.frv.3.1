@@ -13,6 +13,8 @@ const routes = [
   "/services",
   "/merch",
   "/radio",
+  "/artistes/rdlo",
+  "/club",
   "/marques/wolfibeat/store",
   "/projets",
   "/contact",

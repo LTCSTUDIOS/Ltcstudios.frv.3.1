@@ -2420,3 +2420,25 @@ body:has(.site-header[data-universe="skylen"]) main :is(#bio,#photos),body:has(.
 .radio-console__now{padding:1.2rem;border:1px solid #757b76}
 .radio-console__now audio{width:min(100%,520px)}
 .radio-console button:focus-visible{outline:2px solid white;outline-offset:3px}
+
+/* Consistent visual scale across mobile, tablet and large displays. */
+body{font-size:clamp(16px,1.05vw,19px)}
+body:has(.site-header[data-universe="studio"]) main :is(h1,h2,h3,p,label,button,input,textarea,select),.site-header[data-universe="studio"]{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+body:has(.site-header[data-universe="studio"]) main h1{font-size:clamp(2rem,7.2vw,7.8rem);overflow-wrap:anywhere;letter-spacing:-.055em}
+body:has(.site-header[data-universe="seaklone"]) main :is(h1,h2){font-family:"Bodoni Moda Variable",Georgia,serif;font-weight:470}
+body:has(.site-header[data-universe="skylen"]) main :is(h1,h2){font-family:"Archivo Variable",Arial,sans-serif;font-weight:850}
+body:has(.site-header[data-universe="wolfibeat"]) main :is(h1,h2){font-family:"Archivo Variable",Arial,sans-serif;letter-spacing:.025em;font-weight:750}
+body:has(.site-header[data-universe="rdlo"]){--universe-bg:#101112;--universe-panel:#292a2c;--universe-fg:#eeeeef;--universe-accent:#bfc0c3}
+[data-portal="05"]{background:#151618!important;color:#eee!important;border-color:#aaa!important;background-image:linear-gradient(145deg,#222 0%,#101112 70%);font-family:ui-monospace,monospace}
+.house-action-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line)}
+.house-action-grid a{display:grid;gap:.8rem;min-height:8rem;background:var(--paper);padding:clamp(.85rem,2vw,2rem);align-content:space-between}
+.house-action-grid a:hover{background:#ffd700;color:#151512}
+.house-action-grid a small{font:600 .72rem/1.3 ui-monospace,monospace;letter-spacing:.08em}
+.house-action-grid a strong{font-size:clamp(1.05rem,2vw,1.8rem);line-height:1.15}
+.house-action-grid a span{justify-self:end}
+.studio-terminal-ticker{overflow:hidden;white-space:nowrap;color:#77ff9e;background:#050d08;border-block:1px solid #77ff9e55;padding:.6rem 0;font:500 .72rem/1.5 ui-monospace,monospace}
+.studio-terminal-ticker span{display:inline-block;padding-left:100%;animation:terminal-ticker 28s linear infinite}
+@keyframes terminal-ticker{to{transform:translateX(-100%)}}
+@media(min-width:1200px){.home-hero h1{font-size:clamp(4.5rem,6.6vw,7.6rem)}}
+@media(max-width:850px){.house-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.studio-terminal-ticker span{animation:none;padding-left:1rem}}
