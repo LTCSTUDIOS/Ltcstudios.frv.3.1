@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import UniverseController from "./UniverseController";
+import HubRemote,{HubRemoteKeys} from "./HubRemote";
 import RadioPlayer from "./RadioPlayer";
 import UniverseSignal from "./UniverseSignal";
 import {radioRoutes} from "../data/media";
@@ -47,13 +48,14 @@ export function SiteHeader() {
 
           <details key={"menu:"+(universe?.key??"ltc")} className="mobile-nav" data-controller={universe?.key??"ltc"}>
             <summary aria-label="Ouvrir le menu">
-              <span>{universe?.key==="skylen"?"REMOTE":universe?.key==="studio"?"CONSOLE":universe?.key==="seaklone"?"ORBIT":universe?.key==="wolfibeat"?"PAD":universe?.key==="rdlo"?"SIGNAL":"MENU"}</span>
+              <span>{universe?.key==="skylen"?"REMOTE":universe?.key==="studio"?"CONSOLE":universe?.key==="seaklone"?"ORBIT":universe?.key==="wolfibeat"?"PAD":universe?.key==="rdlo"?"SIGNAL":"REMOTE"}</span>
               <span className="mobile-nav__mark" aria-hidden="true">
                 +
               </span>
             </summary>
             <nav aria-label="Navigation mobile">
-              {navigation.map((item, index) => (
+              {!universe&&<HubRemoteKeys/>}
+              {universe&&navigation.map((item, index) => (
                 <Link key={item.href} href={item.href} onClick={e => e.currentTarget.closest("details")?.removeAttribute("open")}>
                   <span className="menu-index" aria-hidden="true">{universe?.key==="skylen"&&/^CH\d+/.test(item.label)?item.label.slice(2,4):String(index + 1).padStart(2, "0")}.</span>{" "}<span className="menu-label">{universe?.key==="skylen"?item.label.replace(/^CH\d+\s*·\s*/,""):item.label}</span>
                 </Link>
@@ -62,6 +64,7 @@ export function SiteHeader() {
           </details>
         </div>
       </header>
+      {!universe&&<HubRemote/>}
       {universe && <UniverseController key={"controller:"+universe.key} identity={universe.key} navigation={navigation} root={universe.path}/>}
       {universe && <UniverseSignal key={"signal:"+universe.key} universe={universe.key} name={universe.name} /> }
     </>

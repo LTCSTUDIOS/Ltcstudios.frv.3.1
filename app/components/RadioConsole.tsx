@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from "react";
 import Link from "next/link";
 import Image from "next/image";
 import RadioSignal from "./RadioSignal";
+import TrackCredits from "./TrackCredits";
 import {getRadioTracks,radioNames,type RadioUniverse} from "../data/media";
 const stations=[
  {id:"ltc",style:"Sélection de la maison",href:"/"},{id:"skylen",style:"SKYLEN.",href:"/artistes/skylen"},{id:"seaklone",style:"SeaKlone",href:"/artistes/seaklone"},{id:"wolfibeat",style:"Instrumentales",href:"/beatmakers/wolfibeat"},{id:"studio",style:"Réalisations TOMALAPROD",href:"/ingenieurs-son/tom-a-la-prod"},{id:"rdlo",style:"Rappeurs de l’ombre",href:"/artistes/rdlo"}
@@ -33,7 +34,7 @@ export default function RadioConsole({initialStation}:{initialStation?:RadioUniv
    const a=playerAudio();
    if(a){a.volume=Number(e.target.value);a.muted=a.volume===0;setVolume(a.volume)}
  }}/>
- </label><label className="pocket-frequency">Station<select value={station} onChange={e=>tune(e.target.value as RadioUniverse)}>{stations.map(s=><option key={s.id} value={s.id}>{radioNames[s.id]}</option>)}</select></label><div className="pocket-speaker" aria-hidden="true"/><div className="pocket-device__footer">PORTABLE SOUND / {String(tracks.length).padStart(2,"0")} TITRES</div>{notice&&<p role="status">{notice}</p>}</div>
+ </label><label className="pocket-frequency">Station<select value={station} onChange={e=>tune(e.target.value as RadioUniverse)}>{stations.map(s=><option key={s.id} value={s.id}>{radioNames[s.id]}</option>)}</select></label>{track&&<TrackCredits track={track}/>}<div className="pocket-speaker" aria-hidden="true"/><div className="pocket-device__footer">PORTABLE SOUND / {String(tracks.length).padStart(2,"0")} TITRES</div>{notice&&<p role="status">{notice}</p>}</div>
  <div className="pocket-library" ref={listRef}><h2>Choisir une fréquence.</h2><div className="pocket-stations" aria-label="Stations">{stations.map((s,i)=><button type="button" key={s.id} aria-pressed={station===s.id} onClick={()=>{if(station!==s.id)tune(s.id)}}><small>CH {String(i+1).padStart(2,"0")}</small><strong>{radioNames[s.id]}</strong><span>{s.style}</span></button>)}</div><h2>Bibliothèque / {selected.style}</h2>
  {tracks.length?<div className="radio-track-grid" aria-label="Titres">{tracks.map((t,i)=><button type="button" key={t.id} aria-pressed={current===t.id} onClick={()=>tune(station,i,true)}>{t.cover?<Image src={t.cover} alt="" width={42} height={42}/>:<span className="radio-track-index" aria-hidden="true">{String(i+1).padStart(2,"0")}</span>}<span><strong>{t.title}</strong><small>{t.artist}</small></span><span aria-hidden="true">▶</span></button>)}</div>:<p className="pocket-empty">Aucun enregistrement chargé sur cette station. Retrouvez les sorties et les liens officiels dans l’univers de l’artiste.</p>}
  <div className="pocket-links"><Link href={selected.href}>Découvrir l’univers →</Link>{station==="skylen"&&<Link href="/artistes/skylen/dvd">DVD / vidéothèque →</Link>}<button type="button" onClick={()=>{window.dispatchEvent(new Event("ltc:radio:follow"))}}>Revenir à la station de cet univers</button></div></div></div></section>;

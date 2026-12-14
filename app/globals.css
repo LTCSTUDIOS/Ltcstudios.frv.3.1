@@ -2831,3 +2831,27 @@ body:has(.site-header[data-universe="skylen"]) .site-header{background:#000}
 .universe-video-empty{border:1px solid currentColor;padding:1rem;max-width:680px;opacity:.9}
 @media(max-width:600px){.header-radio-mark{width:16px}.header-radio-state{display:none}.ltc-radio{gap:.25rem;padding:.3rem;min-height:46px}.ltc-radio .header-radio-open{min-width:24px}.ltc-radio .compact-play{width:30px;min-height:34px}.ltc-radio__copy{grid-template-columns:minmax(0,1fr) 30px}.radio-dock__trigger .radio-signal{display:none}}
 @media(prefers-reduced-motion:reduce){.radio-signal i,.terminal-cursor{animation:none!important}}
+
+/* Universal LTC remote: direct artist channels and numbered shortcuts. */
+.hub-remote-dock{position:fixed;left:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:25;width:min(290px,calc(100vw - 2rem));font:650 .75rem/1.3 ui-monospace,monospace;color:#f5f2e8}
+.hub-remote-dock summary{list-style:none;cursor:pointer;width:max-content;max-width:100%;display:flex;align-items:center;gap:.6rem;min-height:44px;padding:.65rem .85rem;background:#171715;color:#f5f2e8;border:1px solid #e8c800;border-radius:1.5rem;box-shadow:0 .6rem 1.5rem #0005}
+.hub-remote-dock summary::-webkit-details-marker{display:none}.hub-remote-dock summary span{color:#f5d318}
+.hub-remote-panel{position:absolute;bottom:calc(100% + .4rem);left:0;width:100%;max-height:70dvh;overflow:auto;padding:.65rem;background:linear-gradient(145deg,#2c2c28,#111110);border:1px solid #777368;border-radius:1.5rem;box-shadow:0 1.5rem 3rem #0008}
+.hub-remote-keys{padding:.75rem;display:grid;gap:.8rem;background:#171715;border-radius:1.2rem;color:#f5f2e8}
+.hub-remote-brand{display:flex;justify-content:space-between;align-items:center;font:650 .65rem ui-monospace,monospace;letter-spacing:.08em}.hub-remote-brand span{color:#f5d318}
+.hub-remote-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+.hub-remote-keys a{display:grid;place-items:center;min-height:44px;padding:.4rem;border:1px solid #5b5b54;border-radius:.5rem;text-align:center;text-decoration:none!important;box-shadow:0 2px #050505;font:700 .65rem/1.2 ui-monospace,monospace;overflow-wrap:anywhere}
+.hub-remote-apps a[data-app="skylen"]{background:#000;color:white;border-color:#aaa}
+.hub-remote-apps a[data-app="seaklone"]{background:#182941;color:#c5dafa;border-color:#789abe}
+.hub-remote-apps a[data-app="wolfibeat"]{background:#303234;color:#e2d6a9;border-color:#8e8263}
+.hub-remote-apps a[data-app="studio"]{background:#07150a;color:#77ff9e;border-color:#448a58}
+.hub-remote-apps a[data-app="rdlo"]{background:#252526;color:#ddd;border-color:#888;grid-column:1/-1}
+.hub-remote-number{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.hub-remote-number a{background:#2b2b28;color:#fff;gap:.2rem;align-content:center}.hub-remote-number a b{font-size:.95rem;color:#f5d318}.hub-remote-number a small{font-size:.56rem}
+.hub-remote-number a:last-child{grid-column:2}
+.hub-remote-keys a:hover,.hub-remote-keys a:focus-visible{outline:2px solid #f5d318;outline-offset:-2px}.hub-remote-keys a:active{transform:translateY(2px);box-shadow:none}
+.site-header:not([data-universe]) .mobile-nav nav:has(.hub-remote-keys){width:min(310px,calc(100vw - 1.5rem));max-height:75dvh;overflow:auto;background:#171715;padding:.4rem;border-radius:1rem}
+.site-header:not([data-universe]) .mobile-nav nav .hub-remote-keys a{display:grid;min-height:44px;padding:.4rem}
+.track-credits{margin:.75rem 0 0;padding:.65rem;border:1px solid currentColor;border-radius:.4rem;font-size:.72rem;overflow-wrap:anywhere}
+.track-credits summary{cursor:pointer;min-height:30px;font-weight:650}.track-credits dl{display:grid;gap:.45rem;margin:.5rem 0}.track-credits dl div{display:grid;gap:.15rem}.track-credits dt{opacity:.8;font-size:.65rem}.track-credits dd{margin:0;font-weight:600}.track-credits p{font-size:.65rem;opacity:.8}
+@media(max-width:600px){.hub-remote-dock{left:.65rem;bottom:max(.65rem,env(safe-area-inset-bottom))}}

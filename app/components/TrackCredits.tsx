@@ -1,0 +1,3 @@
+import type {RadioTrack} from "../data/media";
+const labels={performance:"Interprétation",writing:"Écriture",composition:"Composition",production:"Production",recording:"Prise de son",mix:"Mixage",mastering:"Mastering",artwork:"Visuel",direction:"Réalisation artistique"} as const;
+export default function TrackCredits({track}:{track:RadioTrack}){const credits=track.credits??[];return <details className="track-credits" key={track.id}><summary>Crédits du titre</summary><dl><div><dt>Artiste / attribution catalogue</dt><dd>{track.artist}</dd></div>{credits.map((c,i)=><div key={i}><dt>{labels[c.role]}</dt><dd>{c.name}</dd></div>)}</dl>{!credits.some(c=>c.role==="mix")&&<p>Crédits techniques à compléter.</p>}</details>}

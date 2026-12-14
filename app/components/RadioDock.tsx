@@ -4,6 +4,7 @@ import {createPortal} from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import RadioSignal from "./RadioSignal";
+import TrackCredits from "./TrackCredits";
 import {radioNames,radioRoutes,type RadioTrack,type RadioUniverse} from "../data/media";
 const subscribe=()=>()=>{};
 const client=()=>true;
@@ -28,6 +29,6 @@ export default function RadioDock({skin,station,track,tracks,playing,audio,previ
  <div className="radio-dock__transport"><button type="button" aria-label="Titre précédent" disabled={tracks.length<2} onClick={previous}>◀◀</button><button type="button" aria-label={playing?"Pause":"Lecture"} disabled={!track} onClick={toggle}>{playing?"Ⅱ":"▶"}</button><button type="button" aria-label="Titre suivant" disabled={tracks.length<2} onClick={next}>▶▶</button></div>
  <label className="radio-dock__volume">Volume<input type="range" min={0} max={1} step=".01" value={volume} disabled={!track} onChange={e=>{if(audio.current){audio.current.volume=Number(e.target.value);audio.current.muted=audio.current.volume===0;setVolume(audio.current.volume)}}}/></label>
  <label className="radio-dock__station">Fréquence<select value={station} onChange={e=>{setNotice("");window.dispatchEvent(new CustomEvent("ltc:radio:station",{detail:{station:e.target.value}}))}}>{stations.map(s=><option key={s} value={s}>{radioNames[s]}</option>)}</select></label>
- <Link className="radio-dock__library" href={radioRoutes[skin]} onClick={()=>setOpen(false)}>Bibliothèque complète →</Link>{(notice||status)&&<p role="status">{notice||status}</p>}</div>}
+ {track&&<TrackCredits track={track}/>}<Link className="radio-dock__library" href={radioRoutes[skin]} onClick={()=>setOpen(false)}>Bibliothèque complète →</Link>{(notice||status)&&<p role="status">{notice||status}</p>}</div>}
  <button ref={trigger} className="radio-dock__trigger" type="button" aria-expanded={open} aria-controls={open?"radio-dock-panel":undefined} onClick={()=>setOpen(v=>!v)}><span aria-hidden="true">{playing?"♫":"♪"}</span><small>POCKET / RADIO</small><RadioSignal playing={playing}/><span aria-hidden="true">{open?"−":"+"}</span></button></aside>,document.body)
 }
