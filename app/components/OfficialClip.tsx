@@ -14,9 +14,10 @@ export default function OfficialClip({featured=false}:{featured?:boolean}){
    }
    document.addEventListener("securitypolicyviolation",fallback);
    window.addEventListener("ltc:audio",close);
-   return ()=>{document.removeEventListener("securitypolicyviolation",fallback);window.removeEventListener("ltc:audio",close)};
+   window.addEventListener("ltc:official-music",close);
+   return ()=>{document.removeEventListener("securitypolicyviolation",fallback);window.removeEventListener("ltc:audio",close);window.removeEventListener("ltc:official-music",close)};
  },[]);
- function launch(){window.dispatchEvent(new Event("ltc:video"));setLoaded(true)}
+ function launch(){setLoaded(true)}
  const embed="https://www.youtube.com/embed/MLCAeD6bHSk?playsinline=1&autoplay=1&mute="+(sound?"0":"1")+"&loop=1&playlist=MLCAeD6bHSk";
  return <section id="clip" className={"content-section official-clip"+(featured?" official-clip--featured":"")}><p className="eyebrow">{featured?"SEAKLONE / VISION 01 · FILM À LA UNE":"SeaKlone / Vidéo officielle"}</p><h2>VIDE.</h2><div className="official-clip__screen">
  {loaded?<iframe key={String(sound)} title="SeaKlone — clip officiel VIDE" src={embed} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>:<div className="official-clip__poster"><Image src="/media/seaklone/vide-cover.webp" width={960} height={960} alt="Pochette VIDE"/><div>{blocked?<p role="status">Lecture intégrée bloquée. Ouvrez VIDE sur YouTube.</p>:<button type="button" className="clip-inline" onClick={launch}>▶ Lancer le film sans son</button>}<a className="button button--paper" href={url} onClick={()=>{window.dispatchEvent(new Event("ltc:video"));setLoaded(false);setSound(false)}} target="_blank" rel="noopener">Regarder sur YouTube ↗</a></div></div>}
