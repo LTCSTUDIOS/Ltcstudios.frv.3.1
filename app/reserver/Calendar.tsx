@@ -17,7 +17,7 @@ export default function Calendar({today,now}: {today:string;now:number}) {
   const [time,setTime]=useState("");
   const [hours,setHours]=useState(String(minimumStudioHours));
   const [error,setError]=useState("");
-  const [draft,setDraft]=useState<{calendar:string;email:string;body:string}>();
+  const [draft,setDraft]=useState<{calendar:string;email:string;body:string;gmail:string;reference:string}>();
   const generation=useRef(0);
   const [checking,setChecking]=useState(false);
   const [copied,setCopied]=useState("");
@@ -36,10 +36,12 @@ export default function Calendar({today,now}: {today:string;now:number}) {
     if (start.getTime() <= performance.timeOrigin + event.timeStamp) {setError("Choisissez un créneau dans le futur.");return;}
     if (!price || !validEnd) {setError("Vérifiez la durée de votre session.");return;}
     const fields=new FormData(event.currentTarget);
-    const title="Demande studio · " + fields.get("artist") + " · " + fields.get("service");
+    const reference="REC-"+crypto.randomUUID().slice(0,8).toUpperCase();
+    const title="["+reference+"] Demande studio · " + fields.get("artist") + " · " + fields.get("service");
     const body=[title,display.format(start)+" → "+display.format(end)+" (heure de Paris)",
       hours+" h · "+price,
       locations[location]+" · sur confirmation de Tom", "Réponse : "+fields.get("email"), String(fields.get("note") || "")].filter(Boolean).join("\n");
+    const gmail="https://mail.google.com/mail/?"+new URLSearchParams({view:"cm",fs:"1",to:site.email,su:title,body});
     const calendar=new URLSearchParams({action:"TEMPLATE",text:title,dates:googleStamp(start)+"/"+googleStamp(end),ctz:studioZone,
       add:site.email,location:locations[location],details:body});
     const request=++generation.current;
@@ -51,7 +53,7 @@ export default function Calendar({today,now}: {today:string;now:number}) {
     if (status==="busy") {setDraft(undefined);setError("Ce créneau est occupé. Choisissez un autre horaire.");return;}
     setNotice(status==="free" ? "Créneau libre à la vérification. La réservation sera confirmée par Tom." :
       status==="unavailable" ? "Agenda momentanément indisponible. Tom vérifiera votre demande." : "Tom vérifiera votre créneau à réception.");
-    setDraft({calendar:"https://calendar.google.com/calendar/render?"+calendar,email:"mailto:"+site.email+"?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent(body),body});
+    setDraft({reference,gmail,calendar:"https://calendar.google.com/calendar/render?"+calendar,email:"mailto:"+site.email+"?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent(body),body});
   }
   return <form id="calendrier" className={s.planner} onSubmit={handleSubmit} onChange={clear}>
     <section className={s.card}><h2>REC — choisir un jour</h2>
@@ -63,9 +65,9 @@ export default function Calendar({today,now}: {today:string;now:number}) {
         </select></label>
         <p>Du 14 au 18 décembre 2026 inclus, sessions à Madrid sur devis. Reprise au QG le 19 décembre.</p>
       </>}
-      <div className={s.month}><button type="button" aria-label="Mois précédent" disabled={month<=today.slice(0,7)} onClick={()=>setMonth(adjacentMonth(month,-1))}>←</button>
+      <div className={s.month}><button type="button" aria-label="Mois précédent" disabled={month<=today.slice(0,7)} onClick={()=>{setMonth(adjacentMonth(month,-1));setDay("");setTime("");clear()}}>←</button>
         <strong aria-live="polite">{monthName.format(new Date(month+"-01T12:00:00Z"))}</strong>
-        <button type="button" aria-label="Mois suivant" onClick={()=>setMonth(adjacentMonth(month,1))}>→</button></div>
+        <button type="button" aria-label="Mois suivant" onClick={()=>{setMonth(adjacentMonth(month,1));setDay("");setTime("");clear()}}>→</button></div>
       <div className={s.grid}>{["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].map(d=><small key={d}>{d}</small>)}
         {Array.from({length:offset},(_,i)=><span key={"empty"+i}/>)}
         {Array.from({length},(_,i)=>{
@@ -93,15 +95,16 @@ export default function Calendar({today,now}: {today:string;now:number}) {
       <label>Un mot sur le projet (facultatif)<textarea name="note" rows={2} maxLength={600}/></label>
       <button disabled={checking} className="button button--ink">{checking ? "Vérification en cours…" : "Relire ma demande"}</button>
       {error && <p role="alert">{error}</p>}
-      {draft && <div className={s.review} aria-live="polite"><h3>Transmettre à Tom</h3><p>{notice}</p><p className={s.summary}>{draft.body}</p>
-        <a className="button button--ink" href={draft.calendar} target="_blank" rel="noreferrer">Ouvrir l’invitation Google Agenda ↗</a>
-        <p>Dans Google Agenda, enregistrez puis envoyez l’invitation au studio. Tom vous confirme la session ou propose un autre horaire.</p>
-        <a href={draft.email}>Ouvrir ma messagerie</a>
+      {draft && <div className={s.review} aria-live="polite"><h3>Demande à envoyer · {draft.reference}</h3><p>Ce créneau reste à confirmer. Choisissez un seul moyen d’envoi.</p><p>{notice}</p><p className={s.summary}>{draft.body}</p>
+        <p><a className="button button--ink" href={draft.gmail} target="_blank" rel="noreferrer">Préparer dans Gmail ↗</a></p>
+        <p><a href={draft.email}>Ouvrir ma messagerie</a> · Destinataire : {site.email}</p>
+        <p>Cliquez sur « Envoyer » dans votre messagerie. Retrouvez la référence {draft.reference} dans vos messages envoyés. Si le brouillon est incomplet, copiez le résumé.</p>
+        <details><summary>Autre option · Google Agenda</summary><p>Enregistrez puis envoyez l’invitation au studio. Un événement dans votre agenda ne garantit pas la disponibilité de Tom.</p><a href={draft.calendar} target="_blank" rel="noreferrer">Ouvrir l’invitation Google Agenda ↗</a></details>
         <p><button className="button button--ink" type="button" onClick={async()=>{
           try{await navigator.clipboard.writeText(draft.body);setCopied("Demande copiée.")}
           catch{setCopied("Sélectionnez le résumé ci-dessus pour le copier.")}
         }}>Copier la demande</button> {copied}</p>
-        <p>Rien n’a encore été envoyé par le site. Envoyez l’invitation ou le message à {site.email}. Seule la réponse du studio confirme le créneau.</p>
+        <p>Le site prépare votre demande sans l’envoyer. Attendez la confirmation explicite de Tom avant de vous déplacer.</p>
       </div>}
     </section>
   </form>;

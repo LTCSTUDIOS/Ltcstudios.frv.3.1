@@ -11,5 +11,5 @@ export default function RemoteServiceRequest({kind}:{kind:"mixage"|"mastering"})
  {mix?<label>Nombre de pistes<input name="tracks" type="number" min={1} required/></label>:<label>Origine du mix<select name="origin" required defaultValue=""><option value="" disabled>Choisir</option><option>Mixé par TOMALAPROD</option><option>Mix externe</option></select></label>}
  <label>Échéance souhaitée<input type="date" name="deadline"/></label><label>Lien privé vers vos fichiers {mix?"(facultatif)":"(requis pour la vérification)"}<input type="url" name="link" required={!mix}/></label><label>Notes<textarea name="note" rows={3}/></label>
  {!mix&&<label className="master-confirm"><input type="checkbox" required/> Je comprends que le mastering nécessite un mix prêt et que la demande peut être refusée avant acceptation.</label>}
- <button className="button button--paper">Préparer ma demande</button>{email&&<a className="button button--paper" href={email}>Ouvrir mon email et transmettre →</a>}</form></section>;
+ <button className="button button--paper">Préparer ma demande</button>{email&&<><a className="button button--paper" href={email}>Ouvrir mon email →</a><p role="status">Brouillon prêt. Cliquez sur « Envoyer » dans votre messagerie. La prestation reste soumise à la confirmation de Tom.</p></>}</form></section>;
 }

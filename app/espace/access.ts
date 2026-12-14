@@ -18,7 +18,9 @@ export type Member = {
 function isMember(value: unknown): value is Member {
   if (!value || typeof value !== "object") return false;
   const m = value as Record<string, unknown>;
-  return ["id", "name", "project", "note"].every(k => typeof m[k] === "string" && m[k]) &&
+  return (m.dashboard===undefined || m.dashboard==="tom" || m.dashboard==="sky") &&
+    (m.updates===undefined || (m.updates!==null && typeof m.updates==="object" && !Array.isArray(m.updates) && Object.values(m.updates).every(v=>typeof v==="string"))) &&
+    typeof m.role==="string" && ["id", "name", "project", "note"].every(k => typeof m[k] === "string" && m[k]) &&
     ["Client", "Artiste", "Professionnel"].includes(String(m.role)) &&
     typeof m.digest === "string" && /^[a-f0-9]{64}$/.test(m.digest);
 }
@@ -27,6 +29,7 @@ export function members(): Member[] {
   try {
     const list: unknown = JSON.parse(process.env.LTC_MEMBERS ?? "[]");
     if (!Array.isArray(list) || !list.every(isMember) ||
+      ["tom","sky"].some(view=>list.filter(m=>m.dashboard===view).length>1) ||
       new Set(list.map(m => m.id)).size !== list.length ||
       new Set(list.map(m => m.digest)).size !== list.length) return [];
     return list;
@@ -44,7 +47,7 @@ export function identify(token: string) {
 }
 
 export async function session() {
-  return getIronSession<{ id?: string; digest?: string }>(await cookies(), {
+  return getIronSession<{ id?: string; digest?: string; dashboard?: Member["dashboard"] }>(await cookies(), {
     password: process.env.LTC_SESSION_KEY!,
     cookieName: "ltc_portal",
     ttl: 4 * 60 * 60,
@@ -55,7 +58,7 @@ export async function session() {
 export async function currentMember() {
   if (!available()) return;
   const saved = await session();
-  return members().find(m => m.id === saved.id && m.digest === saved.digest);
+  return members().find(m => m.id === saved.id && m.dashboard === saved.dashboard && m.digest === saved.digest);
 }
 
 export function listeningLink(raw?: string) {

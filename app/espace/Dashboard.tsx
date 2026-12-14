@@ -13,6 +13,7 @@ export default function Dashboard({member}:{member:Member}) {
   if (view!=="tom" && view!=="sky") return null;
   return <section className={s.journal} aria-label="Tableau de bord">
     <h2>{view==="tom"?"TOM OS":"SKY OS"}</h2>
+    <nav aria-label="Raccourcis personnels">{view==="tom"?<><a href="https://mail.google.com/mail/#search/subject%3A%22Demande%20studio%22" target="_blank" rel="noreferrer">Rechercher les demandes REC dans Gmail ↗</a> · <a href="https://calendar.google.com/calendar/" target="_blank" rel="noreferrer">Mon agenda ↗</a></>:<><Link href="/artistes/skylen">SKY TV →</Link> · <Link href="/artistes/skylen/radio">SKY RADIO →</Link></>}</nav>
     {sections[view].map(label=>{
       const note=member.updates?.[label];
       return <article key={label}>

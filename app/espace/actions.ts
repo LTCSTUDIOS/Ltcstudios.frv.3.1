@@ -5,9 +5,13 @@ import { available, identify, session } from "./access";
 
 export async function signIn(data: FormData) {
   const member = available() && identify(String(data.get("invitation") ?? "").trim());
-  if (!member) redirect("/espace?acces=refuse");
+  if (!member) {
+    if(available())(await session()).destroy();
+    redirect("/espace?acces=refuse");
+  }
   const saved = await session();
   saved.id = member.id;
+  saved.dashboard = member.dashboard;
   saved.digest = member.digest;
   await saved.save();
   redirect("/espace");
