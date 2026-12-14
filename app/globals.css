@@ -2337,3 +2337,9 @@ body:has(.site-header[data-universe="studio"]) main > section:not(:first-child):
 body:has(.site-header[data-universe="skylen"]) main :is(#bio,#photos),body:has(.site-header[data-universe]) main #digital { scroll-margin-top:6rem; }
 @media(max-width:1180px){.site-header[data-universe="skylen"] .desktop-nav{display:none}.site-header[data-universe="skylen"] .mobile-nav{display:block}.site-header[data-universe="skylen"] .mobile-nav nav{position:absolute;inset:5rem 0 auto;display:grid;padding:1rem var(--page-padding);max-height:70dvh;overflow:auto}.site-header[data-universe="skylen"] .mobile-nav nav a{padding:.75rem;}}
 @media(prefers-reduced-motion:reduce){.skylen-crt .skylen-video__empty{animation:none}}
+
+/* More legible, finite entry; no delay to routing or clicks. */
+.universe-signal { animation-duration: 990ms; }
+.universe-signal[data-signal="skylen"] .universe-signal__texture { animation-duration: 900ms; }
+.universe-signal[data-signal="studio"] .universe-signal__texture,.universe-signal[data-signal="studio"] strong { animation-duration: 800ms; }
+@media(prefers-reduced-motion:reduce){.universe-signal{display:none}}

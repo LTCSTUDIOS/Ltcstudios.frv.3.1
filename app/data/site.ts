@@ -77,7 +77,7 @@ export const creativeUniverses = [
 export const universeThemes = [
   { path: "/marques/seaklone", slug: "seaklone", key: "seaklone", name: "SeaKlone",
     navigation: [{label:"Univers",href:"/marques/seaklone"},{label:"Musique",href:"/marques/seaklone/sorties"},{label:"Scène",href:"/marques/seaklone/booking#scene"},{label:"Merch",href:"/merch#seaklone"},{label:"Collab",href:"/marques/seaklone#brief"}] },
-  { path: "/artistes/skylen", slug: "skylen", key: "skylen", name: "Skylen",
+  { path: "/artistes/skylen", slug: "skylen", key: "skylen", name: "SKYLEN.",
     navigation: [{label:"CH01 · TV",href:"/artistes/skylen"},{label:"CH02 · Musique",href:"/artistes/skylen/sorties"},{label:"CH04 · Bio",href:"/artistes/skylen#bio"},{label:"CH05 · Photos",href:"/artistes/skylen#photos"},{label:"CH03 · Scène",href:"/artistes/skylen/booking#scene"},{label:"Merch",href:"/merch#skylen"}] },
   { path: "/marques/wolfibeat", slug: "wolfibeat", key: "wolfibeat", name: "WOLFIBEAT",
     navigation: [{label:"Univers",href:"/marques/wolfibeat"},{label:"Productions",href:"/marques/wolfibeat#reperes"},{label:"Sur mesure",href:"/marques/wolfibeat#brief"},{label:"Drum kits & PDF",href:"/marques/wolfibeat#digital"},{label:"Merch",href:"/merch#wolfibeat"}] },
