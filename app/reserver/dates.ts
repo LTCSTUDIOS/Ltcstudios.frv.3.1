@@ -39,24 +39,37 @@ export function adjacentMonth(month: string, step: number) {
 }
 export const locations = {
   hq: "QG · Gréoux-les-Bains",
-  madrid: "Studio mobile · Madrid",
+  madrid: "Madrid",
+  paris: "Paris",
+  marseille: "Marseille",
+  montpellier: "Montpellier",
+  lyon: "Lyon",
+  bordeaux: "Bordeaux",
+  nantes: "Nantes",
+  toulouse: "Toulouse",
+  lille: "Lille",
+  nice: "Nice",
+  other: "Autre ville / lieu proposé",
 } as const;
 export type LocationId = keyof typeof locations;
+export const mobileMinimumHours = 4;
+export function minimumHoursAt(location:LocationId,day:string){return location==="hq"||(location==="madrid"&&day>=residency.first&&day<=residency.last)?2:mobileMinimumHours}
 export const residency = {first: "2026-12-14", last: "2026-12-18"};
 export const startTimes = Array.from({length:24}, (_, hour)=>String(hour).padStart(2,"0")+":00");
 
 export function dayOpen(location: LocationId, day: string) {
   const away = day >= residency.first && day <= residency.last;
-  return location === "hq" ? !away : location === "madrid" && away;
+  return Object.hasOwn(locations,location) && (location === "hq" ? !away : true);
 }
 
 export function sessionStart(location: LocationId, day: string, time: string, hours: number) {
-  if (!dayOpen(location,day) || !startTimes.includes(time) || !Number.isSafeInteger(hours) || hours <= 0) return;
+  if (!dayOpen(location,day) || !startTimes.includes(time) || !Number.isSafeInteger(hours) || hours < minimumHoursAt(location,day)) return;
   const start = studioStart(day,time);
   if (!start) return;
   const last = new Date(start.getTime()+hours*3600000-1);
   if (!Number.isFinite(last.getTime())) return;
   const endDay = studioDay(last);
+  if (location!=="hq" && endDay!==day) return;
   if (!dayOpen(location,endDay) || (location==="hq" && day < residency.first && endDay >= residency.first)) return;
   return start;
 }

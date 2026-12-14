@@ -3,7 +3,7 @@ import {useState, useRef, type FormEvent} from "react";
 import {checkSlot} from "./availability";
 import {site} from "../data/site";
 import {minimumStudioHours, studioPrice, studioRate, validStudioHours} from "../data/studio";
-import {adjacentMonth, googleStamp, monthDays, dayOpen, locations, residency, sessionStart, startTimes, type LocationId, studioZone} from "./dates";
+import {adjacentMonth, googleStamp, monthDays, dayOpen, locations, residency, minimumHoursAt, sessionStart, startTimes, type LocationId, studioZone} from "./dates";
 import s from "./calendar.module.css";
 
 const monthName = new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric",timeZone:"UTC"});
@@ -24,7 +24,8 @@ export default function Calendar({today,now}: {today:string;now:number}) {
   const [notice,setNotice]=useState("");
   const {offset,length}=monthDays(month);
   const duration=Number(hours);
-  const price=validStudioHours(duration) ? location==="hq" ? studioPrice(duration) : "Sur devis" : "";
+  const minimum=minimumHoursAt(location,day);
+  const price=validStudioHours(duration) && duration>=minimum ? location==="hq" ? studioPrice(duration) : "Sur devis" : "";
   const start=sessionStart(location,day,time,duration);
   const end=start && new Date(start.getTime()+duration*3600000);
   const validEnd=end && Number.isFinite(end.getTime());
@@ -36,14 +37,17 @@ export default function Calendar({today,now}: {today:string;now:number}) {
     if (start.getTime() <= performance.timeOrigin + event.timeStamp) {setError("Choisissez un créneau dans le futur.");return;}
     if (!price || !validEnd) {setError("Vérifiez la durée de votre session.");return;}
     const fields=new FormData(event.currentTarget);
+    const proposed=String(fields.get("proposedPlace")??"").trim();
+    const place=locations[location]+(proposed?" · "+proposed:"");
+    if(location==="other"&&!proposed){setError("Indiquez la ville et le lieu proposé.");return;}
     const reference="REC-"+crypto.randomUUID().slice(0,8).toUpperCase();
     const title="["+reference+"] Demande studio · " + fields.get("artist") + " · " + fields.get("service");
     const body=[title,display.format(start)+" → "+display.format(end)+" (heure de Paris)",
       hours+" h · "+price,
-      locations[location]+" · sur confirmation de Tom", "Réponse : "+fields.get("email"), String(fields.get("note") || "")].filter(Boolean).join("\n");
+      place+" · sur confirmation de Tom",location!=="hq"?"Déplacement sous réserve de faisabilité, regroupement des sessions et devis accepté.":"", "Réponse : "+fields.get("email"), String(fields.get("note") || "")].filter(Boolean).join("\n");
     const gmail="https://mail.google.com/mail/?"+new URLSearchParams({view:"cm",fs:"1",to:site.email,su:title,body});
     const calendar=new URLSearchParams({action:"TEMPLATE",text:title,dates:googleStamp(start)+"/"+googleStamp(end),ctz:studioZone,
-      add:site.email,location:locations[location],details:body});
+      add:site.email,location:place,details:body});
     const request=++generation.current;
     setChecking(true);
     const status=await checkSlot(day,time,duration,location).catch(()=>"unavailable");
@@ -58,13 +62,13 @@ export default function Calendar({today,now}: {today:string;now:number}) {
   return <form id="calendrier" className={s.planner} onSubmit={handleSubmit} onChange={clear}>
     <section className={s.card}><h2>REC — choisir un jour</h2>
       <p>Réservation horaire en studio. Première mise à plat si les 20 dernières minutes sont disponibles. Pour un mix ou un master à distance, choisissez la prestation dédiée.</p>
-      {today<=residency.last && <>
-        <label>Lieu de la session<select value={location} onChange={e=>{setLocation(e.target.value as LocationId);setDay("");setTime("");setMonth(today.slice(0,7))}}>
-          <option value="hq">{locations.hq}</option>
-          <option value="madrid">Madrid · sur devis</option>
+      <>
+        <label>Lieu de la session<select value={location} onChange={e=>{setLocation(e.target.value as LocationId);setDay("");setTime("");setMonth(today.slice(0,7));setHours(String(e.target.value==="hq"?minimumStudioHours:4))}}>
+          {Object.entries(locations).map(([id,label])=><option key={id} value={id}>{label}{id==="hq"?"":" · sur devis"}</option>)}
         </select></label>
-        <p>Du 14 au 18 décembre 2026 inclus, sessions à Madrid sur devis. Reprise au QG le 19 décembre.</p>
-      </>}
+        {today<=residency.last&&<p>Du 14 au 18 décembre 2026 inclus, sessions à Madrid sur devis. Reprise au QG le 19 décembre.</p>}
+        {location!=="hq"&&<><p>Studio mobile : 4 h minimum hors résidence confirmée. Déplacement étudié selon le nombre de sessions regroupées, les frais et les disponibilités. Aucun déplacement garanti.</p><label>{location==="other"?"Ville et lieu proposé":"Lieu proposé (studio, résidence, domicile…)"}<input name="proposedPlace" required={location==="other"} maxLength={180}/></label></>}
+      </>
       <div className={s.month}><button type="button" aria-label="Mois précédent" disabled={month<=today.slice(0,7)} onClick={()=>{setMonth(adjacentMonth(month,-1));setDay("");setTime("");clear()}}>←</button>
         <strong aria-live="polite">{monthName.format(new Date(month+"-01T12:00:00Z"))}</strong>
         <button type="button" aria-label="Mois suivant" onClick={()=>{setMonth(adjacentMonth(month,1));setDay("");setTime("");clear()}}>→</button></div>
@@ -84,9 +88,9 @@ export default function Calendar({today,now}: {today:string;now:number}) {
             return <option key={t} disabled={!slot||slot.getTime()<=now} value={t}>{t}</option>
           })}
         </select></label>
-        <label>Durée en heures<input type="number" min={minimumStudioHours} step="1" value={hours} onChange={e=>{setHours(e.target.value);if(!sessionStart(location,day,time,Number(e.target.value)))setTime("")}} required/></label></div>
+        <label>Durée en heures<input type="number" min={minimum} step="1" value={hours} onChange={e=>{setHours(e.target.value);if(!sessionStart(location,day,time,Number(e.target.value)))setTime("")}} required/></label></div>
       <div className={s.total} aria-live="polite"><strong>{price || "Durée en heures entières"}</strong>
-        <span>{start && validEnd ? display.format(start)+" → "+display.format(end) : day ? dateLabel.format(new Date(day+"T12:00:00Z")) : location==="hq"?studioRate+" €/h · "+minimumStudioHours+" h minimum":"Madrid · sur devis"}</span></div>
+        <span>{start && validEnd ? display.format(start)+" → "+display.format(end) : day ? dateLabel.format(new Date(day+"T12:00:00Z")) : location==="hq"?studioRate+" €/h · "+minimumStudioHours+" h minimum":locations[location]+" · sur devis"}</span></div>
     </section>
     <section className={s.details}><h2>Votre enregistrement</h2>
       <label>Nom ou nom d’artiste<input name="artist" autoComplete="name" required maxLength={100}/></label>
@@ -99,7 +103,7 @@ export default function Calendar({today,now}: {today:string;now:number}) {
         <p><a className="button button--ink" href={draft.gmail} target="_blank" rel="noreferrer">Préparer dans Gmail ↗</a></p>
         <p><a href={draft.email}>Ouvrir ma messagerie</a> · Destinataire : {site.email}</p>
         <p>Cliquez sur « Envoyer » dans votre messagerie. Retrouvez la référence {draft.reference} dans vos messages envoyés. Si le brouillon est incomplet, copiez le résumé.</p>
-        <details><summary>Autre option · Google Agenda</summary><p>Enregistrez puis envoyez l’invitation au studio. Un événement dans votre agenda ne garantit pas la disponibilité de Tom.</p><a href={draft.calendar} target="_blank" rel="noreferrer">Ouvrir l’invitation Google Agenda ↗</a></details>
+        {location==="hq"&&<details><summary>Autre option · Google Agenda</summary><p>Enregistrez puis envoyez l’invitation au studio. Un événement dans votre agenda ne garantit pas la disponibilité de Tom.</p><a href={draft.calendar} target="_blank" rel="noreferrer">Ouvrir l’invitation Google Agenda ↗</a></details>}
         <p><button className="button button--ink" type="button" onClick={async()=>{
           try{await navigator.clipboard.writeText(draft.body);setCopied("Demande copiée.")}
           catch{setCopied("Sélectionnez le résumé ci-dessus pour le copier.")}

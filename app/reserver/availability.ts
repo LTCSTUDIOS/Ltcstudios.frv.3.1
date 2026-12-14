@@ -33,6 +33,7 @@ export async function checkSlot(day: string, time: string, hours: number, locati
       !/^\d{2}:\d{2}$/.test(time) || !validStudioHours(hours)) return "invalid";
   const start = sessionStart(location, day, time, hours);
   if (!start || start.getTime() <= Date.now()) return "invalid";
+  if (location !== "hq") return "manual";
   if (!id || !email || !key) return "manual";
   try {
     const token = await accessToken(email, key);
