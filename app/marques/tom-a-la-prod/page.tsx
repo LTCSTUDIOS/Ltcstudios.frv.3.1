@@ -6,6 +6,7 @@ import {
   SectionHeading,
 } from "../../components/Elements";
 import ProjectBrief from "../../components/ProjectBrief";
+import MatrixRain from "../../components/MatrixRain";
 
 export const metadata: Metadata = {
   title: "Tom à la Prod",
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 export default function TomALaProdPage() {
   return (
     <>
+      <MatrixRain />
       <PageHero
         index="03"
         eyebrow="Studio & ingénierie"
