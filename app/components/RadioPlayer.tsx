@@ -45,5 +45,5 @@ export default function RadioPlayer({universe}:{universe:RadioUniverse}){
  {status&&<span role="status">{status}</span>}</div>
  <button type="button" className="header-radio-open" aria-label="Ouvrir les commandes radio" onClick={()=>window.dispatchEvent(new Event("ltc:radio:open"))}>＋</button>
  {tracks.length>1&&<div className="radio-skip"><button type="button" onClick={()=>move(-1)} aria-label="Morceau précédent">‹</button><button type="button" onClick={()=>move(1)} aria-label="Morceau suivant">›</button></div>}
- </div><RadioDock skin={universe==="ltc"?station:universe} station={station} track={track} tracks={tracks} playing={playing} audio={audio} previous={()=>move(-1)} next={()=>move(1)} status={status}/></>;
+ </div><RadioDock seek={time=>{if(audio.current)audio.current.currentTime=time}} adjustVolume={v=>{const a=audio.current;if(a){a.volume=v;a.muted=v===0}}} skin={universe==="ltc"?station:universe} station={station} track={track} tracks={tracks} playing={playing} audio={audio} previous={()=>move(-1)} next={()=>move(1)} status={status}/></>;
 }
