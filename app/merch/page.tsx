@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 };
 const collections = [
   {id:"ltc",name:"LTC Studios",text:"Objets et éditions de la maison.",href:"/ltc-studios"},
-  {id:"seaklone",name:"SeaKlone",text:"Collections autour des œuvres et des projets.",href:"/marques/seaklone"},
+  {id:"seaklone",name:"SeaKlone",text:"Collections autour des œuvres et des projets.",href:"/artistes/seaklone"},
   {id:"skylen",name:"Skylen",text:"Objets et créations visuelles à imaginer avec l’artiste.",href:"/artistes/skylen"},
-  {id:"wolfibeat",name:"WOLFIBEAT",text:"Éditions instrumentales, drum kits, packs de samples et guides PDF.",href:"/marques/wolfibeat"},
+  {id:"wolfibeat",name:"WOLFIBEAT",text:"Éditions instrumentales, drum kits, packs de samples et guides PDF.",href:"/beatmakers/wolfibeat"},
 ];
 export default function MerchPage(){
   return <>

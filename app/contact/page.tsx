@@ -22,20 +22,20 @@ const contactReasons = [
     title: "Production WOLFIBEAT",
     description:
       "Demander une licence, une adaptation ou une composition sur mesure.",
-    href: "/marques/wolfibeat#brief",
+    href: "/beatmakers/wolfibeat#brief",
   },
   {
     index: "03",
     title: "Studio & mixage",
     description:
       "Organiser une prise de son, un mixage, un mastering ou un diagnostic.",
-    href: "/marques/tom-a-la-prod#brief",
+    href: "/ingenieurs-son/tom-a-la-prod#brief",
   },
   {
     index: "04",
     title: "Inviter SeaKlone",
     description: "Proposer un featuring, une session live ou une interview.",
-    href: "/marques/seaklone#brief",
+    href: "/artistes/seaklone#brief",
   },
   {
     index: "05",

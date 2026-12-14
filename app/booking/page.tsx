@@ -23,6 +23,6 @@ export default async function Booking({ searchParams }: {searchParams: Promise<{
       <h3>Showcase · Concert · Live filmé</h3><p>Formats à discuter selon le lieu. Indiquez ville, pays, jauge, durée souhaitée et moyens techniques. Le studio confirme ensuite disponibilité, transport et fiche technique.</p>
       <p lang="en">For a showcase, concert or filmed session, send the venue, country, capacity, proposed set length and available equipment. Availability, travel and technical requirements are agreed directly.</p>
       <a href={bookingMail}>{site.email}</a></div></article>
-      <article><h2>Écouter / Listen</h2><div>{listen && <p><a href={listen.href}>{release?.title} · Streaming ↗</a></p>}<Link href="/marques/seaklone#discographie">Voir la discographie →</Link></div></article>
+      <article><h2>Écouter / Listen</h2><div>{listen && <p><a href={listen.href}>{release?.title} · Streaming ↗</a></p>}<Link href="/artistes/seaklone#discographie">Voir la discographie →</Link></div></article>
     </section></>;
 }

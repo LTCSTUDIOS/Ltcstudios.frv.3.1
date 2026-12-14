@@ -110,9 +110,9 @@ export default function LtcStudiosPage() {
         <p className="eyebrow">Les univers</p>
         <h2>Trois expressions opérationnelles de la même maison.</h2>
         <div className="next-panel__links">
-          <Link href="/marques/seaklone">SeaKlone</Link>
-          <Link href="/marques/wolfibeat">WOLFIBEAT</Link>
-          <Link href="/marques/tom-a-la-prod">Tom à la Prod</Link>
+          <Link href="/artistes/seaklone">SeaKlone</Link>
+          <Link href="/beatmakers/wolfibeat">WOLFIBEAT</Link>
+          <Link href="/ingenieurs-son/tom-a-la-prod">Tom à la Prod</Link>
         </div>
         <TextLink href="/marques">Voir l’écosystème complet</TextLink>
       </section>

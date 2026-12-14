@@ -3,7 +3,7 @@ import {useState} from "react";
 import Link from "next/link";
 import {getRadioTracks,radioNames,type RadioUniverse} from "../data/media";
 const stations=[
- {id:"ltc",style:"Sélection de la maison",href:"/"},{id:"skylen",style:"SKYLEN.",href:"/artistes/skylen"},{id:"seaklone",style:"SeaKlone",href:"/marques/seaklone"},{id:"wolfibeat",style:"Instrumentales",href:"/marques/wolfibeat"},{id:"studio",style:"Réalisations",href:"/marques/tom-a-la-prod"},{id:"rdlo",style:"Rappeurs de l’ombre",href:"/artistes/rdlo"}
+ {id:"ltc",style:"Sélection de la maison",href:"/"},{id:"skylen",style:"SKYLEN.",href:"/artistes/skylen"},{id:"seaklone",style:"SeaKlone",href:"/artistes/seaklone"},{id:"wolfibeat",style:"Instrumentales",href:"/beatmakers/wolfibeat"},{id:"studio",style:"Réalisations",href:"/ingenieurs-son/tom-a-la-prod"},{id:"rdlo",style:"Rappeurs de l’ombre",href:"/artistes/rdlo"}
 ] satisfies {id:RadioUniverse;style:string;href:string}[];
 export default function RadioConsole(){
  const [station,setStation]=useState<RadioUniverse>("ltc");const selected=stations.find(s=>s.id===station)??stations[0];const tracks=getRadioTracks(station);

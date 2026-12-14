@@ -60,7 +60,7 @@ export function SiteFooter() {
           <p className="footer-label">{universe? "Contact & informations":"Informations"}</p>
           <nav aria-label="Informations légales">
             <a href={contact.href}>{contact.label}</a>
-            {universe?.key==="wolfibeat"&&<><a href={"mailto:"+site.email+"?subject=WOLFIBEAT%20-%20Contact"}>Email professionnel WOLFIBEAT (via LTC)</a><a href="https://www.youtube.com/@WOLFIBEAT">YouTube WOLFIBEAT ↗</a><Link href="/marques/wolfibeat/store">Beat Store</Link></>}
+            {universe?.key==="wolfibeat"&&<><a href={"mailto:"+site.email+"?subject=WOLFIBEAT%20-%20Contact"}>Email professionnel WOLFIBEAT (via LTC)</a><a href="https://www.youtube.com/@WOLFIBEAT">YouTube WOLFIBEAT ↗</a><Link href="/beatmakers/wolfibeat/store">Beat Store</Link></>}
             {universe && <Link href="/contact">Contact LTC Studios</Link>}
             <Link href="/mentions-legales">Mentions légales</Link>
             <Link href="/confidentialite">Confidentialité</Link>

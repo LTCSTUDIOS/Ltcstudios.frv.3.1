@@ -13,5 +13,5 @@ export default function Vide() {
   return <><MusicHero name={record.title} role="SeaKlone × Prymus · EP" introduction={record.description} cover={record.cover} caption="15 juillet 2026">
     {record.links.map(link=><a href={link.href} key={link.href}>{link.label} ↗</a>)}
   </MusicHero><section className={styles.journal}><h2>Les crédits du disque.</h2><p>{record.details?.join(" · ")}</p>
-    <Link href="/marques/seaklone#discographie">Retrouver la discographie de SeaKlone →</Link></section></>;
+    <Link href="/artistes/seaklone#discographie">Retrouver la discographie de SeaKlone →</Link></section></>;
 }
