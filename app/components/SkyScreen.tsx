@@ -1,16 +1,18 @@
 "use client";
 import Image from "next/image";
-import {useEffect,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import type {SkyDVD} from "../data/media";
 
-export default function SkyScreen({disc}:{disc:SkyDVD}) {
+export default function SkyScreen({disc,intro=false}:{disc:SkyDVD;intro?:boolean}) {
+  const video=useRef<HTMLVideoElement>(null);
+  useEffect(()=>{const v=video.current;if(intro&&v&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.muted=true;void v.play().catch(()=>{});}},[intro]);
   const [playing,setPlaying]=useState(false);
   useEffect(()=>{
     function close(){setPlaying(false)}
     window.addEventListener("ltc:audio",close);
     return ()=>window.removeEventListener("ltc:audio",close);
   },[]);
-  if(disc.kind==="local")return <video controls playsInline preload="none" src={disc.src} poster={disc.poster} aria-label={disc.title}>
+  if(disc.kind==="local")return <video ref={video} controls playsInline muted={intro} loop={intro} preload={intro?"metadata":"none"} src={disc.src} poster={disc.poster} aria-label={disc.title}>
     {disc.captions&&<track kind="captions" src={disc.captions} srcLang="fr" label="Français"/>}
   </video>;
   return <div className="sky-screen">

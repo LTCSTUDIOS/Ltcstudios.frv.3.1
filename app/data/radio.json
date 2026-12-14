@@ -25,8 +25,7 @@
     "title": "WATCH",
     "artist": "WOLFIBEAT",
     "universes": [
-      "wolfibeat",
-      "studio"
+      "wolfibeat"
     ],
     "src": "/media/radio/watch.mp3"
   },
@@ -66,8 +65,7 @@
     "title": "CHEATING",
     "artist": "WOLFIBEAT",
     "universes": [
-      "wolfibeat",
-      "studio"
+      "wolfibeat"
     ],
     "src": "/media/radio/cheating.mp3"
   },
@@ -114,8 +112,7 @@
     "title": "SCANDAL",
     "artist": "WOLFIBEAT",
     "universes": [
-      "wolfibeat",
-      "studio"
+      "wolfibeat"
     ],
     "src": "/media/radio/scandal.mp3"
   },

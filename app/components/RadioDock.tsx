@@ -19,7 +19,7 @@ export default function RadioDock({skin,station,track,tracks,playing,audio,previ
  function toggle(){const a=audio.current;if(!a)return;setNotice("");if(a.paused)void a.play().catch(()=>setNotice("La lecture n’a pas démarré. Réessayez."));else a.pause()}
  if(!mounted)return null;
  return createPortal(<aside className="radio-dock" data-skin={skin} aria-label="Lecteur radio portable">
- {open&&<div className="radio-dock__panel" id="radio-dock-panel"><div className="radio-dock__top"><span>LTC / POCKET · {radioNames[station]}</span><button type="button" aria-label="Replier le lecteur" onClick={()=>{setOpen(false);trigger.current?.focus()}}>×</button></div>
+ {open&&<div className="radio-dock__panel" id="radio-dock-panel"><div className="radio-dock__top"><span>{skin.toUpperCase()} / POCKET · {radioNames[station]}</span><button type="button" aria-label="Replier le lecteur" onClick={()=>{setOpen(false);trigger.current?.focus()}}>×</button></div>
  <div className="radio-dock__art">{track?.cover&&<Image src={track.cover} alt="" width={120} height={120}/>}</div>
  <p className="radio-dock__title">{track?.title??"Aucun titre chargé"}</p><p className="radio-dock__artist">{track?.artist??radioNames[station]}</p>
  <input type="range" aria-label="Position de lecture" min={0} max={duration||1} step=".1" value={Math.min(elapsed,duration||1)} disabled={!track||!duration} onChange={e=>{if(audio.current){audio.current.currentTime=Number(e.target.value);setElapsed(audio.current.currentTime)}}}/><div className="radio-dock__time"><span>{time(elapsed)}</span><span>{time(duration)}</span></div>

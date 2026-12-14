@@ -10,7 +10,7 @@ function formatTime(n:number){return Number.isFinite(n)?Math.floor(n/60)+":"+Str
 function playerAudio(){return document.querySelector<HTMLAudioElement>("#ltc-radio-player audio")}
 export default function RadioConsole({initialStation}:{initialStation?:RadioUniverse}){
  const [station,setStation]=useState<RadioUniverse>(initialStation??"ltc"),[current,setCurrent]=useState(""),[playing,setPlaying]=useState(false),[elapsed,setElapsed]=useState(0),[duration,setDuration]=useState(0),[notice,setNotice]=useState("");
- const [chosenSkin,setChosenSkin]=useState<RadioUniverse|null>(null);
+
  const selected=stations.find(s=>s.id===station)??stations[0],tracks=getRadioTracks(station),index=Math.max(0,tracks.findIndex(t=>t.id===current)),track=tracks[index];
  const [volume,setVolume]=useState(1);
  const listRef=useRef<HTMLDivElement>(null);
@@ -18,12 +18,12 @@ export default function RadioConsole({initialStation}:{initialStation?:RadioUniv
  sync(); // Entering a radio page must never retune an active transport.
  return()=>observer.disconnect()},[initialStation]);
  useEffect(()=>{const a=playerAudio();if(!a)return;const update=()=>{setVolume(a.muted?0:a.volume);setPlaying(!a.paused);setElapsed(a.currentTime||0);setDuration(Number.isFinite(a.duration)?a.duration:0)};const events=["volumechange","play","pause","timeupdate","loadedmetadata","durationchange","ended","emptied"];events.forEach(e=>a.addEventListener(e,update));update();return()=>events.forEach(e=>a.removeEventListener(e,update))},[station,current]);
- function tune(id:RadioUniverse,i?:number,play=false){setStation(id);setChosenSkin(id);setNotice("");window.dispatchEvent(new CustomEvent("ltc:radio:station",{detail:{station:id,index:i,play}}))}
+ function tune(id:RadioUniverse,i?:number,play=false){setStation(id);setNotice("");window.dispatchEvent(new CustomEvent("ltc:radio:station",{detail:{station:id,index:i,play}}))}
  function toggle(){const a=playerAudio();if(!a)return;if(a.paused){void a.play().catch(()=>setNotice("La lecture n’a pas démarré. Réessayez."))}else a.pause()}
  function step(offset:number){if(tracks.length>1)tune(station,(index+offset+tracks.length)%tracks.length,Boolean(playerAudio()&&!playerAudio()?.paused))}
- return <section className="pocket-radio" data-station={station} data-skin={chosenSkin??initialStation??station}><div className="pocket-radio__mast"><span>LTC / MUSIC TELEVISION · 2077</span><span>FM / DIGITAL</span></div><h1>{radioNames[station]}.</h1><p>Votre écoute continue entre les univers. Changez de fréquence uniquement lorsque vous le souhaitez.</p>
+ return <section className="pocket-radio" data-station={station} data-skin={initialStation??station}><div className="pocket-radio__mast"><span>LTC / MUSIC TELEVISION · 2077</span><span>FM / DIGITAL</span></div><h1>{radioNames[initialStation??station]}.</h1><p>Votre écoute continue entre les univers. Changez de fréquence uniquement lorsque vous le souhaitez.</p>
  {initialStation&&initialStation!==station&&<button className="pocket-retune" type="button" onClick={()=>tune(initialStation)}>Passer à {radioNames[initialStation]} →</button>}
- <div className="pocket-radio__layout"><div className="pocket-device"><div className="pocket-device__badge"><span>LTC / POCKET</span><span>{selected.id.toUpperCase()}</span></div><div className="pocket-screen">
+ <div className="pocket-radio__layout"><div className="pocket-device"><div className="pocket-device__badge"><span>LTC / POCKET</span><span>{(initialStation??station).toUpperCase()}</span></div><div className="pocket-screen">
  <div className="pocket-screen__status"><span>{radioNames[station]}</span><span>{track?(playing?"▶ PLAY":"Ⅱ PAUSE"):"STANDBY"}</span></div>
  <div className="pocket-screen__track">{track?.cover?<Image className="pocket-cover" src={track.cover} alt="" width={65} height={65}/>:<span className="pocket-cover" aria-hidden="true"/>}<div><strong>{track?.title??"Aucun titre chargé"}</strong><small>{track?.artist??"Programmation en préparation"}</small></div></div>
  <input aria-label="Position de lecture" type="range" min={0} max={track?duration||1:1} value={track?Math.min(elapsed,duration||1):0} step=".1" disabled={!track||!duration} onChange={e=>{const a=playerAudio();if(a){a.currentTime=Number(e.target.value);setElapsed(a.currentTime)}}}/><div className="pocket-timing"><span>{formatTime(track?elapsed:0)}</span><span>{formatTime(track?duration:0)}</span></div></div>
@@ -32,8 +32,8 @@ export default function RadioConsole({initialStation}:{initialStation?:RadioUniv
    const a=playerAudio();
    if(a){a.volume=Number(e.target.value);a.muted=a.volume===0;setVolume(a.volume)}
  }}/>
- </label><div className="pocket-device__footer">PORTABLE SOUND / {String(tracks.length).padStart(2,"0")} TITRES</div>{notice&&<p role="status">{notice}</p>}</div>
+ </label><label className="pocket-frequency">Station<select value={station} onChange={e=>tune(e.target.value as RadioUniverse)}>{stations.map(s=><option key={s.id} value={s.id}>{radioNames[s.id]}</option>)}</select></label><div className="pocket-device__footer">PORTABLE SOUND / {String(tracks.length).padStart(2,"0")} TITRES</div>{notice&&<p role="status">{notice}</p>}</div>
  <div className="pocket-library" ref={listRef}><h2>Choisir une fréquence.</h2><div className="pocket-stations" aria-label="Stations">{stations.map((s,i)=><button type="button" key={s.id} aria-pressed={station===s.id} onClick={()=>{if(station!==s.id)tune(s.id)}}><small>CH {String(i+1).padStart(2,"0")}</small><strong>{radioNames[s.id]}</strong><span>{s.style}</span></button>)}</div><h2>Bibliothèque / {selected.style}</h2>
  {tracks.length?<div className="radio-track-grid" aria-label="Titres">{tracks.map((t,i)=><button type="button" key={t.id} aria-pressed={current===t.id} onClick={()=>tune(station,i,true)}>{t.cover?<Image src={t.cover} alt="" width={42} height={42}/>:<span className="radio-track-index" aria-hidden="true">{String(i+1).padStart(2,"0")}</span>}<span><strong>{t.title}</strong><small>{t.artist}</small></span><span aria-hidden="true">▶</span></button>)}</div>:<p className="pocket-empty">Aucun enregistrement chargé sur cette station. Retrouvez les sorties et les liens officiels dans l’univers de l’artiste.</p>}
- <div className="pocket-links"><Link href={selected.href}>Découvrir l’univers →</Link>{station==="skylen"&&<Link href="/artistes/skylen/dvd">DVD / vidéothèque →</Link>}<button type="button" onClick={()=>{setChosenSkin(null);window.dispatchEvent(new Event("ltc:radio:follow"))}}>Revenir à la station de cet univers</button></div></div></div></section>;
+ <div className="pocket-links"><Link href={selected.href}>Découvrir l’univers →</Link>{station==="skylen"&&<Link href="/artistes/skylen/dvd">DVD / vidéothèque →</Link>}<button type="button" onClick={()=>{window.dispatchEvent(new Event("ltc:radio:follow"))}}>Revenir à la station de cet univers</button></div></div></div></section>;
 }
