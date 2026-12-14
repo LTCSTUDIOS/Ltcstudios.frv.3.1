@@ -2327,3 +2327,13 @@ body:has(.site-header[data-universe="studio"]) main :is(h1,h2,h3) { font-family:
 body:has(.site-header[data-universe="studio"]) main > section { position:relative; }
 body:has(.site-header[data-universe="studio"]) main > section:not(:first-child)::before { content:"// LTC AUDIO / SIGNAL"; display:block; grid-column:1/-1; color:var(--universe-accent); font:500 .68rem/1.4 ui-monospace,monospace; letter-spacing:.12em; margin-bottom:.8rem; }
 @media(prefers-reduced-motion:reduce) { .universe-signal { display:none; } }
+
+/* CRT identity: artist-owned content, bounded decorative motion. */
+.skylen-crt { border:clamp(.65rem,2vw,1.8rem) solid #090a0d; box-shadow:inset 0 0 0 1px #75a9ff; border-radius:clamp(.5rem,2vw,1.5rem); isolation:isolate; }
+.skylen-crt::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:2; background:repeating-linear-gradient(0deg,transparent 0 4px,#0002 5px 6px); }
+.skylen-crt .skylen-video__empty { animation:skylen-tune-in 720ms ease-out both; }
+@keyframes skylen-tune-in { from { opacity:.15; transform:scaleY(.9); } to { opacity:1; transform:none; } }
+.site-header[data-universe="skylen"] .desktop-nav a { border:1px solid #75a9ff55; padding:.45rem; font-size:.72rem; }
+body:has(.site-header[data-universe="skylen"]) main :is(#bio,#photos),body:has(.site-header[data-universe]) main #digital { scroll-margin-top:6rem; }
+@media(max-width:1180px){.site-header[data-universe="skylen"] .desktop-nav{display:none}.site-header[data-universe="skylen"] .mobile-nav{display:block}.site-header[data-universe="skylen"] .mobile-nav nav{position:absolute;inset:5rem 0 auto;display:grid;padding:1rem var(--page-padding);max-height:70dvh;overflow:auto}.site-header[data-universe="skylen"] .mobile-nav nav a{padding:.75rem;}}
+@media(prefers-reduced-motion:reduce){.skylen-crt .skylen-video__empty{animation:none}}

@@ -91,6 +91,14 @@ export default function WolfibeatPage() {
         <a className="button button--paper" href="#brief">Décrire mon projet</a>
       </section>
 
+      <section id="digital" className="content-section">
+        <SectionHeading eyebrow="WOLFIBEAT / SOUND SUPPLY" title="Drum kits & ressources." introduction="Des outils pour produire, apprendre et développer son propre son. Les collections sont en préparation." />
+        <div className="capability-grid">
+          <article><span>01</span><h3>Drum kits</h3><p>Kicks, snares, hi-hats et percussions originales.</p></article>
+          <article><span>02</span><h3>Loop & sample packs</h3><p>Matières mélodiques et textures, avec conditions de licence explicites.</p></article>
+          <article><span>03</span><h3>Guides PDF</h3><p>Beatmaking, composition et organisation de projet.</p></article>
+        </div><p>Aucun achat ni téléchargement ouvert pour le moment.</p>
+      </section>
       <ProjectBrief brand="wolfibeat" />
 
       {catalogue ? (
