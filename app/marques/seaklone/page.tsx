@@ -1,6 +1,8 @@
 import Link from "next/link";
 import OfficialClip from "../../components/OfficialClip";
-import MusicHero from "../../components/MusicHero";
+import styles from "./cinema.module.css";
+import OfficialMusic from "../../components/OfficialMusic";
+import tracks from "../../data/seaklone-tracks.json";
 import ProjectBrief from "../../components/ProjectBrief";
 import type { Metadata } from "next";
 import {
@@ -28,10 +30,10 @@ export default function SeaKlonePage() {
 
   return (
     <>
-      <OfficialClip featured />
-      <MusicHero name="SeaKlone" role="Artiste · LTC Studios"
-        introduction="Du rap français où le piano, les silences et la voix portent des textes sur le manque et les liens qui restent."
-        >
+      <section className={styles.cinema}>
+        <div className={styles.identity}><p className="eyebrow">LTC STUDIOS / UNIVERS 01</p><h1>SeaKlone<span>.</span></h1><p className={styles.tagline}>Dire vrai, même quand la forme tremble.</p><p className={styles.intro}>Du rap français où le piano, les silences et la voix portent des textes sur le manque et les liens qui restent.</p></div>
+        <OfficialClip featured />
+        <div className={styles.actions}>
         {listen && <a target="_blank" rel="noopener noreferrer" className="button button--paper" href={listen.href}>Écouter {latest?.title}</a>}
         <Link href="/projets/vide">Découvrir l’EP VIDE</Link>
         <Link href="/artistes/seaklone/booking">Press kit · Booking</Link>
@@ -39,7 +41,8 @@ export default function SeaKlonePage() {
         <a target="_blank" rel="noopener noreferrer" href="https://linktr.ee/SeaKlone.ltc">Linktree ↗</a>
         <Link href="/artistes/seaklone/sorties">Toutes les sorties →</Link>
         <a href="#brief">Proposer une collaboration</a>
-      </MusicHero>
+        </div>
+      </section>
 
       <section id="discographie" className="projects-section content-section content-section--ink">
         <SectionHeading
@@ -60,6 +63,10 @@ export default function SeaKlonePage() {
             </article>;
           })}
         </div>
+        <div className={styles.players}>{["VIDE", "FAUX DÉPART", "RÉSIDENTS"].map(release => {
+          const track = tracks.find(t => t.ep && t.release === release);
+          return track ? <OfficialMusic key={release} title={release} provider="apple" url={track.url.split("?")[0]} /> : null;
+        })}</div>
         <a
           className="button button--paper"
           href="https://linktr.ee/SeaKlone.ltc"
