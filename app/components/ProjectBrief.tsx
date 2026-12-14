@@ -9,6 +9,8 @@ import { briefs } from "../data/briefs";
 
 export default function ProjectBrief({ brand, reservation = false }: { brand: keyof typeof briefs; reservation?: boolean }) {
   const brief = briefs[brand];
+  const [service,setService]=useState<string>(brief.services[0]);
+  const isRecording=brand==="studio"&&(reservation||/enregistrement|prise de voix|prise de son|session au studio/i.test(service))&&!/mixage|mastering|mobile|résidence/i.test(service);
   const [draft, setDraft] = useState<{ subject: string; body: string; calendar?: string } | null>(null);
   const [hours, setHours] = useState(String(minimumStudioHours));
   const [status, setStatus] = useState("");
@@ -24,7 +26,7 @@ export default function ProjectBrief({ brand, reservation = false }: { brand: ke
       input.reportValidity();
       return;
     }
-    const requested = value("slot");
+    const requested = isRecording ? value("slot") : "";
     const start = requested ? new Date(requested) : null;
     if (start && (!Number.isFinite(start.getTime()) || start.getTime() <= Date.now())) {
       const field = form.elements.namedItem("slot") as HTMLInputElement;
@@ -71,11 +73,11 @@ export default function ProjectBrief({ brand, reservation = false }: { brand: ke
       </div>
       <div>
         <form className={styles.form} onSubmit={prepare} onChange={() => { setDraft(null); setStatus(""); }}>
-          <label>Votre besoin<select name="service" defaultValue={brief.services[0]}>{brief.services.map(s => <option key={s}>{s}</option>)}</select></label>
+          <label>Votre besoin<select name="service" value={service} onChange={e=>setService(e.target.value)}>{brief.services.map(s => <option key={s}>{s}</option>)}</select></label>
           <label>{brief.field}<textarea required name="project" rows={4} maxLength={1200} placeholder={brief.hint}
             onInput={e => e.currentTarget.setCustomValidity("")} /></label>
           <label>{brief.link} (facultatif)<input type="url" name="listen" maxLength={500} placeholder="https://" /></label>
-          {brand === "studio" && <fieldset><legend>{reservation ? "Créneau souhaité" : "Session au studio à Gréoux-les-Bains (facultatif)"}</legend>
+          {isRecording && <fieldset><legend>{reservation ? "Créneau souhaité" : "Session au studio à Gréoux-les-Bains (facultatif)"}</legend>
             <label>Date et heure locales<input type="datetime-local" name="slot" required={reservation} onInput={e => e.currentTarget.setCustomValidity("")} /></label>
             <label>Durée souhaitée en heures<input type="number" name="hours" min={minimumStudioHours} step="1"
               required value={hours} onChange={e => setHours(e.target.value)}/></label>

@@ -85,7 +85,7 @@ export const universeThemes = [
   { path: "/beatmakers/wolfibeat", slug: "wolfibeat", key: "wolfibeat", name: "WOLFIBEAT",
     navigation: [{label:"Univers",href:"/beatmakers/wolfibeat"},{label:"Beat Store",href:"/beatmakers/wolfibeat/store"},{label:"Contact",href:"/beatmakers/wolfibeat#artist-contact"},{label:"Sur mesure",href:"/beatmakers/wolfibeat#brief"},{label:"Drum kits & PDF",href:"/beatmakers/wolfibeat#digital"},{label:"Merch",href:"/merch#wolfibeat"}] },
   { path: "/ingenieurs-son/tom-a-la-prod", slug: "tom-a-la-prod", key: "studio", name: "TOMALAPROD",
-    navigation: [{label:"Studio",href:"/ingenieurs-son/tom-a-la-prod"},{label:"Réserver",href:"/ingenieurs-son/tom-a-la-prod/reserver"},{label:"Session mobile",href:"/ingenieurs-son/tom-a-la-prod#session-mobile"},{label:"Mix & master",href:"/ingenieurs-son/tom-a-la-prod#mix"},{label:"Contact",href:"/ingenieurs-son/tom-a-la-prod#brief"}] },
+    navigation: [{label:"Studio",href:"/ingenieurs-son/tom-a-la-prod"},{label:"Réserver",href:"/ingenieurs-son/tom-a-la-prod/reserver"},{label:"Session mobile",href:"/ingenieurs-son/tom-a-la-prod#session-mobile"},{label:"Mix & master",href:"/ingenieurs-son/tom-a-la-prod/reserver#mixage"},{label:"Résidences",href:"/ingenieurs-son/tom-a-la-prod/residences"},{label:"Contact",href:"/ingenieurs-son/tom-a-la-prod#brief"}] },
   {path:"/artistes/rdlo",slug:"rdlo",key:"rdlo",name:"RDLO",navigation:[{label:"Univers",href:"/artistes/rdlo"},{label:"Radio",href:"/radio"},{label:"Contact",href:"/artistes/rdlo#contact"}]},
 ] as const;
 

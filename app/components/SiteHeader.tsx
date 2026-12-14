@@ -24,7 +24,7 @@ export function SiteHeader() {
                 <Link className="wordmark universe-wordmark" key={universe.key} href={universe.path} aria-label={universe.name + " — Accueil"}>
                   {universe.key==="skylen"? <Image className="skylen-wordmark-image" src="/media/skylen/logo-small.png" width={144} height={69} alt="SKYLEN." priority/> : <span>{universe.name}</span>}
                 </Link>
-                <Link className="universe-return" href="/">← LTC Studios</Link>
+                <Link className="universe-return" href="/" aria-label="Quitter cet univers et revenir à LTC Studios"><span className="universe-return__icon" aria-hidden="true">↖</span><span>LTC STUDIOS</span><span className="universe-return__label" aria-hidden="true"> / HUB</span></Link>
               </>
             ) : (
               <Link className="wordmark" href="/" aria-label="LTC Studios — Accueil">

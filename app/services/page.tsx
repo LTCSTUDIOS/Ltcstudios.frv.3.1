@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHero, SectionHeading } from "../components/Elements";
 import { services, site } from "../data/site";
@@ -87,7 +88,7 @@ export default function ServicesPage() {
       <section id="mix" className="scope-panel content-section">
         <div><p className="eyebrow">Tom à la Prod · Mixage</p><h2>100 € le mix.</h2></div>
         <div><p>Un forfait pour mixer un morceau à partir de vos pistes séparées. Indiquez le nombre de pistes et joignez une écoute témoin. Tom confirme que le morceau entre dans le forfait avant de commencer.</p>
-          <a className="button button--ink" href={`mailto:${site.email}?subject=Demande%20de%20mix%20%E2%80%94%20100%20%E2%82%AC&body=${encodeURIComponent("Bonjour Tom,\nTitre du morceau :\nNombre de pistes séparées :\nLien d’écoute :\nPriorité pour le mix :\nÉchéance souhaitée :")}`}>Demander le forfait mix →</a>
+          <Link className="button button--ink" href="/reserver#mixage">Demander un mix · 100 € →</Link>
         </div>
       </section>
     </>
