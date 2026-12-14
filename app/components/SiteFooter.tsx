@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { brands, primaryNavigation, site } from "../data/site";
+import { creativeUniverses, primaryNavigation, site } from "../data/site";
 
 export function SiteFooter() {
   return (
@@ -42,9 +42,9 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <p className="footer-label">Écosystème</p>
-          <nav aria-label="Marques LTC Studios">
-            {brands.slice(1).map((brand) => (
+          <p className="footer-label">Artistes & créatifs</p>
+          <nav aria-label="Artistes et créatifs LTC Studios">
+            {creativeUniverses.map((brand) => (
               <Link key={brand.href} href={brand.href}>
                 {brand.name}
               </Link>

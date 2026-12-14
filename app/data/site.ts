@@ -14,6 +14,7 @@ export const primaryNavigation = [
   { label: "Artistes & créatifs", href: "/ecosysteme" },
   { label: "Services", href: "/services" },
   { label: "Catalogue", href: "/projets" },
+  { label: "Merch", href: "/merch" },
   { label: "Résidences", href: "/residences" },
   { label: "Mon espace", href: "/espace" },
   { label: "Contact", href: "/contact" },
@@ -72,11 +73,16 @@ export const creativeUniverses = [
   ...brands.slice(2),
 ];
 
+// Registry: one identity per route, shared infrastructure and independent navigation.
 export const universeThemes = [
-  { path: "/marques/seaklone", key: "seaklone", name: "SeaKlone" },
-  { path: "/artistes/skylen", key: "skylen", name: "Skylen" },
-  { path: "/marques/wolfibeat", key: "wolfibeat", name: "WOLFIBEAT" },
-  { path: "/marques/tom-a-la-prod", key: "studio", name: "Tom à la Prod" },
+  { path: "/marques/seaklone", slug: "seaklone", key: "seaklone", name: "SeaKlone",
+    navigation: [{label:"Univers",href:"/marques/seaklone"},{label:"Musique",href:"/marques/seaklone/sorties"},{label:"Scène",href:"/booking"},{label:"Merch",href:"/merch#seaklone"},{label:"Collab",href:"/marques/seaklone#brief"}] },
+  { path: "/artistes/skylen", slug: "skylen", key: "skylen", name: "Skylen",
+    navigation: [{label:"Univers",href:"/artistes/skylen"},{label:"Musique",href:"/artistes/skylen/sorties"},{label:"Scène",href:"/booking?artiste=skylen#scene"},{label:"Merch",href:"/merch#skylen"}] },
+  { path: "/marques/wolfibeat", slug: "wolfibeat", key: "wolfibeat", name: "WOLFIBEAT",
+    navigation: [{label:"Univers",href:"/marques/wolfibeat"},{label:"Productions",href:"/marques/wolfibeat#reperes"},{label:"Sur mesure",href:"/marques/wolfibeat#brief"},{label:"Merch",href:"/merch#wolfibeat"}] },
+  { path: "/marques/tom-a-la-prod", slug: "tom-a-la-prod", key: "studio", name: "Tom à la Prod",
+    navigation: [{label:"Studio",href:"/marques/tom-a-la-prod"},{label:"Réserver",href:"/reserver"},{label:"Session mobile",href:"/marques/tom-a-la-prod#session-mobile"},{label:"Mix & master",href:"/services#mix"},{label:"Contact",href:"/marques/tom-a-la-prod#brief"}] },
 ] as const;
 
 export const services = [

@@ -8,6 +8,7 @@ import { primaryNavigation, universeThemes } from "../data/site";
 export function SiteHeader() {
   const pathname = usePathname();
   const universe = universeThemes.find(({ path }) => pathname === path || pathname?.startsWith(path + "/"));
+  const navigation = universe?.navigation ?? primaryNavigation;
   return (
     <>
       <a className="skip-link" href="#contenu">
@@ -33,7 +34,7 @@ export function SiteHeader() {
           <RadioPlayer universe={universe?.key ?? "ltc"} />
 
           <nav className="desktop-nav" aria-label="Navigation principale">
-            {primaryNavigation.map((item) => (
+            {navigation.map((item) => (
               <Link key={item.href} href={item.href}>
                 {item.label}
               </Link>
@@ -48,7 +49,7 @@ export function SiteHeader() {
               </span>
             </summary>
             <nav aria-label="Navigation mobile">
-              {primaryNavigation.map((item, index) => (
+              {navigation.map((item, index) => (
                 <Link key={item.href} href={item.href} onClick={e => e.currentTarget.closest("details")?.removeAttribute("open")}>
                   <span>{String(index + 1).padStart(2, "0")}</span>
                   {item.label}
