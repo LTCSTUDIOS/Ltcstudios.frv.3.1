@@ -50,7 +50,7 @@ export const brands = [
   },
   {
     index: "03",
-    name: "Tom à la Prod",
+    name: "TOMALAPROD",
     role: "Studio & ingénierie",
     description:
       "Enregistrement, réalisation artistique, mixage et mastering au service d’une intention claire et d’un son qui tient dans le temps.",
@@ -64,7 +64,7 @@ export const creativeUniverses = [
   ...brands.slice(1, 2),
   {
     index: "04",
-    name: "Skylen",
+    name: "SKYLEN.",
     role: "Artiste · Beatmaker · Graphiste",
     description: "Musique, création visuelle et collaborations artistiques. Découvrez ses sorties et son univers.",
     href: "/artistes/skylen",

@@ -2360,3 +2360,16 @@ body:has(.site-header[data-universe="skylen"]) main :is(#bio,#photos),body:has(.
 @keyframes studio-disassemble { 0%,15%{opacity:1;transform:none;clip-path:inset(0)} 55%{opacity:.9;transform:translateX(-1.5%) skewX(4deg);clip-path:polygon(0 0,100% 0,100% 43%,0 49%,0 57%,100% 52%,100% 100%,0 100%)} 100%{opacity:0;transform:scaleX(1.05);clip-path:inset(50% 0 50% 0);visibility:hidden} }
 @keyframes studio-assemble { 0%,35%{opacity:0;transform:translateY(12px)} 55%{opacity:.85;transform:translateX(6px);text-shadow:-3px 0 #77ff9e} 75%,100%{opacity:1;transform:none;text-shadow:none} }
 @media(prefers-reduced-motion:reduce){.studio-deconstruct{display:none}}
+
+/* Artist portals: previews of the visual language before entering. */
+[data-portal="01"]{--portal-bg:#101b2d;--portal-fg:#e5ebf5;--portal-accent:#a9bfd5;--portal-font:Georgia,serif;--portal-art:repeating-radial-gradient(ellipse at 85% 20%,transparent 0 18px,#a9bfd51c 19px 20px,transparent 21px 38px)}
+[data-portal="02"]{--portal-bg:#24282b;--portal-fg:#f3f1e7;--portal-accent:#e2d6a9;--portal-font:ui-monospace,monospace;--portal-art:repeating-linear-gradient(130deg,transparent 0 22px,#46536b66 23px 42px,transparent 43px 60px)}
+[data-portal="03"]{--portal-bg:#050d08;--portal-fg:#f0fff4;--portal-accent:#77ff9e;--portal-font:ui-monospace,monospace;--portal-art:linear-gradient(90deg,#77ff9e19 1px,transparent 1px),linear-gradient(#77ff9e19 1px,transparent 1px)}
+[data-portal="04"]{--portal-bg:#080c16;--portal-fg:#fff;--portal-accent:#75a9ff;--portal-font:Arial,sans-serif;--portal-art:repeating-linear-gradient(0deg,transparent 0 4px,#0004 5px 6px),linear-gradient(130deg,transparent 60%,#1646bd 60%)}
+:is([data-portal="01"],[data-portal="02"],[data-portal="03"],[data-portal="04"]){background-color:var(--portal-bg)!important;background-image:var(--portal-art);color:var(--portal-fg)!important;border-color:var(--portal-accent)!important;position:relative;overflow:hidden;transition:box-shadow .25s ease,filter .25s ease}
+[data-portal="03"]{background-size:24px 24px}
+[data-portal] :is(h2,h3,strong){font-family:var(--portal-font,var(--font-serif));overflow-wrap:anywhere}
+:is([data-portal="01"],[data-portal="02"],[data-portal="03"],[data-portal="04"]) :is(p,small,span,a){color:inherit}
+[data-portal="04"] :is(h2,h3,strong){font-weight:900;letter-spacing:-.05em}
+:is([data-portal="01"],[data-portal="02"],[data-portal="03"],[data-portal="04"]):is(:hover,:focus-within){box-shadow:inset 0 0 0 2px var(--portal-accent);filter:brightness(1.12)}
+@media(prefers-reduced-motion:reduce){[data-portal]{transition:none}}

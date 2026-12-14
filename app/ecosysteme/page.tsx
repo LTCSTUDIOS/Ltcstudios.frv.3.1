@@ -21,7 +21,7 @@ export default function Ecosystem() {
     <section className="creative-directory" aria-labelledby="creative-directory-title">
       <h2 id="creative-directory-title">Choisissez votre univers.</h2>
       <nav className={s.grid} aria-label="Artistes et créatifs">{creativeUniverses.map(e =>
-        <Link key={e.href} href={e.href}><h2>{e.name}</h2><span>{e.role} · {e.cta} →</span></Link>)}</nav>
+        <Link key={e.href} href={e.href} data-portal={e.index}><h2>{e.name}</h2><span>{e.role} · {e.cta} →</span></Link>)}</nav>
     </section>
     <section className="creative-directory" aria-labelledby="creative-resources-title">
       <h2 id="creative-resources-title">La maison et ses ressources.</h2>

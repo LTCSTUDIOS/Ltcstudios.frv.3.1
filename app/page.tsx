@@ -79,7 +79,7 @@ export default function Home() {
 
       <nav className="universe-index" aria-label="Accès direct aux univers">
         {creativeUniverses.map((brand) => (
-          <Link key={brand.href} href={brand.href}>
+          <Link key={brand.href} href={brand.href} data-portal={brand.index}>
             <span className="universe-index__meta">
               <small>{brand.role}</small>
               <small>{brand.index}</small>
@@ -121,7 +121,7 @@ export default function Home() {
         />
         <div className="brand-grid">
           {[brands[0], ...creativeUniverses].map((brand) => (
-            <article className="brand-card" key={brand.href}>
+            <article className="brand-card" key={brand.href} data-portal={brand.index}>
               <div className="brand-card__meta">
                 <span>{brand.index}</span>
                 <span>{brand.role}</span>
