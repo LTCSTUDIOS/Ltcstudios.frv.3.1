@@ -9,7 +9,7 @@ export function SiteFooter() {
   const universe=universeThemes.find(({path})=>pathname===path||pathname?.startsWith(path+"/"));
   const contact=universe?.key==="skylen"?{href:"https://linktr.ee/skylenthecreator",label:"Contacter SKYLEN. · Réseaux"}:universe?.key==="seaklone"?{href:"mailto:seaklone.ltc@gmail.com",label:"seaklone.ltc@gmail.com"}:universe?.key==="studio"?{href:"mailto:tomalaprod.ltc@gmail.com",label:"tomalaprod.ltc@gmail.com"}:universe?.key==="wolfibeat"?{href:"https://www.instagram.com/wolfibeat.ltc/",label:"WOLFIBEAT · Instagram"}:{href:"mailto:"+site.email,label:site.email};
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" id="artist-contact">
       <div className="site-footer__lead">
         <p className="eyebrow eyebrow--light">Un projet, une œuvre, un catalogue</p>
         <h2>Construisons quelque chose qui mérite de durer.</h2>
@@ -57,9 +57,10 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <p className="footer-label">Informations</p>
+          <p className="footer-label">{universe? "Contact & informations":"Informations"}</p>
           <nav aria-label="Informations légales">
             <a href={contact.href}>{contact.label}</a>
+            {universe?.key==="wolfibeat"&&<><a href={"mailto:"+site.email+"?subject=WOLFIBEAT%20-%20Contact"}>Email professionnel WOLFIBEAT (via LTC)</a><a href="https://www.youtube.com/@WOLFIBEAT">YouTube WOLFIBEAT ↗</a><Link href="/marques/wolfibeat/store">Beat Store</Link></>}
             {universe && <Link href="/contact">Contact LTC Studios</Link>}
             <Link href="/mentions-legales">Mentions légales</Link>
             <Link href="/confidentialite">Confidentialité</Link>

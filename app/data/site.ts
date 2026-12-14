@@ -83,7 +83,7 @@ export const universeThemes = [
   { path: "/artistes/skylen", slug: "skylen", key: "skylen", name: "SKYLEN.",
     navigation: [{label:"CH01 · TV",href:"/artistes/skylen"},{label:"CH02 · Musique",href:"/artistes/skylen/sorties"},{label:"CH04 · Bio",href:"/artistes/skylen#bio"},{label:"CH05 · Photos",href:"/artistes/skylen#photos"},{label:"CH03 · Scène",href:"/artistes/skylen/booking#scene"},{label:"Merch",href:"/merch#skylen"}] },
   { path: "/marques/wolfibeat", slug: "wolfibeat", key: "wolfibeat", name: "WOLFIBEAT",
-    navigation: [{label:"Univers",href:"/marques/wolfibeat"},{label:"Beat Store",href:"/marques/wolfibeat/store"},{label:"Productions",href:"/marques/wolfibeat#reperes"},{label:"Sur mesure",href:"/marques/wolfibeat#brief"},{label:"Drum kits & PDF",href:"/marques/wolfibeat#digital"},{label:"Merch",href:"/merch#wolfibeat"}] },
+    navigation: [{label:"Univers",href:"/marques/wolfibeat"},{label:"Beat Store",href:"/marques/wolfibeat/store"},{label:"Contact",href:"/marques/wolfibeat#artist-contact"},{label:"Sur mesure",href:"/marques/wolfibeat#brief"},{label:"Drum kits & PDF",href:"/marques/wolfibeat#digital"},{label:"Merch",href:"/merch#wolfibeat"}] },
   { path: "/marques/tom-a-la-prod", slug: "tom-a-la-prod", key: "studio", name: "TOMALAPROD",
     navigation: [{label:"Studio",href:"/marques/tom-a-la-prod"},{label:"Réserver",href:"/marques/tom-a-la-prod/reserver"},{label:"Session mobile",href:"/marques/tom-a-la-prod#session-mobile"},{label:"Mix & master",href:"/services#mix"},{label:"Contact",href:"/marques/tom-a-la-prod#brief"}] },
   {path:"/artistes/rdlo",slug:"rdlo",key:"rdlo",name:"RDLO",navigation:[{label:"Univers",href:"/artistes/rdlo"},{label:"Radio",href:"/radio"},{label:"Contact",href:"/artistes/rdlo#contact"}]},
@@ -221,12 +221,12 @@ export const projects: Project[] = [
     },
     links: [
       {
-        label: "Écouter les productions",
+        label: "Chaîne YouTube WOLFIBEAT",
         href: "https://www.youtube.com/@WOLFIBEAT",
       },
       {
-        label: "Licences BeatStars",
-        href: "https://wolfibeat.beatstars.com",
+        label: "Beat Store — licences",
+        href: "/marques/wolfibeat/store",
       },
     ],
   },

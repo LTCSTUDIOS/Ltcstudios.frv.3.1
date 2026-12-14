@@ -2468,3 +2468,5 @@ body:has(.site-header[data-universe="studio"]) main h3{font-size:clamp(1.05rem,2
 body:has(.site-header[data-universe="studio"]) main{padding-bottom:4rem}
 body:has(.site-header[data-universe="studio"]) :is(#calendrier,#mix,#brief){scroll-margin-top:7rem}
 @media(max-width:600px){.catalogue-compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.studio-quick-actions{grid-template-columns:1fr}.official-clip__poster{grid-template-columns:1fr 1fr}.official-clip__poster .button{font-size:.72rem;min-height:40px;padding:.45rem}.official-clip__screen .clip-inline{font-size:.65rem}}
+
+#artist-contact{scroll-margin-top:6rem}
