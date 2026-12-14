@@ -39,6 +39,8 @@ export default function SeaKlonePage() {
         <a href="#brief">Proposer une collaboration</a>
       </MusicHero>
 
+      <nav className="sea-index" aria-label="Explorer SeaKlone"><Link href="#discographie"><small>01 / LES ŒUVRES</small>Discographie</Link><Link href="/marques/seaklone/sorties"><small>02 / LE CATALOGUE</small>Toutes les sorties</Link><Link href="/booking"><small>03 / LA SCÈNE</small>Concerts</Link></nav>
+
       <section id="discographie" className="projects-section content-section content-section--ink">
         <SectionHeading
           light

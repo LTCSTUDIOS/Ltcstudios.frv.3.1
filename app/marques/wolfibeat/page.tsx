@@ -1,3 +1,4 @@
+import Link from "next/link";
 import MusicHero from "../../components/MusicHero";
 import ProjectBrief from "../../components/ProjectBrief";
 import type { Metadata } from "next";
@@ -32,6 +33,7 @@ export default function WolfibeatPage() {
         <a href="#brief">Demander une prod</a>
       </MusicHero>
 
+      <nav className="wolf-index" aria-label="Explorer WOLFIBEAT"><a href={shop?.href}><small>01 / CATALOGUE</small>Instrumentales</a><Link href="#brief"><small>02 / CUSTOM</small>Production sur mesure</Link><Link href="#reperes"><small>03 / EXPLORE</small>Repères musicaux</Link></nav>
       <section className="content-section" aria-labelledby="reperes"><p className="eyebrow">Sélection WOLFIBEAT</p><h2 id="reperes">Trois repères pour votre voix.</h2>
         <dl className="beat-references">{[["Golden Hour","112 BPM · mi mineur"],["After Rain","138 BPM · ré dièse mineur"],["3AM","142 BPM · fa dièse mineur"]].map(([name,key])=><div key={name}><dt>{name}</dt><dd>{key}</dd></div>)}</dl>
         <a className="text-link" href="#brief">Décrire une direction musicale →</a>

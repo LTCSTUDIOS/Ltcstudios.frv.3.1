@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import styles from "../../components/carnet.module.css";
 import Link from "next/link";
 import {
-  PageHero,
   SectionHeading,
 } from "../../components/Elements";
 import ProjectBrief from "../../components/ProjectBrief";
@@ -17,12 +16,25 @@ export const metadata: Metadata = {
 export default function TomALaProdPage() {
   return (
     <>
-      <PageHero
-        index="03"
-        eyebrow="Studio & ingénierie"
-        title="Tom à la Prod"
-        introduction="Enregistrer l’intention, organiser l’énergie et livrer un son qui fonctionne partout sans effacer ce qui rend l’artiste reconnaissable."
-      />
+      <section className="studio-console" aria-labelledby="studio-console-title">
+        <div className="console-top"><span>03 / LTC AUDIO SYSTEM</span><span>STUDIO · MOBILE · REMOTE</span></div>
+        <div className="console-body">
+          <div><p className="console-kicker">[ SIGNAL / HUMAN ]</p><h1 id="studio-console-title">Tom à la<br/>Prod<span className="console-cursor">_</span></h1>
+          <p>Enregistrer l’intention. Organiser l’énergie. Préserver l’émotion.</p>
+          <Link className="button button--ink" href="/reserver">Réserver une session →</Link></div>
+          <div className="console-meter" aria-hidden="true">
+            <div className="console-meter-label"><span>INPUT / OUTPUT</span><span>48 kHz</span></div>
+            <div className="console-bars">{Array.from({length:32},(_,i)=><i key={i} style={{height: (12+((i*37)%77))+"%",animationDelay: (i%9)*-0.13+"s"}}/>)}</div>
+            <div className="console-meter-label"><span>01 — VOICE</span><span>02 — MUSIC</span></div>
+          </div>
+        </div>
+        <nav className="console-routing" aria-label="Parcours studio">
+          <Link href="/reserver"><small>01 / REC</small><strong>Enregistrement</strong><span>→</span></Link>
+          <Link href="#session-mobile"><small>02 / FIELD</small><strong>Studio mobile</strong><span>→</span></Link>
+          <Link href="/services#mix"><small>03 / MIX</small><strong>Mix & master</strong><span>→</span></Link>
+          <Link href="/espace-studio"><small>04 / PREP</small><strong>Préparer sa session</strong><span>→</span></Link>
+        </nav>
+      </section>
 
       <section id="session-mobile" className={styles.cover}><div><p>Tom à la Prod · Carnet de session</p>
         <h2>Une prod et une voix, sur place.</h2><p>Au cours d’une session mobile de quatre heures, Tom compose une instrumentale au piano en do dièse mineur, enregistre la voix et prépare une première version écoutée avec l’artiste en voiture.</p></div>
