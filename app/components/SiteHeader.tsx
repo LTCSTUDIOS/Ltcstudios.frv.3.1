@@ -44,7 +44,7 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <details className="mobile-nav" data-controller={universe?.key??"ltc"}>
+          <details key={"menu:"+(universe?.key??"ltc")} className="mobile-nav" data-controller={universe?.key??"ltc"}>
             <summary aria-label="Ouvrir le menu">
               <span>{universe?.key==="skylen"?"REMOTE":universe?.key==="studio"?"CONSOLE":universe?.key==="seaklone"?"ORBIT":universe?.key==="wolfibeat"?"PAD":universe?.key==="rdlo"?"SIGNAL":"MENU"}</span>
               <span className="mobile-nav__mark" aria-hidden="true">
@@ -61,8 +61,8 @@ export function SiteHeader() {
           </details>
         </div>
       </header>
-      {universe && <UniverseController key={universe.key} identity={universe.key} navigation={navigation} root={universe.path}/>}
-      {universe && <UniverseSignal key={universe.key} universe={universe.key} name={universe.name} /> }
+      {universe && <UniverseController key={"controller:"+universe.key} identity={universe.key} navigation={navigation} root={universe.path}/>}
+      {universe && <UniverseSignal key={"signal:"+universe.key} universe={universe.key} name={universe.name} /> }
     </>
   );
 }

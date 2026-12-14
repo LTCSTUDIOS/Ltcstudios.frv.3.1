@@ -1,30 +1,18 @@
 import Link from "next/link";
-import { minimumStudioHours, studioPrice, studioRate } from "../data/studio";
+import {minimumStudioHours,studioPrice,studioRate} from "../data/studio";
 import Calendar from "./Calendar";
 import RemoteServiceRequest from "./RemoteServiceRequest";
-import { studioDay } from "./dates";
-
+import {studioDay} from "./dates";
+import {appointmentUrl} from "./schedule";
 import s from "../components/carnet.module.css";
-import { appointmentUrl } from "./schedule";
-
-
-
-export default function StudioReservations({immersive=false}:{immersive?:boolean}) {
-  const schedule = appointmentUrl(process.env.LTC_STUDIO_BOOKING_URL);
-  return <>
-    <section className={s.cover}>
-      <div><p>Tom à la Prod · Studio à Gréoux-les-Bains</p><h1>Choisir une prestation.</h1>
-        <p><strong>{studioRate} €/h · {minimumStudioHours} h minimum · heures entières · dès {studioPrice(minimumStudioHours)}</strong></p>
-        <p>{schedule ? "Consultez les horaires ouverts par Tom et choisissez votre session sur Google Agenda." :
-          "Pour enregistrer au studio, proposez votre créneau. Tom vous répond par email pour confirmer la session. Une première mise à plat est incluse si les prises sont terminées au moins 20 minutes avant la fin."}</p>
-        <a className="button button--paper" href={schedule ?? "#calendrier"}>{schedule ? "Choisir un créneau sur Google Agenda ↗" : "Demander un créneau ↓"}</a>
-        {schedule && <p><a href="#calendrier">Demander une session sur mesure ↓</a></p>}
-      </div>
-      <aside><p><a href="#mixage">Mixage à distance · dès 100 € →</a></p><p><a href="#mastering">Mastering stéréo · 40 € →</a></p><p><Link href={immersive?"/ingenieurs-son/tom-a-la-prod/residences#brief":"/residences#brief"}>Organiser une résidence artistique →</Link></p>{!immersive&&<><h2>Vous programmez un concert ?</h2><p>Pour une salle, un festival ou une session filmée, indiquez l’artiste et la date envisagée.</p><Link href="/booking#scene">Booking artistes · FR / EN →</Link></>}</aside>
-    </section>
-    <nav className="studio-service-tabs content-section" aria-label="Prestations"><a href="#calendrier">REC · 40 €/h</a><a href="#mixage">MIX · dès 100 €/titre</a><a href="#mastering">MASTER · 40 €/titre</a></nav>
-    <Calendar today={studioDay(new Date())} />
-    <RemoteServiceRequest kind="mixage" />
-    <RemoteServiceRequest kind="mastering" />
-  </>;
-}
+export default function StudioReservations({immersive=false}:{immersive?:boolean}){
+const schedule=appointmentUrl(process.env.LTC_STUDIO_BOOKING_URL);
+return <>
+<section className={s.cover}><div><p>TOMALAPROD · Gréoux-les-Bains / À distance</p><h1>Choisir une prestation.</h1><p>Enregistrement au studio, mixage ou mastering à distance. Chaque prestation a son propre tarif et sa propre demande.</p></div><aside><Link href={immersive?"/ingenieurs-son/tom-a-la-prod/residences#brief":"/residences#brief"}>Résidences et studio mobile · Sur devis →</Link>{!immersive&&<p><Link href="/booking#scene">Booking artistes →</Link></p>}</aside></section>
+<nav className="service-selector content-section" aria-label="Choisir la prestation">
+<a href="#calendrier"><small>01 / REC</small><strong>Enregistrement</strong><span>{studioRate} €/h · dès {studioPrice(minimumStudioHours)}</span><b>Choisir un créneau →</b></a>
+<a href="#mixage"><small>02 / MIX</small><strong>Mixage</strong><span>100 € / titre · jusqu’à 10 pistes</span><b>Envoyer mon projet →</b></a>
+<a href="#mastering"><small>03 / MASTER</small><strong>Mastering</strong><span>40 € / titre · sur acceptation du mix</span><b>Soumettre mon mix →</b></a></nav>
+<section className="content-section rec-intro"><h2>REC / Enregistrement</h2><p>{studioRate} €/h · {minimumStudioHours} h minimum. Première mise à plat comprise si les prises se terminent au moins vingt minutes avant la fin.</p>{schedule&&<a className="button button--paper" href={schedule} target="_blank" rel="noopener noreferrer">Voir les créneaux Google Agenda ↗</a>}</section>
+<Calendar today={studioDay(new Date())}/><RemoteServiceRequest kind="mixage"/><RemoteServiceRequest kind="mastering"/>
+</>}

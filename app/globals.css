@@ -2608,3 +2608,26 @@ body:has(.site-header[data-universe="skylen"]) :is(#sky-tv,#bio,#photos){scroll-
 .sky-booking-logo img{width:min(100%,12rem);height:auto}
 @media(max-width:600px){.universe-controller{left:.65rem;bottom:max(.65rem,env(safe-area-inset-bottom))}.universe-controller[data-controller="studio"]{top:auto;bottom:5rem}.universe-controller[data-controller="studio"] nav{position:absolute;bottom:calc(100% + .35rem);left:0;width:100%}}
 @media(prefers-reduced-motion:reduce){.universe-controller *{animation:none!important}}
+
+/* Navigation instrument: keep its identity tied to the current route. */
+body:has(.site-header[data-universe="studio"]) .controller-shell:not([data-controller="studio"]),body:has(.site-header[data-universe="skylen"]) .controller-shell:not([data-controller="skylen"]),body:has(.site-header[data-universe="seaklone"]) .controller-shell:not([data-controller="seaklone"]),body:has(.site-header[data-universe="wolfibeat"]) .controller-shell:not([data-controller="wolfibeat"]),body:has(.site-header[data-universe="rdlo"]) .controller-shell:not([data-controller="rdlo"]),body:not(:has(.site-header[data-universe])) .controller-shell{display:none}
+.universe-controller[data-controller="wolfibeat"] nav{background:linear-gradient(145deg,#42474b,#181b1e);border:2px solid #6d7377;box-shadow:0 10px 24px #000a,inset 0 1px #ffffff40;grid-template-columns:repeat(2,minmax(0,1fr))}
+.universe-controller[data-controller="wolfibeat"] nav a{min-height:56px;background:linear-gradient(145deg,#45484b,#25282b);border:1px solid #9a9a8b;box-shadow:0 3px #101112,inset 0 1px #ffffff20;border-radius:.32rem}
+.universe-controller[data-controller="wolfibeat"] nav a:active{transform:translateY(2px);background:#e2d6a9;color:#24282b}
+.pad-display{grid-column:1/-1;display:grid;gap:.3rem;background:#111917;border:1px solid #7d8979;color:#d9f3c6;padding:.65rem;letter-spacing:.07em;font-size:.65rem;box-shadow:inset 0 2px 6px #000}
+.pad-display strong{font-size:.8rem}
+.controller-quick{position:fixed;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:25;min-height:44px;display:flex;align-items:center;gap:.5rem;padding:.7rem 1rem;background:#24282b;color:#f3f1e7;border:1px solid #e2d6a9;box-shadow:0 .5rem 1rem #0008;font:650 .75rem ui-monospace,monospace;text-decoration:none}
+.controller-quick:hover{background:#e2d6a9;color:#24282b}
+.orbit-pulse{position:fixed;bottom:2.2rem;left:2.2rem;z-index:24;pointer-events:none;width:2rem;height:2rem;animation:orbit-pulse .9s ease-out both}
+.orbit-pulse i{position:absolute;inset:0;border:1px solid #91b9ed;border-radius:50%;border-left-color:transparent;transform:rotate(0)}
+.orbit-pulse i:nth-child(2){inset:-.45rem;border-bottom-color:transparent}.orbit-pulse i:nth-child(3){inset:-.9rem;border-right-color:transparent}
+@keyframes orbit-pulse{0%{opacity:1;transform:rotate(0) scale(.5)}100%{opacity:0;transform:rotate(270deg) scale(3)}}
+.service-selector{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.service-selector a{display:grid;gap:.6rem;align-content:space-between;padding:clamp(.85rem,2vw,1.5rem);border:1px solid var(--universe-accent,var(--line));background:var(--universe-panel,var(--paper));text-decoration:none}
+.service-selector a small{font:.72rem ui-monospace,monospace;color:var(--universe-accent,var(--ink))}
+.service-selector a strong{font-size:clamp(1.1rem,2vw,1.6rem)}
+.service-selector a span,.service-selector a b{font-size:.85rem}
+.service-selector a:hover{outline:2px solid var(--universe-accent,var(--ltc-yellow));outline-offset:-2px}
+.rec-intro{padding-bottom:.5rem}.master-checklist{padding-left:1.2rem;line-height:1.6}.remote-service .master-confirm{display:flex;align-items:flex-start;gap:.65rem}.remote-service .master-confirm input{width:1.2rem;height:1.2rem;flex:none;margin-top:.15rem;accent-color:#77ff9e}
+@media(max-width:700px){.service-selector{grid-template-columns:1fr}.controller-quick{right:.65rem;bottom:max(.65rem,env(safe-area-inset-bottom));font-size:.65rem;padding:.55rem .65rem}}
+@media(prefers-reduced-motion:reduce){.orbit-pulse{display:none}}
