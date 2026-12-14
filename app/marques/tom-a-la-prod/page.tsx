@@ -22,7 +22,7 @@ export default function TomALaProdPage() {
       <PageHero
         index="03"
         eyebrow="Studio & ingénierie"
-        title="Tom à la Prod"
+        title="TOMALAPROD"
         introduction="Enregistrer l’intention, organiser l’énergie et livrer un son qui fonctionne partout sans effacer ce qui rend l’artiste reconnaissable."
       />
 
@@ -109,7 +109,7 @@ export default function TomALaProdPage() {
         <p className="eyebrow">Votre parcours studio</p>
         <h2 id="studio-portal-title">Préparer votre session</h2>
         <p>Retrouvez les fichiers à préparer pour une prise de voix, un mix ou un mastering. Vous pouvez télécharger votre fiche avant de contacter Tom.</p>
-        <Link className="button button--ink" href="/espace-studio">Découvrir l’espace studio</Link>
+        <Link className="button button--ink" href="/marques/tom-a-la-prod/espace-studio">Découvrir l’espace studio</Link>
       </section>
       <section className="scope-panel content-section"><h2>Faire mixer un morceau</h2><Link href="/services#mix">Voir le forfait mix à 100 € →</Link></section>
       <ProjectBrief brand="studio" />

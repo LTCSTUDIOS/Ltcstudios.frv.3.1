@@ -14,6 +14,8 @@ export default function MatrixRain() {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let last = 0;
+    let lastScroll = window.scrollY;
+    let delta = 0;
     let width = 0, height = 0, columns: number[] = [];
     const size = 17;
     const glyphs = "0100110101100110";
@@ -31,7 +33,7 @@ export default function MatrixRain() {
     function draw(time: number) {
       if (!node || !context) return;
       if (media.matches || document.hidden) { frame=0; return; }
-      if (time-last >= 85) {
+      if (time-last >= 32 && Math.abs(delta) > .5) {
         last=time;
         context.globalCompositeOperation="destination-out";
         context.fillStyle="rgba(0,0,0,.24)";
@@ -46,25 +48,36 @@ export default function MatrixRain() {
             context.fillStyle= i%7===0 ? "#aaffc8" : "#38e878";
             context.fillText(glyphs[Math.floor(Math.random()*glyphs.length)],x,y*size);
           }
-          columns[i]=y+1;
-          if(y*size>height && Math.random()>.85) columns[i]=-Math.random()*18;
+          columns[i]=y+Math.sign(delta)*Math.min(3,Math.max(.5,Math.abs(delta)/18));
+          if(y*size>height) columns[i]=0;
+          if(y<0) columns[i]=height/size;
         });
+        delta=0;
       }
-      frame=requestAnimationFrame(draw);
+      frame=Math.abs(delta)>.5 ? requestAnimationFrame(draw) : 0;
     }
     function sync() {
       cancelAnimationFrame(frame);
       frame=0;
       context?.clearRect(0,0,width,height);
-      if(!media.matches && !document.hidden) frame=requestAnimationFrame(draw);
+      delta=0;
+      lastScroll=window.scrollY;
+    }
+    function onScroll(){
+      const position=window.scrollY;
+      delta+=position-lastScroll;
+      lastScroll=position;
+      if(!frame && !media.matches && !document.hidden) frame=requestAnimationFrame(draw);
     }
     resize(); sync();
+    window.addEventListener("scroll",onScroll,{passive:true});
     window.addEventListener("resize",resize);
     media.addEventListener("change",sync);
     document.addEventListener("visibilitychange",sync);
     return ()=>{
       cancelAnimationFrame(frame);
       window.removeEventListener("resize",resize);
+      window.removeEventListener("scroll",onScroll);
       media.removeEventListener("change",sync);
       document.removeEventListener("visibilitychange",sync);
       context.clearRect(0,0,width,height);

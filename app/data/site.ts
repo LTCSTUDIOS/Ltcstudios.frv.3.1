@@ -81,7 +81,7 @@ export const universeThemes = [
     navigation: [{label:"CH01 · TV",href:"/artistes/skylen"},{label:"CH02 · Musique",href:"/artistes/skylen/sorties"},{label:"CH04 · Bio",href:"/artistes/skylen#bio"},{label:"CH05 · Photos",href:"/artistes/skylen#photos"},{label:"CH03 · Scène",href:"/artistes/skylen/booking#scene"},{label:"Merch",href:"/merch#skylen"}] },
   { path: "/marques/wolfibeat", slug: "wolfibeat", key: "wolfibeat", name: "WOLFIBEAT",
     navigation: [{label:"Univers",href:"/marques/wolfibeat"},{label:"Productions",href:"/marques/wolfibeat#reperes"},{label:"Sur mesure",href:"/marques/wolfibeat#brief"},{label:"Drum kits & PDF",href:"/marques/wolfibeat#digital"},{label:"Merch",href:"/merch#wolfibeat"}] },
-  { path: "/marques/tom-a-la-prod", slug: "tom-a-la-prod", key: "studio", name: "Tom à la Prod",
+  { path: "/marques/tom-a-la-prod", slug: "tom-a-la-prod", key: "studio", name: "TOMALAPROD",
     navigation: [{label:"Studio",href:"/marques/tom-a-la-prod"},{label:"Réserver",href:"/marques/tom-a-la-prod/reserver"},{label:"Session mobile",href:"/marques/tom-a-la-prod#session-mobile"},{label:"Mix & master",href:"/services#mix"},{label:"Contact",href:"/marques/tom-a-la-prod#brief"}] },
 ] as const;
 
