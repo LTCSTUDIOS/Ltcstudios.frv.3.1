@@ -1,0 +1,248 @@
+[
+  {
+    "id": "walkin-in-the-valley",
+    "title": "WALKIN IN THE VALLEY",
+    "artist": "SKYLEN.",
+    "universes": [
+      "skylen",
+      "studio"
+    ],
+    "src": "/media/radio/walkin-in-the-valley.mp3"
+  },
+  {
+    "id": "on-the-road",
+    "title": "On the Road",
+    "artist": "SeaKlone · prod. WOLFIBEAT",
+    "universes": [
+      "seaklone",
+      "wolfibeat",
+      "studio"
+    ],
+    "src": "/media/radio/on-the-road.mp3"
+  },
+  {
+    "id": "watch",
+    "title": "WATCH",
+    "artist": "WOLFIBEAT",
+    "universes": [
+      "wolfibeat",
+      "studio"
+    ],
+    "src": "/media/radio/watch.mp3"
+  },
+  {
+    "id": "no-way",
+    "title": "NO WAY",
+    "artist": "RDLO · Haris, Li2t, SKYLEN. & SeaKlone · prod. WOLFIBEAT",
+    "universes": [
+      "rdlo",
+      "skylen",
+      "seaklone",
+      "wolfibeat"
+    ],
+    "src": "/media/radio/no-way.mp3"
+  },
+  {
+    "id": "big-bo",
+    "title": "BIG BO$$",
+    "artist": "SKYLEN.",
+    "universes": [
+      "skylen"
+    ],
+    "src": "/media/radio/big-bo.mp3"
+  },
+  {
+    "id": "crimes",
+    "title": "CRIMES",
+    "artist": "SeaKlone · prod. Prymus",
+    "universes": [
+      "seaklone",
+      "studio"
+    ],
+    "src": "/media/radio/crimes.mp3"
+  },
+  {
+    "id": "cheating",
+    "title": "CHEATING",
+    "artist": "WOLFIBEAT",
+    "universes": [
+      "wolfibeat",
+      "studio"
+    ],
+    "src": "/media/radio/cheating.mp3"
+  },
+  {
+    "id": "timeless",
+    "title": "Timeless",
+    "artist": "RDLO · SKYLEN., Haris & SeaKlone · prod. Prymus",
+    "universes": [
+      "rdlo",
+      "skylen",
+      "seaklone"
+    ],
+    "src": "/media/radio/timeless.mp3"
+  },
+  {
+    "id": "ego-death",
+    "title": "EGO DEATH",
+    "artist": "SKYLEN.",
+    "universes": [
+      "skylen"
+    ],
+    "src": "/media/radio/ego-death.mp3"
+  },
+  {
+    "id": "salomon-s-paradox",
+    "title": "SALOMON'S PARADOX",
+    "artist": "SKYLEN.",
+    "universes": [
+      "skylen"
+    ],
+    "src": "/media/radio/salomon-s-paradox.mp3"
+  },
+  {
+    "id": "tangos-de-un-duende-andante",
+    "title": "Tangos de un duende andante",
+    "artist": "SKYLEN.",
+    "universes": [
+      "skylen"
+    ],
+    "src": "/media/radio/tangos-de-un-duende-andante.mp3"
+  },
+  {
+    "id": "scandal",
+    "title": "SCANDAL",
+    "artist": "WOLFIBEAT",
+    "universes": [
+      "wolfibeat",
+      "studio"
+    ],
+    "src": "/media/radio/scandal.mp3"
+  },
+  {
+    "id": "afida",
+    "title": "AFIDA",
+    "artist": "SeaKlone · prod. Double Diamond",
+    "universes": [
+      "seaklone"
+    ],
+    "src": "/media/radio/afida.mp3"
+  },
+  {
+    "id": "aleas",
+    "title": "ALÉAS",
+    "artist": "SeaKlone · prod. Prymus",
+    "universes": [
+      "seaklone"
+    ],
+    "src": "/media/radio/aleas.mp3"
+  },
+  {
+    "id": "d00r",
+    "title": "D00R",
+    "artist": "SeaKlone · prod. Prymus",
+    "universes": [
+      "seaklone"
+    ],
+    "src": "/media/radio/d00r.mp3"
+  },
+  {
+    "id": "essencia",
+    "title": "Essencia",
+    "artist": "SeaKlone · prod. Prymus",
+    "universes": [
+      "seaklone"
+    ],
+    "src": "/media/radio/essencia.mp3"
+  },
+  {
+    "id": "gtm",
+    "title": "GTM",
+    "artist": "SeaKlone · prod. ZEY",
+    "universes": [
+      "seaklone"
+    ],
+    "src": "/media/radio/gtm.mp3"
+  },
+  {
+    "id": "jeu-lassant",
+    "title": "Jeu Lassant",
+    "artist": "SeaKlone · prod. Prymus",
+    "universes": [
+      "seaklone"
+    ],
+    "src": "/media/radio/jeu-lassant.mp3"
+  },
+  {
+    "id": "l0g1qu3",
+    "title": "L0G1QU3",
+    "artist": "SeaKlone · prod. Prymus",
+    "universes": [
+      "seaklone"
+    ],
+    "src": "/media/radio/l0g1qu3.mp3"
+  },
+  {
+    "id": "mist4k3",
+    "title": "MIST4K3",
+    "artist": "SeaKlone · prod. Prymus",
+    "universes": [
+      "seaklone"
+    ],
+    "src": "/media/radio/mist4k3.mp3"
+  },
+  {
+    "id": "my-truth",
+    "title": "MY TRUTH",
+    "artist": "SeaKlone · prod. Prymus",
+    "universes": [
+      "seaklone"
+    ],
+    "src": "/media/radio/my-truth.mp3"
+  },
+  {
+    "id": "polies-moi",
+    "title": "Polies Moi",
+    "artist": "SeaKlone · Hippy Jack",
+    "universes": [
+      "seaklone"
+    ],
+    "src": "/media/radio/polies-moi.mp3"
+  },
+  {
+    "id": "realidad",
+    "title": "REALIDAD",
+    "artist": "SeaKlone · prod. IVEERN",
+    "universes": [
+      "seaklone"
+    ],
+    "src": "/media/radio/realidad.mp3"
+  },
+  {
+    "id": "sabes",
+    "title": "Sabes",
+    "artist": "SeaKlone · prod. Prymus",
+    "universes": [
+      "seaklone"
+    ],
+    "src": "/media/radio/sabes.mp3"
+  },
+  {
+    "id": "v1b3",
+    "title": "V1B3",
+    "artist": "SeaKlone · prod. Prymus",
+    "universes": [
+      "seaklone"
+    ],
+    "src": "/media/radio/v1b3.mp3"
+  },
+  {
+    "id": "dmb",
+    "title": "DMB",
+    "artist": "SeaKlone · prod. 777mia",
+    "universes": [
+      "seaklone"
+    ],
+    "src": "/media/radio/dmb.mp3"
+  }
+]

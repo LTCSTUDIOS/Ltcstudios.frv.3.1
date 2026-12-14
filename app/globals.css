@@ -2707,3 +2707,27 @@ body:has(.site-header[data-universe]) main .pocket-radio{background:radial-gradi
 body:has(.site-header[data-universe]) main .pocket-radio h1{font:800 clamp(2.2rem,6vw,5.3rem)/1 var(--font-sans);letter-spacing:-.06em;color:#fff}
 body:has(.site-header[data-universe]) main .pocket-radio .pocket-library h2{font:750 clamp(1.3rem,2.4vw,2.1rem)/1.2 var(--font-sans);color:#fff}
 body:has(.site-header[data-universe]) main .pocket-radio .pocket-screen small{color:#bbc2cb}
+.sky-screen {display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;width:100%;height:100%;min-height:235px;text-align:center;background:#060a14;color:white}
+.sky-disc-player .sky-screen{aspect-ratio:16/10;height:auto}
+.sky-screen iframe{width:100%;height:100%;border:0}
+.sky-screen a{padding:.5rem;font:600 .8rem/1.35 var(--font-sans,sans-serif);text-decoration:underline;color:#d7eaff;position:relative;z-index:3}
+.sky-launch{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1rem;background:radial-gradient(ellipse at 50% 50%,#20386b,#060a14 74%);border:0;color:white;cursor:pointer;font-size:clamp(.78rem,1.5vw,1.15rem)}
+.sky-launch img{width:min(55%,320px);height:auto;max-height:58%;object-fit:contain}
+.sky-tv-unit .skylen-video:has(.sky-screen){min-height:235px}
+.sky-tv-unit .skylen-crt:has(iframe)::before,.sky-tv-unit .skylen-crt:has(iframe)::after{display:none}
+.radio-track-grid button>span{min-width:0;overflow-wrap:anywhere}
+.sky-tv-shell {grid-template-columns:minmax(0,1.8fr) minmax(180px,.6fr)}
+.sky-tv-unit,.sky-remote,.sky-tv-unit .skylen-video,.sky-launch{min-width:0}
+.sky-tv-unit .skylen-video:has(.sky-screen){width:100%;height:auto;aspect-ratio:auto}
+.sky-screen{height:clamp(245px,44vw,680px)}
+.sky-launch {overflow-wrap:anywhere;padding:.6rem}
+.sky-tv-bottom button{letter-spacing:normal;font-size:.65rem}
+@media(max-width:780px){.sky-tv-shell{grid-template-columns:minmax(0,1fr)}.sky-screen{height:max(245px,54vw)}}
+.ltc-radio{container-type:inline-size}
+.ltc-radio__copy{grid-template-columns:minmax(0,1fr)}
+.ltc-radio__copy a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ltc-radio .compact-play{display:none}
+@container(max-width:215px){
+ .ltc-radio__copy audio,.radio-skip{display:none}
+ .ltc-radio .compact-play{display:block;min-height:32px;width:100%;font-size:.85rem;padding:0}
+}
