@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     description: site.description,
     images: [
       {
-        url: "/images/og-ltc-studios.webp",
+        url: "/api/share/ltc",
         width: 1200,
         height: 630,
         alt: "LTC Studios — créer, produire et faire durer",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "LTC Studios — Creative House indépendante",
     description: site.description,
-    images: ["/images/og-ltc-studios.webp"],
+    images: ["/api/share/ltc"],
   },
   robots: {
     index: true,
