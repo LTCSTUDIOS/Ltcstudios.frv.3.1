@@ -2865,3 +2865,16 @@ body:has(.site-header[data-universe="seaklone"]) main > .official-clip--featured
 .official-clip--featured .clip-controls{max-width:1050px;margin-inline:auto}
 
 .sky-native{position:relative;min-width:0;width:100%;aspect-ratio:16/9;background:#000}.sky-native video{display:block;width:100%;height:100%;object-fit:contain}.sky-native .sky-sound{position:absolute;top:.55rem;right:.55rem;z-index:3;color:white;background:#080808dc;border:1px solid #999;border-radius:.3rem;min-height:36px;padding:.4rem .8rem;font:600 .75rem system-ui;cursor:pointer}
+
+.ltc-photo-feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(3px,.7vw,10px);max-width:1050px;margin:1.5rem auto}
+.ltc-photo-tile{position:relative;display:block;aspect-ratio:1;overflow:hidden;padding:0;border:1px solid var(--universe-accent,#888);background:#111;cursor:zoom-in}
+.ltc-photo-tile img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.ltc-photo-tile:hover img{transform:scale(1.05)}.ltc-photo-tile span{position:absolute;bottom:.4rem;right:.4rem;background:#000b;color:white;padding:.3rem .5rem;border-radius:.3rem}
+.ltc-photo-dialog{max-width:min(900px,96vw);width:100%;max-height:94dvh;padding:0;border:1px solid var(--universe-accent,#aaa);background:var(--universe-bg,#101010);color:var(--universe-fg,#fff);border-radius:.7rem;overflow:auto;box-shadow:0 2rem 6rem #0009}
+.ltc-photo-dialog::backdrop{background:#000d;backdrop-filter:blur(5px)}
+.ltc-photo-view header,.ltc-photo-view footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem 1rem}
+.ltc-photo-view header span{margin-left:auto;font:.75rem monospace}.ltc-photo-view button{background:transparent;color:inherit;border:1px solid currentColor;min-width:44px;min-height:44px;border-radius:.4rem;cursor:pointer;font-size:1.1rem}
+.ltc-photo-stage{background:#050505;display:grid;place-items:center;touch-action:pan-y}.ltc-photo-stage img{width:100%;height:auto;max-height:70dvh;object-fit:contain}
+.ltc-photo-view footer div{display:grid;gap:.2rem;text-align:center;font-size:.8rem}.ltc-photo-view footer small{opacity:.8}
+.ltc-photo-dialog button:focus-visible,.ltc-photo-tile:focus-visible{outline:2px solid var(--universe-accent,#e2c700);outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){.ltc-photo-tile img{transition:none}}
