@@ -2573,3 +2573,38 @@ body:has(.site-header[data-universe="skylen"]) :is(#sky-tv,#bio,#photos){scroll-
 .gear-note{font-size:.82rem;opacity:.85}
 @media(max-width:780px){.sky-remote{max-width:26rem}.sky-remote__channels{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.sky-remote-dock{left:.65rem;bottom:max(.65rem,env(safe-area-inset-bottom))}}
+
+/* LTC 2077 / shared navigation instrument, distinct visual identities. */
+.site-header[data-universe] .desktop-nav{display:none}
+.site-header[data-universe] .mobile-nav{display:block}
+.site-header[data-universe] .mobile-nav nav{position:absolute;top:100%;right:var(--page-padding);width:min(22rem,calc(100vw - 2rem));max-height:70dvh;overflow:auto;background:var(--universe-bg,#101010);color:var(--universe-fg,#fff);border:1px solid var(--universe-accent,#888);padding:.75rem;box-shadow:0 1.25rem 3rem #0008;z-index:30}
+.site-header[data-universe] .mobile-nav nav a{padding:.75rem;min-height:44px;border-bottom:1px solid color-mix(in srgb,var(--universe-accent,#888) 35%,transparent)}
+.site-header[data-universe="skylen"] .mobile-nav nav{border-radius:1.4rem;background:linear-gradient(145deg,#272727,#101010);border-color:#777}
+.site-header[data-universe="skylen"] .mobile-nav nav a{background:#242424;border:1px solid #444;border-radius:.65rem;margin:.3rem 0;box-shadow:0 3px #050505}
+.universe-controller{--ctl-bg:#101112;--ctl-fg:#eeeeee;--ctl-accent:#bfc0c3;position:fixed;left:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:25;width:min(17rem,calc(100vw - 2rem));font:600 .72rem/1.35 ui-monospace,monospace;color:var(--ctl-fg)}
+.universe-controller[data-controller="skylen"]{--ctl-bg:#111;--ctl-fg:#fff;--ctl-accent:#83b0ff}
+.universe-controller[data-controller="seaklone"]{--ctl-bg:#101b2d;--ctl-fg:#d9e7fa;--ctl-accent:#91b9ed}
+.universe-controller[data-controller="wolfibeat"]{--ctl-bg:#24282b;--ctl-fg:#f3f1e7;--ctl-accent:#e2d6a9}
+.universe-controller[data-controller="studio"]{--ctl-bg:#050d08;--ctl-fg:#baffce;--ctl-accent:#77ff9e;bottom:auto;top:max(8rem,env(safe-area-inset-top))}
+.universe-controller summary{list-style:none;display:flex;align-items:center;gap:.65rem;width:max-content;max-width:100%;min-height:44px;padding:.65rem .85rem;color:var(--ctl-fg);background:var(--ctl-bg);border:1px solid var(--ctl-accent);border-radius:.5rem;box-shadow:0 .6rem 1.5rem #0008;cursor:pointer}
+.universe-controller summary::-webkit-details-marker{display:none}
+.universe-controller summary .ctl-symbol{font-size:1.05rem;color:var(--ctl-accent);display:inline-block}
+.universe-controller summary .ctl-plus{color:var(--ctl-accent)}
+.universe-controller[open] summary .ctl-plus{transform:rotate(45deg)}
+.universe-controller nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;padding:.75rem;background:var(--ctl-bg);color:var(--ctl-fg);border:1px solid var(--ctl-accent);border-radius:.6rem;box-shadow:0 1rem 2rem #0008;max-height:50dvh;overflow:auto}
+.universe-controller:not([data-controller="studio"]) nav{position:absolute;bottom:calc(100% + .35rem);left:0;width:100%}
+.universe-controller nav a{min-height:44px;display:grid;align-content:center;gap:.2rem;padding:.45rem .6rem;border:1px solid color-mix(in srgb,var(--ctl-accent) 48%,transparent);color:var(--ctl-fg);text-decoration:none;background:color-mix(in srgb,var(--ctl-bg) 90%,var(--ctl-accent))}
+.universe-controller nav a small{color:var(--ctl-accent);font-size:.64rem}
+.universe-controller nav a:hover,.universe-controller nav a:focus-visible{outline:2px solid var(--ctl-accent);outline-offset:-2px}
+.universe-controller[data-controller="skylen"] summary,.universe-controller[data-controller="skylen"] nav{border-radius:1.3rem;background:linear-gradient(145deg,#272727,#101010)}
+.universe-controller[data-controller="skylen"] nav a{border-radius:.65rem;box-shadow:0 3px #050505}
+.universe-controller[data-controller="seaklone"] summary{border-radius:2rem;background:radial-gradient(ellipse at 20% 50%,#354e70,#101b2d 68%)}
+.universe-controller[data-controller="seaklone"] nav a:active .ctl-symbol,.universe-controller[data-controller="seaklone"][open] summary .ctl-symbol{animation:ctl-vortex .8s ease-out}
+@keyframes ctl-vortex{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.universe-controller[data-controller="wolfibeat"] nav a{border-radius:.2rem;box-shadow:inset 0 2px #ffffff12,0 2px #000}
+.universe-controller[data-controller="studio"] summary,.universe-controller[data-controller="studio"] nav,.universe-controller[data-controller="studio"] nav a{border-radius:0}
+.universe-controller[data-controller="studio"] nav{grid-template-columns:1fr}
+.sky-booking-logo{display:grid;place-items:center;min-height:12rem;max-width:24rem;background:radial-gradient(ellipse,#17223c,#080808 70%);border:1px solid #555;border-radius:1rem;padding:2rem;box-shadow:inset 0 0 2rem #000}
+.sky-booking-logo img{width:min(100%,12rem);height:auto}
+@media(max-width:600px){.universe-controller{left:.65rem;bottom:max(.65rem,env(safe-area-inset-bottom))}.universe-controller[data-controller="studio"]{top:auto;bottom:5rem}.universe-controller[data-controller="studio"] nav{position:absolute;bottom:calc(100% + .35rem);left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.universe-controller *{animation:none!important}}

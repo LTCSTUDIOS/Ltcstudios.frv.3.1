@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import SkyRemoteDock from "./SkyRemoteDock";
+import UniverseController from "./UniverseController";
 import RadioPlayer from "./RadioPlayer";
 import UniverseSignal from "./UniverseSignal";
 import { primaryNavigation, universeThemes } from "../data/site";
@@ -44,9 +44,9 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <details className="mobile-nav">
+          <details className="mobile-nav" data-controller={universe?.key??"ltc"}>
             <summary aria-label="Ouvrir le menu">
-              <span>Menu</span>
+              <span>{universe?.key==="skylen"?"REMOTE":universe?.key==="studio"?"CONSOLE":universe?.key==="seaklone"?"ORBIT":universe?.key==="wolfibeat"?"PAD":universe?.key==="rdlo"?"SIGNAL":"MENU"}</span>
               <span className="mobile-nav__mark" aria-hidden="true">
                 +
               </span>
@@ -61,7 +61,7 @@ export function SiteHeader() {
           </details>
         </div>
       </header>
-      {universe?.key==="skylen" && <SkyRemoteDock/>}
+      {universe && <UniverseController key={universe.key} identity={universe.key} navigation={navigation} root={universe.path}/>}
       {universe && <UniverseSignal key={universe.key} universe={universe.key} name={universe.name} /> }
     </>
   );
