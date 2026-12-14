@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import SkyRemoteDock from "./SkyRemoteDock";
 import RadioPlayer from "./RadioPlayer";
 import UniverseSignal from "./UniverseSignal";
 import { primaryNavigation, universeThemes } from "../data/site";
@@ -53,13 +54,14 @@ export function SiteHeader() {
             <nav aria-label="Navigation mobile">
               {navigation.map((item, index) => (
                 <Link key={item.href} href={item.href} onClick={e => e.currentTarget.closest("details")?.removeAttribute("open")}>
-                  <span className="menu-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}.</span>{" "}<span className="menu-label">{item.label}</span>
+                  <span className="menu-index" aria-hidden="true">{universe?.key==="skylen"&&/^CH\d+/.test(item.label)?item.label.slice(2,4):String(index + 1).padStart(2, "0")}.</span>{" "}<span className="menu-label">{universe?.key==="skylen"?item.label.replace(/^CH\d+\s*·\s*/,""):item.label}</span>
                 </Link>
               ))}
             </nav>
           </details>
         </div>
       </header>
+      {universe?.key==="skylen" && <SkyRemoteDock/>}
       {universe && <UniverseSignal key={universe.key} universe={universe.key} name={universe.name} /> }
     </>
   );

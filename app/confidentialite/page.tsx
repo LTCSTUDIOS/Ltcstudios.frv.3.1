@@ -16,7 +16,7 @@ export default function ConfidentialitePage() {
         index="L02"
         eyebrow="Informations"
         title="Confidentialité"
-        introduction="Une politique simple pour un site volontairement sobre : aucune collecte marketing et aucun traceur publicitaire."
+        introduction="Informations sur les demandes de prestations, les accès privés et les services tiers."
       />
 
       <section className="legal-content content-section">
@@ -47,9 +47,7 @@ export default function ConfidentialitePage() {
           <h2>Liens vers des plateformes tierces</h2>
           <p>
             YouTube, Spotify, Apple Music, Instagram et BeatStars appliquent
-            leurs propres politiques lorsque vous choisissez de suivre un lien
-            externe. Aucun lecteur tiers n’est chargé automatiquement sur ce
-            site.
+            leurs propres politiques lorsque vous choisissez de suivre un lien externe ou de lancer un lecteur intégré. L’ouverture du lecteur YouTube transmet des données techniques, notamment votre adresse IP, à YouTube. Un lecteur BeatStars, s’il est activé, relève également de la politique de ce service.
           </p>
         </article>
 
