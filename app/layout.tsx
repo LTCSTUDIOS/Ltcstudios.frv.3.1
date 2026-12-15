@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/archivo";
 import "@fontsource-variable/bodoni-moda";
 import "./globals.css";
+import ScrollStart from "./components/ScrollStart";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { site } from "./data/site";
@@ -85,6 +86,7 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body>
+        <ScrollStart />
         <SiteHeader />
         <main id="contenu">{children}</main>
         <SiteFooter />
