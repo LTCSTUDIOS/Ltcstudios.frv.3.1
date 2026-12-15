@@ -7,6 +7,7 @@ export default function TrackCredits({track}:{track:RadioTrack}){
  <summary>Crédits du titre</summary>
  <dl><div><dt>Artiste / attribution catalogue</dt><dd>{track.artist}</dd></div>
  <div><dt>Statut de sortie</dt><dd>{releaseStatusLabel(track.releaseStatus)}</dd></div>
+ {track.organization&&<div><dt>Structure</dt><dd>{track.organization}</dd></div>}
  {credits.map((c,i)=><div key={i}><dt>{labels[c.role]}</dt><dd>{c.name}</dd></div>)}
  </dl>
  {missing.length>0&&<p>Crédits à compléter : {missing.map(role=>labels[role]).join(", ")}.</p>}
