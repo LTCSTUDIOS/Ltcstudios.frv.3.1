@@ -4,6 +4,7 @@ import Dashboard from "./Dashboard";
 import Link from "next/link";
 import { available, currentMember, listeningLink } from "./access";
 import { signIn, signOut } from "./actions";
+import { upcomingSessions } from "./member-model";
 import styles from "../components/carnet.module.css";
 
 export const dynamic = "force-dynamic";
@@ -34,7 +35,7 @@ export default async function MemberSpace({searchParams}: {searchParams: Promise
     <h2 id="sessions-heading">Mes prochaines sessions.</h2>
     {member ? <>
       {(() => {
-        const upcoming = (member.sessions??[]).filter(s=>Date.parse(s.startsAt)>=Date.now()).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt));
+        const upcoming = upcomingSessions(member, Date.now());
         return upcoming.length ? upcoming.map(s=><article key={s.id}>
           <h3>{s.title}</h3>
           <p><time dateTime={s.startsAt}>{new Intl.DateTimeFormat("fr-FR",{dateStyle:"full",timeStyle:"short",timeZone:"Europe/Paris"}).format(new Date(s.startsAt))}</time> · Heure de Paris</p>
