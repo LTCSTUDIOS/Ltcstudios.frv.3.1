@@ -630,8 +630,17 @@
       {
         "role": "recording",
         "name": "TaLP"
+      },
+      {
+        "role": "performance",
+        "name": "SeaKlone"
+      },
+      {
+        "role": "production",
+        "name": "Prymus"
       }
-    ]
+    ],
+    "releaseStatus": "unreleased"
   },
   {
     "id": "v1b3",
