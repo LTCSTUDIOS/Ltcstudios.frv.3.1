@@ -1,4 +1,5 @@
 "use client";
+import {rooms} from "../data/rooms";
 import Image from "next/image";
 import {useEffect,useState} from "react";
 import {getRadioTracks} from "../data/media";
@@ -19,11 +20,12 @@ export default function WolfLibrary(){
     sync();
     return ()=>observer.disconnect();
   },[]);
-  return <section className="wolf-bank" id="productions" aria-labelledby="bank-title">
-    <h3 id="bank-title">Banque de productions</h3>
+  return <section className="wolf-bank sampler stage" id="productions" aria-labelledby="bank-title">
+    <h3 id="bank-title">Sampler Room</h3>
+    <div className="sample-led"><span aria-live="polite">{songs.find(t=>t.id===active)?.title||tabs[category]}</span><button onClick={()=>window.dispatchEvent(new Event("ltc:radio:open"))}>POCKET ↗</button></div>
     <div role="group" aria-label="Filtrer les productions">{tabs.map((label,i)=>
       <button key={label} type="button" aria-pressed={category===i} onClick={()=>select(i)}>{label}</button>)}</div>
-    <div className="wolf-pads">{category===2?releases.filter(t=>/wolfibeat/i.test(t.title)).map(t=>
+    <div key={category} className="wolf-pads">{category===2?releases.filter(t=>/wolfibeat/i.test(t.title)).map(t=>
       <OfficialMusic key={t.url} provider="apple" title={t.title+" · "+t.year} url={t.url}/>):
       songs.map((t,index)=>{
         const solo=t.artist.trim().toUpperCase()==="WOLFIBEAT";
@@ -38,5 +40,6 @@ export default function WolfLibrary(){
           <strong>{t.title}</strong><small>{t.artist}</small>
         </button>
       })}</div>
+    {rooms.wolfibeat.packs?.map(pack=><a href={pack.href} key={pack.href}>{pack.title}</a>)}
   </section>
 }

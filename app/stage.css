@@ -61,3 +61,38 @@ body:has(.site-header[data-universe="studio"]) main>.room.stage{isolation:isolat
 .rack:has(details[open]){transform:none}
 @media(max-width:850px){.room .console-body{grid-template-columns:1fr}.rack{transform:none}.rack-face{padding:.6rem}.transport{font-size:.69rem;gap:.25rem}.rack-readout{padding:.6rem}.room .console-body h1{font-size:clamp(3rem,12vw,5rem)}}
 
+.tuning,.splice{position:relative;overflow:hidden}
+.sky-tv-shell .sky-tv-unit{box-shadow:inset 0 3px #ffffff42,inset 0 -7px #0006,0 13px #131119,0 30px 46px #0009}
+.sky-tv-shell .sky-remote{box-shadow:inset 3px 4px #ffffff52,4px 8px #1c1825,8px 18px 22px #0009}
+.vhs-bank{grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;color:#fff4b1;font:700 1rem monospace;letter-spacing:.08em;background:linear-gradient(125deg,#2c1637,#0e0b15 70%);padding:1.2rem;border-top:2px solid #ee9df6;box-shadow:0 6px #08080b}
+.vhs-bank .sleeves{justify-content:center;gap:12%}
+.vhs-bank .case-face{aspect-ratio:3/4;border:4px solid #151119;box-shadow:6px 0 #715374,9px 2px #16121c,5px 13px 15px #000a;align-items:center}
+.vhs-bank .case-face b{font:bold italic clamp(.72rem,1.3vw,1.3rem)/1.1 sans-serif;transform:rotate(-9deg);padding:.4rem}
+.vhs-bank [aria-pressed=true] .case-face{outline:2px solid #ffdc65}
+.vhs-bank nav{display:grid}.vhs-bank a{padding:.75rem}
+.studio-photo{width:100%;height:auto}
+.sampler-desk{background:radial-gradient(ellipse,#383539,#101112);padding:clamp(1rem,5vw,5rem) var(--page-padding);perspective:1600px}
+.sampler-desk .sampler{margin:0 auto 1rem;max-width:980px;scroll-margin-top:7rem;background:linear-gradient(115deg,#514e4c,#1c1c1e 40%,#393737);border-inline:9px solid #191818}
+.sampler h3{margin:0 0 .7rem;font:italic 800 clamp(1.3rem,3vw,2.4rem) sans-serif;text-transform:uppercase}
+.sample-led{display:flex;align-items:center;justify-content:space-between;font:600 1rem monospace;text-transform:uppercase;background:#f2a64e;color:#321b0d;box-shadow:inset 0 3px 10px #633820;padding:.55rem;border:5px solid #151416;overflow-wrap:anywhere;gap:1rem}
+.sampler .wolf-pads>button{border-radius:8px;box-shadow:inset 0 2px #ffffff42,0 6px #121111;transition:transform .15s,box-shadow .15s}
+.sampler .wolf-pads>button[aria-pressed=true]{box-shadow:0 0 16px #f49b4f99,inset 0 4px #0004;transform:translateY(4px)}
+.sampler [aria-pressed=true] .wolf-pad-face{background:radial-gradient(ellipse,#f79d46,#a84f23);color:#171717}
+@media(max-width:780px){
+ .vhs-bank{grid-template-columns:1fr;gap:1.4rem;text-align:center}.vhs-bank nav{display:flex;flex-wrap:wrap;justify-content:center;font-size:.8rem}
+ .vhs-bank .sleeves button{width:36%}
+ .sampler .wolf-pads:has(>button){grid-template-columns:1fr 1fr;gap:.8rem}
+ .sampler .wolf-pads>button{padding:.45rem}.sampler .wolf-pads>button strong{font-size:.9rem}
+ .sampler .wolf-pad-face{padding:.5rem;min-height:84px}.sampler .wolf-bank button{font-size:.8rem}
+}
+@media(prefers-reduced-motion:no-preference){.sampler .wolf-pads{animation:arrival .28s ease-out}.sky-remote button:active{transform:translateY(2px)}}
+
+.sampler .sample-led button{color:#fff3dd;flex-shrink:0}
+.stage :is(button,input,a,summary):focus-visible,.vhs-bank button:focus-visible{outline:3px solid #ffdc65;outline-offset:4px}
+.stage :is(button,input,a,summary),.vhs-bank button{scroll-margin-block:8rem}
+.polar .film-select button{position:relative;padding-left:4rem!important;min-height:84px!important}
+.polar .film-select button:before{content:"";position:absolute;inset:10px auto 10px 10px;width:40px;background:linear-gradient(115deg,#fff3,transparent),url(/media/seaklone/shelf.webp) center/cover;transform:perspective(120px) rotateY(18deg);box-shadow:-3px 1px #616c75,-5px 2px #15181b,0 4px 8px #0007}
+.polar .film-select button:first-child:before{background-image:linear-gradient(115deg,#fff3,transparent),url(/media/seaklone/vide-cover.webp)}
+@media(max-width:600px){.polar .archive{margin-top:4.5rem}.room .console-body h1{font-size:clamp(2rem,10vw,3rem)}}
+@media(prefers-reduced-motion:reduce){.tuning:after,.splice:after{display:none}.sampler .wolf-pads>button{transition:none}}
+

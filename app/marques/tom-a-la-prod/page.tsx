@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import {rooms} from "../../data/rooms";
 import Link from "next/link";
 import {
   SectionHeading,
@@ -42,6 +44,7 @@ export default function TomALaProdPage() {
         <p className="eyebrow">MOBILE / RECORD</p><h2>Studio mobile.</h2><p>Enregistrement et production sur place, selon le lieu et les conditions techniques. Déplacement et matériel à convenir avant la session.</p>
         <Link className="button button--paper" href="#brief">Demander une session mobile</Link>
       </section>
+      {rooms.studio.photos?.map(photo=><Image key={photo.src} {...photo} alt={photo.alt} width={1200} height={800} className="studio-photo"/>)}
       <StudioEquipment />
       <section className="brand-manifesto content-section">
         <div className="brand-manifesto__title">
