@@ -7,7 +7,8 @@ import s from "../components/carnet.module.css";
 export const metadata = { title: "SeaKlone & Skylen · Booking scène", alternates: { canonical: "/booking" } };
 const bookingMail = "mailto:" + site.email + "?subject=" + encodeURIComponent("SeaKlone · Live booking") + "&body=" + encodeURIComponent("Venue / Salle :\nCity & country / Ville et pays :\nDate :\nFormat & duration / Format et durée :\nTechnical setup / Régie :\nOffer & travel / Budget et transport :\nContact :");
 export default async function Booking({ searchParams }: {searchParams: Promise<{artiste?: string}>}){
-  const artist = (await searchParams).artiste === "skylen" ? "Skylen" : "SeaKlone";
+  const selected = (await searchParams).artiste;
+  const artist = selected === "skylen" ? "Skylen" : selected === "both" ? "SeaKlone × Skylen" : "SeaKlone";
   const release = projects.find(p => p.isLatestRelease && p.owner === "SeaKlone");
   const listen = release?.links.find(l => l.label === "Écouter le projet");
   return <>
