@@ -19,7 +19,8 @@ export default function UniverseController({identity,navigation,root}:{identity:
  {identity==="wolfibeat"&&<div className="pad-display" aria-hidden="true"><span>WOLF / SAMPLER</span><strong>SELECT BANK</strong><span className="pad-indicators" aria-hidden="true">● ● ● ▂ ▅ ▃ ▆</span></div>}
  {identity==="studio"&&<div className="pad-display"><span className="terminal-live"><i aria-hidden="true"/> SYS / ONLINE</span><strong>SELECT COMMAND<span className="terminal-cursor" aria-hidden="true">_</span></strong><span>REC · MIX · MASTER</span></div>}
  {navigation.filter(item=>item.href!==radioRoutes[identity]).map((item,i)=><Link key={item.href} href={item.href} onClick={activate}><small>{c.code} {String(i+1).padStart(2,"0")}</small>{item.label.replace(/^CH\d+\s*·\s*/,"")}</Link>)}
- <Link href={radioRoutes[identity]} onClick={activate}><small>FM</small>RADIO ↗</Link><Link href="/" onClick={activate}><small>EXIT</small>LTC HUB ↗</Link></nav></details>
+ <Link href={radioRoutes[identity]} onClick={activate}><small>FM</small>RADIO ↗</Link><Link href="/" onClick={activate} aria-label="Retour à l’accueil LTC Studios"><small>EXIT</small>LTC · ACCUEIL ↗</Link></nav></details>
+ <Link className="controller-home" href="/" onClick={activate} aria-label="Retour à l’accueil LTC Studios">LTC ↖</Link>
  {identity==="wolfibeat"&&<Link className="controller-quick" href="/beatmakers/wolfibeat/store"><span aria-hidden="true">▦</span> BEAT STORE</Link>}
  {identity==="seaklone"&&pulse>0&&<span key={pulse} className="orbit-pulse" aria-hidden="true"><i/><i/><i/></span>}
  </div>
