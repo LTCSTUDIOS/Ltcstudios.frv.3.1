@@ -8,7 +8,7 @@ import releases from "../data/seaklone-tracks.json";
 import OfficialMusic from "./OfficialMusic";
 
 const songs=getRadioTracks("wolfibeat");
-const tabs=["Instrumentales","Collaborations","Sorties officielles"];
+const tabs=["Instrumentales","Placements","Sorties officielles"];
 export default function WolfLibrary(){
  const shortcut=usePanelShortcut();
   const [category,select]=useState(0);
@@ -30,8 +30,7 @@ export default function WolfLibrary(){
     <div key={category} className="wolf-pads">{category===2?releases.filter(t=>/wolfibeat/i.test(t.title)).map(t=>
       <OfficialMusic key={t.url} provider="apple" title={t.title+" · "+t.year} url={t.url}/>):
       songs.map((t,index)=>{
-        const solo=t.artist.trim().toUpperCase()==="WOLFIBEAT";
-        if(solo!==(category===0))return null;
+        if(t.wolfBank!==(category===0?"instrumental":"placement"))return null;
         const playing=t.id===active;
         return <button key={t.id} type="button" aria-pressed={playing} aria-label={(playing?"Pause · ":"Écouter · ")+t.title}
           onClick={()=>{
