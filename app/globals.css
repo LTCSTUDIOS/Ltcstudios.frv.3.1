@@ -2951,3 +2951,14 @@ body:has(.site-header[data-universe="studio"]) main > .studio-console { padding:
 .controller-home:hover,.controller-home:focus-visible{outline:2px solid #f5d318;outline-offset:2px}
 @media(max-width:600px){.controller-home{left:.65rem;bottom:max(.65rem,env(safe-area-inset-bottom))}.controller-shell:not([data-controller="studio"]) .universe-controller{bottom:max(4.1rem,calc(env(safe-area-inset-bottom) + 3.1rem))}}
 @media(min-width:601px){.controller-shell[data-controller="studio"] .controller-home{bottom:max(1rem,env(safe-area-inset-bottom))}}
+
+/* TALP terminal: compact bottom-left controls, no flashing during interaction. */
+.controller-shell[data-controller="studio"] .universe-controller{top:auto;bottom:max(4.1rem,calc(env(safe-area-inset-bottom) + 3.1rem));width:min(19rem,calc(100vw - 2rem))}
+.controller-shell[data-controller="studio"] .controller-home{bottom:max(.65rem,env(safe-area-inset-bottom))}
+.universe-controller[data-controller="studio"] summary{min-height:44px;padding:.45rem .65rem;font-size:.68rem}
+.universe-controller[data-controller="studio"] nav{position:absolute;top:auto;bottom:calc(100% + .35rem);left:0;width:100%;max-height:min(46dvh,350px);grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;padding:.5rem;background:#08130c;box-shadow:0 .6rem 1.5rem #0008;overscroll-behavior:contain}
+.universe-controller[data-controller="studio"] nav a{min-height:44px;padding:.35rem .4rem .35rem 1rem;font-size:.65rem;overflow-wrap:anywhere}
+.universe-controller[data-controller="studio"] .pad-display{padding:.4rem;background:#0d1b12;box-shadow:none}
+.universe-controller[data-controller="studio"] .terminal-cursor{animation:none}
+.universe-controller[data-controller="studio"] :is(summary,nav,nav a,.pad-display){animation:none;transition:none}
+@media(max-width:600px){.controller-shell[data-controller="studio"] .universe-controller{width:min(17rem,calc(100vw - 1.3rem))}}
