@@ -1,10 +1,10 @@
 "use client";
 import {useEffect,useState} from "react";
 import Image from "next/image";
-type Provider="apple"|"spotify"|"amazon"|"platforms";
+type Provider="apple"|"spotify"|"deezer"|"amazon"|"youtubeMusic"|"tidal"|"soundcloud"|"platforms";
 type Source={provider:Provider;url:string};
 type Props={title:string;provider:"apple"|"spotify";url:string;artist?:string;cover?:string;alternatives?:Source[]};
-const names:Record<Provider,string>={apple:"Apple Music",spotify:"Spotify",amazon:"Amazon Music",platforms:"Toutes les plateformes"};
+const names:Record<Provider,string>={apple:"Apple Music",spotify:"Spotify",deezer:"Deezer",amazon:"Amazon Music",youtubeMusic:"YouTube Music",tidal:"TIDAL",soundcloud:"SoundCloud",platforms:"Toutes les plateformes"};
 const preferenceKey="ltc:music-preference:v1";
 const preferenceEvent="ltc:music-preference";
 function getEmbed(source:Source){
@@ -41,10 +41,10 @@ export default function OfficialMusic({title,provider,url,artist,cover,alternati
    </div>
    <div style={{minWidth:0}}>{artist&&<p className="eyebrow" style={{margin:0}}>{artist}</p>}<h3 style={{margin:".2rem 0",overflowWrap:"anywhere"}}>{title}</h3>
    <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:".6rem"}}>
-    {embed?<button type="button" className="clip-inline" aria-expanded={active} onClick={()=>{if(active)setActive(false);else{stopOther();setActive(true);setBlocked(false)}}}>{active?"Fermer":"▶ Écouter"}</button>:<a className="clip-inline" href={selected.url} onClick={()=>{stopOther();setActive(false)}} target="_blank" rel="noopener noreferrer">Écouter ↗</a>}
+    {embed?<button type="button" className="clip-inline" aria-expanded={active} onClick={()=>{if(active)setActive(false);else{stopOther();setActive(true);setBlocked(false)}}}>{active?"Fermer":"▶ Écouter"}</button>:<a className="clip-inline" href={selected.url} onClick={()=>{stopOther();setActive(false)}} target="_blank" rel="noopener noreferrer">Écouter sur {names[selected.provider]} ↗</a>}
     {sources.length>1?<select aria-label={"Plateforme pour "+title} value={selected.provider} onChange={e=>choose(e.target.value as Provider)} style={{maxWidth:"100%",minWidth:0,font:"inherit",fontSize:".78rem",background:"#10151d",color:"#e5e9f1",border:"1px solid #8295ae88",padding:".4rem"}}>{sources.map(s=><option key={s.provider} value={s.provider}>{names[s.provider]}</option>)}</select>:<span style={{fontSize:".75rem"}}>{names[selected.provider]}</span>}
    </div>
-   <a className="text-link" style={{fontSize:".78rem"}} href={selected.url} onClick={()=>{stopOther();setActive(false)}} target="_blank" rel="noopener noreferrer">Ouvrir sur la plateforme ↗</a>
+   {embed&&<a className="text-link" style={{fontSize:".78rem"}} href={selected.url} onClick={()=>{stopOther();setActive(false)}} target="_blank" rel="noopener noreferrer">Ouvrir sur {names[selected.provider]} ↗</a>}
    </div>
   </div>
   {active&&embed&&<><iframe key={embed} title={title+" — lecteur officiel"} src={embed} width="100%" height={selected.provider==="apple"?450:152} style={{border:0,maxWidth:"100%",marginTop:".7rem"}} allow="encrypted-media; fullscreen; picture-in-picture" loading="lazy"/><small>Lecture selon les conditions de {names[selected.provider]}.</small></>}
