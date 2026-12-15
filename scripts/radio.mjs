@@ -15,8 +15,12 @@ export function validate(m,tracks){
  assert(Array.isArray(m.universes)&&m.universes.length&&new Set(m.universes).size===m.universes.length&&m.universes.every(u=>["skylen","seaklone","studio","wolfibeat","rdlo"].includes(u)),"Stations invalides. LTC est automatique.")
  assert(Array.isArray(m.credits)&&m.credits.length&&m.credits.every(c=>roles.includes(c.role)&&text(c.name)),"Crédits manquants ou invalides")
  assert(m.rights?.streaming===true&&m.rights?.artwork===true&&m.rights?.publicRepository===true&&text(m.rights.reference),"Valider les droits audio, visuel et dépôt public")
+ const releaseStatus=m.releaseStatus??"unknown"
+ assert(["released","unreleased","unknown"].includes(releaseStatus),"Statut de sortie invalide")
+ assert(releaseStatus==="unknown"||text(m.releaseEvidence),"Justifier le statut de sortie dans la fiche de préparation")
+ // Evidence and rights references stay outside the public catalog.
  const {id,title,artist,universes}=m
- return {id,title,artist,universes,credits:m.credits.map(({role,name})=>({role,name})),src:"/media/radio/"+id+".mp3",cover:"/media/radio/"+id+".webp"}
+ return {id,title,artist,universes,releaseStatus,credits:m.credits.map(({role,name})=>({role,name})),src:"/media/radio/"+id+".mp3",cover:"/media/radio/"+id+".webp"}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const [, ,folder,flag,approval]=process.argv
