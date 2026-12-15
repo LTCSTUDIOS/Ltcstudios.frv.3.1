@@ -37,7 +37,8 @@
         "name": "TALP"
       }
     ],
-    "organization": "LTC Studios"
+    "organization": "LTC Studios",
+    "wolfBank": "placement"
   },
   {
     "id": "watch",
@@ -46,7 +47,18 @@
     "universes": [
       "wolfibeat"
     ],
-    "src": "/media/radio/watch.mp3"
+    "src": "/media/radio/watch.mp3",
+    "wolfBank": "instrumental",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "no-way",
@@ -58,7 +70,8 @@
       "seaklone",
       "wolfibeat"
     ],
-    "src": "/media/radio/no-way.mp3"
+    "src": "/media/radio/no-way.mp3",
+    "wolfBank": "placement"
   },
   {
     "id": "big-bo",
@@ -77,7 +90,17 @@
       "seaklone",
       "studio"
     ],
-    "src": "/media/radio/crimes.mp3"
+    "src": "/media/radio/crimes.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "cheating",
@@ -86,7 +109,18 @@
     "universes": [
       "wolfibeat"
     ],
-    "src": "/media/radio/cheating.mp3"
+    "src": "/media/radio/cheating.mp3",
+    "wolfBank": "instrumental",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "timeless",
@@ -133,7 +167,18 @@
     "universes": [
       "wolfibeat"
     ],
-    "src": "/media/radio/scandal.mp3"
+    "src": "/media/radio/scandal.mp3",
+    "wolfBank": "instrumental",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "afida",
@@ -142,7 +187,17 @@
     "universes": [
       "seaklone"
     ],
-    "src": "/media/radio/afida.mp3"
+    "src": "/media/radio/afida.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "aleas",
@@ -151,7 +206,17 @@
     "universes": [
       "seaklone"
     ],
-    "src": "/media/radio/aleas.mp3"
+    "src": "/media/radio/aleas.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "d00r",
@@ -160,7 +225,17 @@
     "universes": [
       "seaklone"
     ],
-    "src": "/media/radio/d00r.mp3"
+    "src": "/media/radio/d00r.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "essencia",
@@ -169,7 +244,17 @@
     "universes": [
       "seaklone"
     ],
-    "src": "/media/radio/essencia.mp3"
+    "src": "/media/radio/essencia.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "gtm",
@@ -178,7 +263,17 @@
     "universes": [
       "seaklone"
     ],
-    "src": "/media/radio/gtm.mp3"
+    "src": "/media/radio/gtm.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "jeu-lassant",
@@ -187,7 +282,17 @@
     "universes": [
       "seaklone"
     ],
-    "src": "/media/radio/jeu-lassant.mp3"
+    "src": "/media/radio/jeu-lassant.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "l0g1qu3",
@@ -196,7 +301,17 @@
     "universes": [
       "seaklone"
     ],
-    "src": "/media/radio/l0g1qu3.mp3"
+    "src": "/media/radio/l0g1qu3.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "mist4k3",
@@ -205,7 +320,17 @@
     "universes": [
       "seaklone"
     ],
-    "src": "/media/radio/mist4k3.mp3"
+    "src": "/media/radio/mist4k3.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "my-truth",
@@ -214,7 +339,17 @@
     "universes": [
       "seaklone"
     ],
-    "src": "/media/radio/my-truth.mp3"
+    "src": "/media/radio/my-truth.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "polies-moi",
@@ -223,7 +358,17 @@
     "universes": [
       "seaklone"
     ],
-    "src": "/media/radio/polies-moi.mp3"
+    "src": "/media/radio/polies-moi.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "realidad",
@@ -232,7 +377,17 @@
     "universes": [
       "seaklone"
     ],
-    "src": "/media/radio/realidad.mp3"
+    "src": "/media/radio/realidad.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "sabes",
@@ -241,7 +396,17 @@
     "universes": [
       "seaklone"
     ],
-    "src": "/media/radio/sabes.mp3"
+    "src": "/media/radio/sabes.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "v1b3",
@@ -250,7 +415,17 @@
     "universes": [
       "seaklone"
     ],
-    "src": "/media/radio/v1b3.mp3"
+    "src": "/media/radio/v1b3.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "dmb",
@@ -259,6 +434,16 @@
     "universes": [
       "seaklone"
     ],
-    "src": "/media/radio/dmb.mp3"
+    "src": "/media/radio/dmb.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   }
 ]
