@@ -72,7 +72,8 @@
     "title": "WATCH",
     "artist": "WOLFIBEAT",
     "universes": [
-      "wolfibeat"
+      "wolfibeat",
+      "studio"
     ],
     "src": "/media/radio/watch.mp3",
     "wolfBank": "instrumental",
@@ -95,7 +96,8 @@
       "rdlo",
       "skylen",
       "seaklone",
-      "wolfibeat"
+      "wolfibeat",
+      "studio"
     ],
     "src": "/media/radio/no-way.mp3",
     "wolfBank": "placement",
@@ -153,7 +155,8 @@
     "title": "CHEATING",
     "artist": "WOLFIBEAT",
     "universes": [
-      "wolfibeat"
+      "wolfibeat",
+      "studio"
     ],
     "src": "/media/radio/cheating.mp3",
     "wolfBank": "instrumental",
@@ -175,9 +178,20 @@
     "universes": [
       "rdlo",
       "skylen",
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
-    "src": "/media/radio/timeless.mp3"
+    "src": "/media/radio/timeless.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TaLP"
+      },
+      {
+        "role": "mastering",
+        "name": "TaLP"
+      }
+    ]
   },
   {
     "id": "ego-death",
@@ -211,7 +225,8 @@
     "title": "SCANDAL",
     "artist": "WOLFIBEAT",
     "universes": [
-      "wolfibeat"
+      "wolfibeat",
+      "studio"
     ],
     "src": "/media/radio/scandal.mp3",
     "wolfBank": "instrumental",
@@ -231,7 +246,8 @@
     "title": "AFIDA",
     "artist": "SeaKlone · prod. Double Diamond",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/afida.mp3",
     "credits": [
@@ -250,7 +266,8 @@
     "title": "ALÉAS",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/aleas.mp3",
     "credits": [
@@ -269,7 +286,8 @@
     "title": "D00R",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/d00r.mp3",
     "credits": [
@@ -288,7 +306,8 @@
     "title": "Essencia",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/essencia.mp3",
     "credits": [
@@ -307,7 +326,8 @@
     "title": "GTM",
     "artist": "SeaKlone · prod. ZEY",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/gtm.mp3",
     "credits": [
@@ -326,7 +346,8 @@
     "title": "Jeu Lassant",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/jeu-lassant.mp3",
     "credits": [
@@ -345,7 +366,8 @@
     "title": "L0G1QU3",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/l0g1qu3.mp3",
     "credits": [
@@ -364,7 +386,8 @@
     "title": "MIST4K3",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/mist4k3.mp3",
     "credits": [
@@ -383,7 +406,8 @@
     "title": "MY TRUTH",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/my-truth.mp3",
     "credits": [
@@ -402,7 +426,8 @@
     "title": "Polies Moi",
     "artist": "SeaKlone · Hippy Jack",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/polies-moi.mp3",
     "credits": [
@@ -421,7 +446,8 @@
     "title": "REALIDAD",
     "artist": "SeaKlone · prod. IVEERN",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/realidad.mp3",
     "credits": [
@@ -440,7 +466,8 @@
     "title": "Sabes",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/sabes.mp3",
     "credits": [
@@ -459,7 +486,8 @@
     "title": "V1B3",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/v1b3.mp3",
     "credits": [
@@ -478,7 +506,8 @@
     "title": "DMB",
     "artist": "SeaKlone · prod. 777mia",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/dmb.mp3",
     "credits": [
