@@ -18,7 +18,7 @@ export type Member = {
 function isMember(value: unknown): value is Member {
   if (!value || typeof value !== "object") return false;
   const m = value as Record<string, unknown>;
-  return (m.dashboard===undefined || m.dashboard==="tom" || m.dashboard==="sky") &&
+  return (m.dashboard===undefined || (m.dashboard==="tom" && m.role==="Professionnel") || (m.dashboard==="sky" && m.role==="Artiste")) &&
     (m.updates===undefined || (m.updates!==null && typeof m.updates==="object" && !Array.isArray(m.updates) && Object.values(m.updates).every(v=>typeof v==="string"))) &&
     typeof m.role==="string" && ["id", "name", "project", "note"].every(k => typeof m[k] === "string" && m[k]) &&
     ["Client", "Artiste", "Professionnel"].includes(String(m.role)) &&
@@ -47,7 +47,7 @@ export function identify(token: string) {
 }
 
 export async function session() {
-  return getIronSession<{ id?: string; digest?: string; dashboard?: Member["dashboard"] }>(await cookies(), {
+  return getIronSession<{ id?: string; digest?: string; dashboard?: Member["dashboard"]; role?: Member["role"] }>(await cookies(), {
     password: process.env.LTC_SESSION_KEY!,
     cookieName: "ltc_portal",
     ttl: 4 * 60 * 60,
@@ -58,7 +58,7 @@ export async function session() {
 export async function currentMember() {
   if (!available()) return;
   const saved = await session();
-  return members().find(m => m.id === saved.id && m.dashboard === saved.dashboard && m.digest === saved.digest);
+  return members().find(m => m.id === saved.id && m.role===saved.role && m.dashboard === saved.dashboard && m.digest === saved.digest);
 }
 
 export function listeningLink(raw?: string) {

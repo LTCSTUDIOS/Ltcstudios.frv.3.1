@@ -1,3 +1,4 @@
+import ClientRequest from "./ClientRequest";
 import Dashboard from "./Dashboard";
 import Link from "next/link";
 import { available, currentMember, listeningLink } from "./access";
@@ -19,7 +20,7 @@ export default async function MemberSpace({searchParams}: {searchParams: Promise
       {url && <p><a href={url} rel="noreferrer" target="_blank">Écouter sur [untitled] ↗</a></p>}
       <form action={signOut}><button className="button button--paper">Se déconnecter</button></form>
     </> : <>
-      <h2>Accès sur invitation</h2>
+      <h2>Accès sur invitation</h2><ClientRequest/><p>Artistes et professionnels · accès attribué personnellement par le studio, après vérification.</p>
       {available() ? <form action={signIn} className={styles.inputs}>
         <label>Clé personnelle fournie par le studio<input name="invitation" type="password" autoComplete="current-password" required maxLength={100}/></label>
         {(await searchParams).acces === "refuse" && <p role="alert">Clé non reconnue. Vérifiez la clé transmise par le studio.</p>}

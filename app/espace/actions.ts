@@ -11,6 +11,7 @@ export async function signIn(data: FormData) {
   }
   const saved = await session();
   saved.id = member.id;
+  saved.role = member.role;
   saved.dashboard = member.dashboard;
   saved.digest = member.digest;
   await saved.save();
