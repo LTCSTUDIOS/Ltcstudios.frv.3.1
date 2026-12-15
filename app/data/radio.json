@@ -130,9 +130,32 @@
     "title": "BIG BO$$",
     "artist": "SKYLEN.",
     "universes": [
-      "skylen"
+      "skylen",
+      "studio"
     ],
-    "src": "/media/radio/big-bo.mp3"
+    "src": "/media/radio/big-bo.mp3",
+    "credits": [
+      {
+        "role": "performance",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "production",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
+      },
+      {
+        "role": "mix",
+        "name": "TaLP"
+      },
+      {
+        "role": "mastering",
+        "name": "TaLP"
+      }
+    ]
   },
   {
     "id": "crimes",
@@ -210,27 +233,96 @@
     "title": "EGO DEATH",
     "artist": "SKYLEN.",
     "universes": [
-      "skylen"
+      "skylen",
+      "studio"
     ],
-    "src": "/media/radio/ego-death.mp3"
+    "src": "/media/radio/ego-death.mp3",
+    "credits": [
+      {
+        "role": "performance",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "production",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
+      },
+      {
+        "role": "mix",
+        "name": "TaLP"
+      },
+      {
+        "role": "mastering",
+        "name": "TaLP"
+      }
+    ]
   },
   {
     "id": "salomon-s-paradox",
     "title": "SALOMON'S PARADOX",
     "artist": "SKYLEN.",
     "universes": [
-      "skylen"
+      "skylen",
+      "studio"
     ],
-    "src": "/media/radio/salomon-s-paradox.mp3"
+    "src": "/media/radio/salomon-s-paradox.mp3",
+    "credits": [
+      {
+        "role": "performance",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "production",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
+      },
+      {
+        "role": "mix",
+        "name": "TaLP"
+      },
+      {
+        "role": "mastering",
+        "name": "TaLP"
+      }
+    ]
   },
   {
     "id": "tangos-de-un-duende-andante",
     "title": "Tangos de un duende andante",
     "artist": "SKYLEN.",
     "universes": [
-      "skylen"
+      "skylen",
+      "studio"
     ],
-    "src": "/media/radio/tangos-de-un-duende-andante.mp3"
+    "src": "/media/radio/tangos-de-un-duende-andante.mp3",
+    "credits": [
+      {
+        "role": "performance",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "production",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
+      },
+      {
+        "role": "mix",
+        "name": "TaLP"
+      },
+      {
+        "role": "mastering",
+        "name": "TaLP"
+      }
+    ]
   },
   {
     "id": "scandal",
