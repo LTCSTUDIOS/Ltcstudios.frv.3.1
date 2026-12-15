@@ -3,7 +3,7 @@ export type RadioUniverse = "ltc" | "seaklone" | "skylen" | "wolfibeat" | "studi
 export type TrackCredit={role:"performance"|"writing"|"composition"|"production"|"recording"|"mix"|"mastering"|"artwork"|"direction";name:string};
 export type ReleaseStatus = "released" | "unreleased" | "unknown";
 export const releaseStatusLabel = (status?: ReleaseStatus) => status === "released" ? "RELEASED" : status === "unreleased" ? "UNRELEASED" : "STATUT À VÉRIFIER";
-export type RadioTrack = { releaseStatus?: ReleaseStatus; id: string; artist: string; title: string; src: string; cover?: string; credits?: TrackCredit[]; universes: RadioUniverse[] };
+export type RadioTrack = { organization?: string; releaseStatus?: ReleaseStatus; id: string; artist: string; title: string; src: string; cover?: string; credits?: TrackCredit[]; universes: RadioUniverse[] };
 import tracks from "./radio.json";
 export const radioTracks = tracks as RadioTrack[];
 export type SkyDVD={id:string;title:string} & ({kind:"youtube";videoId:string}|{kind:"local";src:string;poster?:string;captions?:string});
