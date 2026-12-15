@@ -7,7 +7,21 @@
       "skylen",
       "studio"
     ],
-    "src": "/media/radio/walkin-in-the-valley.mp3"
+    "src": "/media/radio/walkin-in-the-valley.mp3",
+    "credits": [
+      {
+        "role": "performance",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "on-the-road",
