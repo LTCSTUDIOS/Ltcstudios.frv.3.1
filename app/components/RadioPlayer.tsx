@@ -2,24 +2,27 @@
 import Link from "next/link";
 import RadioDock from "./RadioDock";
 import RadioSignal from "./RadioSignal";
+import {favoriteIds,useFavorites} from "./RadioFavorites";
 import {useEffect,useRef,useState} from "react";
-import {getRadioTracks,radioNames,radioRoutes,type RadioUniverse} from "../data/media";
-type Tune={station:RadioUniverse;index?:number;play?:boolean};
+import {getRadioTracks,radioNames,radioRoutes,type RadioUniverse,type RadioStation} from "../data/media";
+type Tune={station:RadioStation;index?:number;play?:boolean};
 export default function RadioPlayer({universe}:{universe:RadioUniverse}){
- const [manual,setManual]=useState<RadioUniverse|null>(null);
- const station=manual??universe,tracks=getRadioTracks(station);
- const [selection,setSelection]=useState<{station:RadioUniverse;index:number}>({station:"ltc",index:0});
+ const [manual,setManual]=useState<RadioStation|null>(null);
+ const favorites=useFavorites();
+ const station=manual??universe,tracks=getRadioTracks(station,favorites);
+ const [selection,setSelection]=useState<{station:RadioStation;index:number}>({station:"ltc",index:0});
  const [playing,setPlaying]=useState(false);const [status,setStatus]=useState("");
  const audio=useRef<HTMLAudioElement>(null),resume=useRef(false);
  const positions=useRef(new Map<string,number>());
- const last=useRef(new Map<RadioUniverse,number>());
+ const last=useRef(new Map<RadioStation,number>());
  const restore=useRef(0);
  const index=selection.station===station?Math.min(selection.index,Math.max(0,tracks.length-1)):0;
  const track=tracks[index],src=track?.src;
  useEffect(()=>{
-   function choose(e:Event){const detail=(e as CustomEvent<RadioUniverse|Tune>).detail;const t=typeof detail==="string"?{station:detail}:detail;
+   function choose(e:Event){const detail=(e as CustomEvent<RadioStation|Tune>).detail;const t=typeof detail==="string"?{station:detail}:detail;
    if(!t||!Object.hasOwn(radioNames,t.station))return;
-   const list=getRadioTracks(t.station);
+   const list=getRadioTracks(t.station,favoriteIds());
+   if(t.station==="favorites"&&!list.length){setStatus("Ajoutez des titres à vos favoris.");return;}
    const a=audio.current;
    if(t.index===undefined&&document.getElementById("ltc-radio-player")?.dataset.station===t.station){if(t.play&&a)void a.play().catch(()=>setStatus("Appuyez sur lecture pour démarrer."));return;}
    const i=t.index===undefined?(last.current.get(t.station)??0):Number.isInteger(t.index)&&t.index!>=0&&t.index!<list.length?t.index!:0;
@@ -31,7 +34,7 @@ export default function RadioPlayer({universe}:{universe:RadioUniverse}){
    }
    function follow(){resume.current=false;audio.current?.pause();setManual(null);}
    function silence(){resume.current=false;const a=audio.current;if(a&&!a.paused){a.pause();setStatus("Radio en pause · reprenez votre écoute quand vous le souhaitez.")}}
-   function pauseVideo(e:Event){if(e.target instanceof HTMLVideoElement&&!e.target.paused&&(!e.target.muted||e.target.dataset.radioPreview!=="true"))silence()}
+   function pauseVideo(e:Event){if(e.target instanceof HTMLVideoElement&&!e.target.paused&&!e.target.muted&&e.target.volume>0)silence()}
    window.addEventListener("ltc:video",silence);
    document.addEventListener("volumechange",pauseVideo,true);
    window.addEventListener("ltc:radio:station",choose);window.addEventListener("ltc:radio:follow",follow);document.addEventListener("play",pauseVideo,true);
@@ -45,5 +48,5 @@ export default function RadioPlayer({universe}:{universe:RadioUniverse}){
  {status&&<span role="status">{status}</span>}</div>
  <button type="button" className="header-radio-open" aria-label="Ouvrir les commandes radio" onClick={()=>window.dispatchEvent(new Event("ltc:radio:open"))}>＋</button>
  {tracks.length>1&&<div className="radio-skip"><button type="button" onClick={()=>move(-1)} aria-label="Morceau précédent">‹</button><button type="button" onClick={()=>move(1)} aria-label="Morceau suivant">›</button></div>}
- </div><RadioDock seek={time=>{if(audio.current)audio.current.currentTime=time}} adjustVolume={v=>{const a=audio.current;if(a){a.volume=v;a.muted=v===0}}} skin={universe==="ltc"?station:universe} station={station} track={track} tracks={tracks} playing={playing} audio={audio} previous={()=>move(-1)} next={()=>move(1)} status={status}/></>;
+ </div><RadioDock seek={time=>{if(audio.current)audio.current.currentTime=time}} adjustVolume={v=>{const a=audio.current;if(a){a.volume=v;a.muted=v===0}}} skin={universe} station={station} track={track} tracks={tracks} playing={playing} audio={audio} previous={()=>move(-1)} next={()=>move(1)} status={status}/></>;
 }

@@ -1,5 +1,6 @@
 // Only add media cleared for public streaming. Do not put private masters here.
 export type RadioUniverse = "ltc" | "seaklone" | "skylen" | "wolfibeat" | "studio" | "rdlo";
+export type RadioStation = RadioUniverse | "favorites";
 export type TrackCredit={role:"performance"|"writing"|"composition"|"production"|"recording"|"mix"|"mastering"|"artwork"|"direction";name:string};
 export type ReleaseStatus = "released" | "unreleased" | "unknown";
 export const releaseStatusLabel = (status?: ReleaseStatus) => status === "released" ? "RELEASED" : "UNRELEASED";
@@ -9,12 +10,12 @@ import tracks from "./radio.json";
 export const radioTracks = tracks as RadioTrack[];
 export type SkyDVD={id:string;title:string} & ({kind:"youtube";videoId:string}|{kind:"local";src:string;poster?:string;captions?:string});
 export const skylenClip:SkyDVD={id:"whatuwant",kind:"youtube",videoId:"kHncwO2sr4M",title:"SKYLEN. — WHATUWANT? (lyric visualizer)"};
-export function getRadioTracks(universe: RadioUniverse): RadioTrack[] {
-  return universe === "ltc" ? radioTracks : radioTracks.filter(track => track.universes.includes(universe));
+export function getRadioTracks(universe: RadioStation, favorites: readonly string[] = []): RadioTrack[] {
+  return universe === "favorites" ? favorites.flatMap(id=>radioTracks.filter(t=>t.id===id)) : universe === "ltc" ? radioTracks : radioTracks.filter(track => track.universes.includes(universe));
 }
 
-export const radioNames:Record<RadioUniverse,string>={ltc:"LTC RADIO",skylen:"SKY RADIO",seaklone:"CYCLONE RADIO",wolfibeat:"WOLF RADIO",studio:"TALP RADIO",rdlo:"RDLO RADIO"};
+export const radioNames:Record<RadioStation,string>={favorites:"MY RADIO",ltc:"LTC RADIO",skylen:"SKY RADIO",seaklone:"CYCLONE RADIO",wolfibeat:"WOLF RADIO",studio:"TALP RADIO",rdlo:"RDLO RADIO"};
 
-export const radioRoutes:Record<RadioUniverse,string>={ltc:"/radio",skylen:"/artistes/skylen/radio",seaklone:"/artistes/seaklone/radio",wolfibeat:"/beatmakers/wolfibeat/radio",studio:"/ingenieurs-son/tom-a-la-prod/radio",rdlo:"/artistes/rdlo/radio"};
+export const radioRoutes:Record<RadioStation,string>={favorites:"/radio",ltc:"/radio",skylen:"/artistes/skylen/radio",seaklone:"/artistes/seaklone/radio",wolfibeat:"/beatmakers/wolfibeat/radio",studio:"/ingenieurs-son/tom-a-la-prod/radio",rdlo:"/artistes/rdlo/radio"};
 export const skylenDVDs:SkyDVD[]=[];
 export function getSkyDVDs(){return [skylenClip,...skylenDVDs.filter(d=>d.id!==skylenClip.id)]}
