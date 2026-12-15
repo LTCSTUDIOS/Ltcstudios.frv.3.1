@@ -4,6 +4,7 @@ import {singles,skylenAlternatives} from "../../data/skylen";
 import SkylenGallery from "../../components/SkylenGallery";
 import {getSkyPresentation} from "../../data/skylen-media.server";
 import SkylenVideo from "../../components/SkylenVideo";
+import SkylenBiography from "../../components/SkylenBiography";
 import s from "../../components/carnet.module.css";
 
 export const metadata = { title: "Skylen · Artiste", alternates: { canonical: "/artistes/skylen" } };
@@ -13,7 +14,7 @@ export default function Skylen() {
     <SkylenVideo presentation={getSkyPresentation()} />
     <nav className="sky-frame-nav" aria-label="Explorer Skylen"><Link href="/artistes/skylen/sorties"><small>01 / SOUND</small>Musique ↗</Link><a target="_blank" rel="noopener noreferrer" href="https://linktr.ee/skylenthecreator"><small>02 / WORLD</small>Créations ↗</a><Link href="/artistes/skylen/booking#scene"><small>03 / LIVE</small>Scène ↗</Link></nav>
     <section id="bio" className={s.cover}><div><p>Artiste · Beatmaker · Graphiste</p><h1>SKYLEN.</h1>
-      <p>Chez Skylen, la spiritualité côtoie la rage. Avec SeaKlone, il passe de l’écriture en solo aux morceaux à deux, du Trièves aux environs de Madrid.</p>
+      <SkylenBiography/>
       <p>Retrouvez les chaînes musique, réseaux et booking sur la télécommande.</p></div>
       <aside><h2>En résidence</h2><p>Deux artistes, un studio mobile et un lieu pour écrire et enregistrer ensemble.</p><Link href="/residences">Lire le carnet de résidence →</Link></aside>
     </section>

@@ -11,7 +11,9 @@ export default function OfficialClip({featured=false}:{featured?:boolean}){
  const [blocked,setBlocked]=useState(false);
  const [choice,setLoaded]=useState<boolean|null>(null),[sound,setSound]=useState(false);
  const autoplay=useSyncExternalStore(subscribe,motionAllowed,()=>false);
- const loaded=choice??(featured&&autoplay&&!blocked);
+ const [radioActive,setRadioActive]=useState(false);
+ useEffect(()=>{const player=document.getElementById("ltc-radio-player");if(!player)return;const sync=()=>setRadioActive(player.dataset.playing==="true");sync();const observer=new MutationObserver(sync);observer.observe(player,{attributes:true,attributeFilter:["data-playing"]});return()=>observer.disconnect()},[]);
+ const loaded=choice??(featured&&autoplay&&!blocked&&!radioActive);
  useEffect(()=>{
    function close(){setLoaded(false);setSound(false)}
    function fallback(e:SecurityPolicyViolationEvent){
@@ -30,7 +32,7 @@ export default function OfficialClip({featured=false}:{featured?:boolean}){
    window.addEventListener("ltc:official-music",close);
    return ()=>{window.removeEventListener("message",listen);document.removeEventListener("securitypolicyviolation",fallback);window.removeEventListener("ltc:audio",close);window.removeEventListener("ltc:official-music",close)};
  },[]);
- function launch(){window.dispatchEvent(new Event("ltc:video"));setLoaded(true)}
+ function launch(){setLoaded(true)}
  const embed="https://www.youtube.com/embed/"+film.id+"?playsinline=1&rel=0&autoplay=1&mute="+(sound?"0":"1")+"&controls=1&enablejsapi=1&loop=1&playlist="+film.id;
  return <section id="clip" className={"content-section official-clip"+(featured?" official-clip--featured":"")}><p className="eyebrow">{featured?"SEAKLONE / VISION 01 · FILM À LA UNE":"SeaKlone / Vidéo officielle"}</p><h2 aria-live="polite">{film.title}</h2><div key={film.id} className="official-clip__screen splice">
  {loaded?<iframe onLoad={e=>e.currentTarget.contentWindow?.postMessage(JSON.stringify({event:"listening"}),"https://www.youtube.com")} key={film.id+String(sound)} title={"SeaKlone — "+film.title} src={embed} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>:<div className="official-clip__poster">{index===0&&<Image src="/media/seaklone/vide-cover.webp" width={960} height={960} alt="Pochette VIDE"/>}<div>{blocked?<p role="status">Lecture intégrée bloquée. Ouvrez la vidéo sur YouTube.</p>:<button type="button" className="clip-inline" onClick={launch}>▶ Lancer le film sans son</button>}<a className="button button--paper" href={url} onClick={()=>{window.dispatchEvent(new Event("ltc:video"));setLoaded(false);setSound(false)}} target="_blank" rel="noopener">Regarder sur YouTube ↗</a></div></div>}
