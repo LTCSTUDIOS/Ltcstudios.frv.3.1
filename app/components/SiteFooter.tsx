@@ -1,6 +1,6 @@
 "use client";
 
-import {usePathname} from "next/navigation";
+import {useUniversePath as usePathname} from "./useUniversePath";
 import Link from "next/link";
 import { creativeUniverses, primaryNavigation, site, universeThemes } from "../data/site";
 

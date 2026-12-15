@@ -16,7 +16,7 @@ export default function Skylen() {
       <p>Retrouvez les chaînes musique, réseaux et booking sur la télécommande.</p></div>
       <aside><h2>En résidence</h2><p>Deux artistes, un studio mobile et un lieu pour écrire et enregistrer ensemble.</p><Link href="/residences">Lire le carnet de résidence →</Link></aside>
     </section>
-    <section className="content-section content-section--ink" id="discographie"><p className="eyebrow">SKYLEN. / MUSIC</p><h2>Discographie.</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,290px),1fr))",gap:"1rem"}}>{singles.map(([title,id])=><OfficialMusic key={id} title={title} provider="spotify" url={"https://open.spotify.com/track/"+id}/>)}</div></section>
+    <section className="content-section content-section--ink" id="discographie"><p className="eyebrow">SKYLEN. / MUSIC</p><h2>Discographie.</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,290px),1fr))",gap:"1rem"}}>{singles.map(([title,id])=><OfficialMusic key={id} title={title} provider="spotify" url={"https://open.spotify.com/album/"+id}/>)}</div></section>
     <SkylenGallery />
   </>;
 }

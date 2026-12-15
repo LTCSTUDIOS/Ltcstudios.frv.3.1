@@ -9,11 +9,12 @@ export default function SkyScreen({disc,intro=false}:{disc:SkyDVD;intro?:boolean
   const [audible,setAudible]=useState(false);
   const [playing,setPlaying]=useState(false);
   useEffect(()=>{
-    function close(){setPlaying(false)}
+    function close(){setPlaying(false);if(video.current&&!video.current.muted)video.current.pause()}
+    window.addEventListener("ltc:official-music",close);
     window.addEventListener("ltc:audio",close);
-    return ()=>window.removeEventListener("ltc:audio",close);
+    return ()=>{window.removeEventListener("ltc:audio",close);window.removeEventListener("ltc:official-music",close)};
   },[]);
-  if(disc.kind==="local")return <div className="sky-native"><video ref={video} onVolumeChange={e=>setAudible(!e.currentTarget.muted&&e.currentTarget.volume>0)} data-radio-preview={intro?"true":"false"} controls playsInline muted={intro} loop={intro} preload={intro?"metadata":"none"} src={disc.src} poster={disc.poster} aria-label={disc.title}>
+  if(disc.kind==="local")return <div className="sky-native"><video ref={video} onPlay={e=>{if(!e.currentTarget.muted)window.dispatchEvent(new Event("ltc:video"))}} onVolumeChange={e=>{const v=e.currentTarget;setAudible(!v.muted&&v.volume>0);if(!v.muted&&!v.paused)window.dispatchEvent(new Event("ltc:video"))}} data-radio-preview={intro?"true":"false"} controls playsInline muted={intro} loop={intro} preload={intro?"metadata":"none"} src={disc.src} poster={disc.poster} aria-label={disc.title}>
     {disc.captions&&<track kind="captions" src={disc.captions} srcLang="fr" label="Français"/>}
   </video>{intro&&<button type="button" className="sky-sound" aria-pressed={audible} onClick={()=>{const v=video.current;if(!v)return;v.muted=audible;if(!audible){if(!v.volume)v.volume=1;window.dispatchEvent(new Event("ltc:video"));void v.play().catch(()=>{v.muted=true})}}}>{audible?"Couper le son":"Activer le son"}</button>}</div>;
   return <div className="sky-screen">

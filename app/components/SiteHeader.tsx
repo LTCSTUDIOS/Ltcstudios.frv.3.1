@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import {useUniversePath as usePathname} from "./useUniversePath";
 import UniverseController from "./UniverseController";
 import HubRemote,{HubRemoteKeys} from "./HubRemote";
 import RadioPlayer from "./RadioPlayer";

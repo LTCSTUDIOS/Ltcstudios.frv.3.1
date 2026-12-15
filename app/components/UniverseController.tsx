@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {radioRoutes} from "../data/media";
-import {usePathname} from "next/navigation";
+import {useUniversePath as usePathname} from "./useUniversePath";
 import {useEffect,useRef,useState} from "react";
 type Identity="skylen"|"seaklone"|"wolfibeat"|"studio"|"rdlo";
 type NavItem={readonly label:string;readonly href:string};

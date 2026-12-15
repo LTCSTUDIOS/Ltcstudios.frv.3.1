@@ -5,8 +5,6 @@ export default function ScrollStart(){
  const pathname=usePathname();
  useEffect(()=>{
   if(window.location.hash)return;
-  const entry=performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming|undefined;
-  if(entry?.type==="back_forward")return;
   const previous=history.scrollRestoration;
   history.scrollRestoration="manual";
   window.scrollTo({top:0,left:0,behavior:"instant"});

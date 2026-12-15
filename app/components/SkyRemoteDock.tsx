@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import {usePathname} from "next/navigation";
+import {useUniversePath as usePathname} from "./useUniversePath";
 import {useEffect,useRef,useState} from "react";
 const channels=[["01","TV","/artistes/skylen#sky-tv"],["02","MUSIQUE","/artistes/skylen/sorties"],["03","LIVE","/artistes/skylen/booking#scene"],["04","BIO","/artistes/skylen#bio"],["05","PHOTOS","/artistes/skylen#photos"],["06","RADIO","/radio"]];
 export default function SkyRemoteDock(){const pathname=usePathname();const details=useRef<HTMLDetailsElement>(null);const [visible,setVisible]=useState(false);

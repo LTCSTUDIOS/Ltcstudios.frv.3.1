@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import {useUniversePath as usePathname} from "./useUniversePath";
 import { useEffect, useRef, useState } from "react";
 import styles from "./matrix-rain.module.css";
 
