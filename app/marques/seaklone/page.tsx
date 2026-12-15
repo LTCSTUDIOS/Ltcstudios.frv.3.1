@@ -8,7 +8,6 @@ import ProjectBrief from "../../components/ProjectBrief";
 import type { Metadata } from "next";
 import {
   PlatformList,
-  ProjectCoverImage,
   SectionHeading,
   TextLink,
 } from "../../components/Elements";
@@ -56,22 +55,10 @@ export default function SeaKlonePage() {
           eyebrow="Sélection 2026"
           title="Discographie."
         />
-        <div className="seaklone-discography">
-          {seakloneProjects.map(project=>{
-            const url=project.links.find(link=>link.label==="Écouter le projet")?.href;
-            return <article className="release-mini" key={project.title}>
-              {project.cover && url && <a target="_blank" rel="noopener noreferrer" className="release-mini__cover" href={url} aria-label={"Écouter "+project.title}>
-                <ProjectCoverImage className="release-mini__image" cover={project.cover} sizes="(max-width: 600px) 30vw, 240px"/>
-              </a>}
-              <p className="release-mini__meta">{project.year} / {project.kind}</p>
-              <h3>{project.title}</h3>
-              {url && <a target="_blank" rel="noopener noreferrer" className="text-link" href={url}>Écouter le projet ↗</a>}
-            </article>;
-          })}
-        </div>
-        <div className={styles.players}>{records.map(({title:release},i) => {
+        <div className={styles.players}>{records.map(({title:release,cover},i) => {
           const track = tracks.find(t => t.ep && t.release === release);
-          return track ? <div key={release} id={"album-"+i}><OfficialMusic title={release} provider="apple" url={track.url.split("?")[0]} /></div> : null;
+          const smartlink=seakloneProjects.find(p=>p.title===release)?.links.find(l=>l.label==="Écouter le projet")?.href;
+          return track ? <div key={release} id={"album-"+i}><OfficialMusic title={release} artist="SeaKlone" cover={cover} provider="apple" url={track.url.split("?")[0]} alternatives={smartlink?[{provider:"platforms",url:smartlink}]:[]} /></div> : null;
         })}</div>
         <a
           className="button button--paper"
