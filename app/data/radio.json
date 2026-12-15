@@ -71,7 +71,26 @@
       "wolfibeat"
     ],
     "src": "/media/radio/no-way.mp3",
-    "wolfBank": "placement"
+    "wolfBank": "placement",
+    "credits": [
+      {
+        "role": "performance",
+        "name": "Haris, Li2t, SKYLEN. & SeaKlone"
+      },
+      {
+        "role": "production",
+        "name": "WOLFIBEAT"
+      },
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ],
+    "organization": "LTC Studios"
   },
   {
     "id": "big-bo",
