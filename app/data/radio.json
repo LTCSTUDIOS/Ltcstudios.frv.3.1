@@ -18,7 +18,25 @@
       "wolfibeat",
       "studio"
     ],
-    "src": "/media/radio/on-the-road.mp3"
+    "src": "/media/radio/on-the-road.mp3",
+    "credits": [
+      {
+        "role": "performance",
+        "name": "SeaKlone"
+      },
+      {
+        "role": "production",
+        "name": "WOLFIBEAT"
+      },
+      {
+        "role": "mix",
+        "name": "TALP"
+      },
+      {
+        "role": "mastering",
+        "name": "TALP"
+      }
+    ]
   },
   {
     "id": "watch",
