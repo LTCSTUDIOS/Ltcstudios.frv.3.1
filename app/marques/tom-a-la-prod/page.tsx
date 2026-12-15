@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  PageHero,
   SectionHeading,
 } from "../../components/Elements";
 import ProjectBrief from "../../components/ProjectBrief";
@@ -20,12 +19,25 @@ export default function TomALaProdPage() {
     <>
       <MatrixRain />
       <div className="studio-terminal-ticker" aria-hidden="true"><span>SYS / ONLINE · RECORDING · MIXING · MASTERING · LTC AUDIO ENGINE · SIGNAL / ACTIVE · 01001100 01010100 01000011 · TOMALAPROD</span></div>
-      <PageHero
-        index="03"
-        eyebrow="Studio & ingénierie"
-        title="TOMALAPROD"
-        introduction="Enregistrer l’intention, organiser l’énergie et livrer un son qui fonctionne partout sans effacer ce qui rend l’artiste reconnaissable."
-      />
+      <section className="studio-console" aria-labelledby="studio-console-title">
+        <div className="console-top"><span>03 / LTC AUDIO SYSTEM</span><span>STUDIO · MOBILE · REMOTE</span></div>
+        <div className="console-body">
+          <div><p className="console-kicker">[ SIGNAL / HUMAN ]</p><h1 id="studio-console-title">Tom à la<br/>Prod<span className="console-cursor">_</span></h1>
+          <p>Enregistrer l’intention. Organiser l’énergie. Préserver l’émotion.</p>
+          <Link className="button button--ink" href="/ingenieurs-son/tom-a-la-prod/reserver">Réserver une session →</Link></div>
+          <div className="console-meter" aria-hidden="true">
+            <div className="console-meter-label"><span>INPUT / OUTPUT</span><span>48 kHz</span></div>
+            <div className="console-bars">{Array.from({length:32},(_,i)=><i key={i} style={{height: (12+((i*37)%77))+"%",animationDelay: (i%9)*-0.13+"s"}}/>)}</div>
+            <div className="console-meter-label"><span>01 — VOICE</span><span>02 — MUSIC</span></div>
+          </div>
+        </div>
+        <nav className="console-routing" aria-label="Parcours studio">
+          <Link href="/ingenieurs-son/tom-a-la-prod/reserver"><small>01 / REC</small><strong>Enregistrement</strong><span>→</span></Link>
+          <Link href="#session-mobile"><small>02 / FIELD</small><strong>Studio mobile</strong><span>→</span></Link>
+          <Link href="/ingenieurs-son/tom-a-la-prod/reserver#mixage"><small>03 / MIX</small><strong>Mix & master</strong><span>→</span></Link>
+          <Link href="/ingenieurs-son/tom-a-la-prod/espace-studio"><small>04 / PREP</small><strong>Préparer sa session</strong><span>→</span></Link>
+        </nav>
+      </section>
 
       <section className="studio-quick-actions content-section" aria-label="Réservations rapides"><Link href="/ingenieurs-son/tom-a-la-prod/reserver#calendrier"><small>01 / RECORD</small><strong>2 h de studio</strong><span>80 € · Demander un créneau →</span></Link><Link href="/ingenieurs-son/tom-a-la-prod/reserver#mixage"><small>02 / MIX</small><strong>Mixage à distance</strong><span>100 € · Voir le forfait →</span></Link><Link href="/ingenieurs-son/tom-a-la-prod/reserver#mastering"><small>03 / MASTER</small><strong>Mastering stéréo</strong><span>40 € · Demander un master →</span></Link></section>
       <section id="session-mobile" className="content-section studio-mobile-info">

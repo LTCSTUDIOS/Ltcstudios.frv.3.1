@@ -44,6 +44,7 @@ export default function SeaKlonePage() {
         </div>
       </section>
 
+      <nav className="sea-index" aria-label="Explorer SeaKlone"><Link href="#discographie"><small>01 / LES ŒUVRES</small>Discographie</Link><Link href="/artistes/seaklone/sorties"><small>02 / LE CATALOGUE</small>Toutes les sorties</Link><Link href="/artistes/seaklone/booking"><small>03 / LA SCÈNE</small>Concerts</Link></nav>
       <section id="discographie" className="projects-section content-section content-section--ink">
         <SectionHeading
           light

@@ -11,6 +11,7 @@ export const metadata = { title: "Skylen · Artiste", alternates: { canonical: "
 export default function Skylen() {
   return <>
     <SkylenVideo presentation={getSkyPresentation()} />
+    <nav className="sky-frame-nav" aria-label="Explorer Skylen"><Link href="/artistes/skylen/sorties"><small>01 / SOUND</small>Musique ↗</Link><a target="_blank" rel="noopener noreferrer" href="https://linktr.ee/skylenthecreator"><small>02 / WORLD</small>Créations ↗</a><Link href="/artistes/skylen/booking#scene"><small>03 / LIVE</small>Scène ↗</Link></nav>
     <section id="bio" className={s.cover}><div><p>Artiste · Beatmaker · Graphiste</p><h1>SKYLEN.</h1>
       <p>Chez Skylen, la spiritualité côtoie la rage. Avec SeaKlone, il passe de l’écriture en solo aux morceaux à deux, du Trièves aux environs de Madrid.</p>
       <p>Retrouvez les chaînes musique, réseaux et booking sur la télécommande.</p></div>

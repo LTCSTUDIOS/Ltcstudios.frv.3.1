@@ -8,7 +8,7 @@ import {
   TextLink,
 } from "../../components/Elements";
 import { platformLinks } from "../../data/site";
-import tracks from "../../data/seaklone-tracks.json";
+import WolfLibrary from "../../components/WolfLibrary";
 
 export const metadata: Metadata = {
   title: "WOLFIBEAT",
@@ -30,8 +30,9 @@ export default function WolfibeatPage() {
         <a href="#artist-contact">Contact WOLFIBEAT ↓</a>
       </MusicHero>
 
+      <nav className="wolf-index" aria-label="Explorer WOLFIBEAT"><Link href="#productions"><small>01 / CATALOGUE</small>Instrumentales</Link><Link href="#brief"><small>02 / CUSTOM</small>Production sur mesure</Link><Link href="/beatmakers/wolfibeat/store"><small>03 / EXPLORE</small>Beat Store</Link></nav>
       <section className="content-section" aria-labelledby="reperes"><p className="eyebrow">WOLFIBEAT / LISTEN</p><h2 id="reperes">Écouter les productions.</h2><p>Les licences sont proposées via BeatStars. Écoutez une sélection sur WOLF RADIO et retrouvez les licences disponibles dans le Beat Store.</p><div className="action-row"><Link className="button button--paper" href="/beatmakers/wolfibeat/radio">Écouter WOLF RADIO →</Link><Link className="text-link" href="/beatmakers/wolfibeat/store">Beat Store →</Link><a className="text-link" href="https://www.youtube.com/@WOLFIBEAT" target="_blank" rel="noopener">YouTube WOLFIBEAT ↗</a></div>
-      <h3>Collaborations avec SeaKlone</h3><div className="wolf-collabs">{tracks.filter(t=>/wolfibeat/i.test(t.title)).map(t=><a key={t.url} href={t.url} target="_blank" rel="noopener">{t.title} · {t.year} ↗</a>)}</div></section>
+      <WolfLibrary/></section>
       <section className="brand-manifesto content-section">
         <div className="brand-manifesto__title">
           <p className="eyebrow">Univers 02</p>
