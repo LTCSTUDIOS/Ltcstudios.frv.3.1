@@ -4,6 +4,7 @@ import Dashboard from "./Dashboard";
 import Link from "next/link";
 import { available, currentMember, listeningLink } from "./access";
 import { signIn, signOut } from "./actions";
+import { upcomingSessions } from "./member-model";
 import styles from "../components/carnet.module.css";
 
 export const dynamic = "force-dynamic";
@@ -29,5 +30,22 @@ export default async function MemberSpace({searchParams}: {searchParams: Promise
       </form> : <p>Les invitations sont fermées sur cette version.</p>}
       <Link href="/contact">Contacter le studio →</Link>
     </>}</aside>
-  </section><MusicPreferences/>{member && <Dashboard member={member}/>}</>;
+  </section>
+  <section id="sessions" className={styles.journal} aria-labelledby="sessions-heading" style={{scrollMarginTop:"7rem"}}>
+    <h2 id="sessions-heading">Mes prochaines sessions.</h2>
+    {member ? <>
+      {(() => {
+        const upcoming = upcomingSessions(member, Date.now());
+        return upcoming.length ? upcoming.map(s=><article key={s.id}>
+          <h3>{s.title}</h3>
+          <p><time dateTime={s.startsAt}>{new Intl.DateTimeFormat("fr-FR",{dateStyle:"full",timeStyle:"short",timeZone:"Europe/Paris"}).format(new Date(s.startsAt))}</time> · Heure de Paris</p>
+          <p>{s.place}</p>
+          <p>{s.status==="confirmed"?"Session confirmée":"Demande en attente de confirmation"}</p>
+        </article>) : <p>Aucune prochaine session renseignée dans votre espace.</p>;
+      })()}
+      <p>Les demandes envoyées au studio apparaissent ici après leur enregistrement par LTC. Cet espace n'est pas encore synchronisé automatiquement avec l'agenda.</p>
+    </> : <p>Connectez-vous avec votre invitation personnelle pour consulter uniquement vos propres sessions.</p>}
+    <Link href="/ingenieurs-son/tom-a-la-prod/reserver">Demander une nouvelle session →</Link>
+  </section>
+  <MusicPreferences/>{member && <Dashboard member={member}/>}</>;
 }
