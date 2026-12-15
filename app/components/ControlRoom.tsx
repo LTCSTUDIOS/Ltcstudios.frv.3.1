@@ -1,4 +1,5 @@
 "use client";
+import {usePanelShortcut} from "./Stage";
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {getRadioTracks,radioTracks} from "../data/media";
@@ -10,6 +11,7 @@ const audio=()=>document.querySelector<HTMLAudioElement>("#ltc-radio-player audi
 const tune=(index:number)=>window.dispatchEvent(new CustomEvent("ltc:radio:station",{detail:{station:"studio",index,play:true}}));
 const path="/ingenieurs-son/tom-a-la-prod/reserver";
 export default function ControlRoom(){
+ const shortcut=usePanelShortcut();
  const [state,set]=useState({id:"",playing:false,time:0,duration:0,gain:1});
  const rack=useRef<HTMLDivElement>(null);
  useEffect(()=>{
@@ -48,7 +50,7 @@ export default function ControlRoom(){
  <div className="transport"><button aria-label="Titre studio précédent" onClick={()=>tune(index<=0?bank.length-1:index-1)}>◀◀</button>
  <button onClick={()=>{const a=audio();if(!a)return;if(!a.paused)a.pause();else void a.play().catch(()=>window.dispatchEvent(new Event("ltc:radio:open")))}}>{state.playing?"Ⅱ PAUSE":"▶ PLAY"}</button>
  <button aria-label="Titre studio suivant" onClick={()=>tune((index+1)%bank.length)}>▶▶</button>
- <button onClick={()=>window.dispatchEvent(new Event("ltc:radio:open"))}>POCKET</button></div>
+ <button ref={shortcut} onClick={()=>window.dispatchEvent(new Event("ltc:radio:open"))}>POCKET</button></div>
  </div>
  <nav aria-label="Réservations studio">{[["REC","calendrier"],["MIX","mixage"],["MASTER","mastering"]].map(([label,id])=><Link key={id} href={path+"#"+id}>{label}</Link>)}</nav>
  <details><summary>Bandes studio　/　Titres et crédits</summary>{bank.map((t,i)=><div key={t.id}><button aria-pressed={index===i&&state.playing} onClick={()=>index===i&&state.playing?audio()?.pause():tune(i)}>{index===i&&state.playing?"Ⅱ":"▶"}　{t.title}</button><TrackCredits track={t}/></div>)}</details>

@@ -96,3 +96,5 @@ body:has(.site-header[data-universe="studio"]) main>.room.stage{isolation:isolat
 @media(max-width:600px){.polar .archive{margin-top:4.5rem}.room .console-body h1{font-size:clamp(2rem,10vw,3rem)}}
 @media(prefers-reduced-motion:reduce){.tuning:after,.splice:after{display:none}.sampler .wolf-pads>button{transition:none}}
 
+body:has(.rack button[data-in-view],.sample-led button[data-in-view]) .radio-dock__trigger[aria-expanded=false]:not(:focus){visibility:hidden}
+

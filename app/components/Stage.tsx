@@ -1,6 +1,21 @@
 "use client";
 import Image from "next/image";
-import {useRef,useState, type ReactNode} from "react";
+import {useRef,useState,useEffect, type ReactNode} from "react";
+
+// De-duplicate the floating shortcut only while its hardware equivalent is visible.
+export function usePanelShortcut(){
+ const shortcut=useRef<HTMLButtonElement>(null);
+ useEffect(()=>{
+   const el=shortcut.current;
+   if(!el||!("IntersectionObserver" in window))return;
+   const observer=new IntersectionObserver(([entry])=>{
+     el.toggleAttribute("data-in-view",entry.intersectionRatio>=.99);
+   },{rootMargin:"-95px 0px -15px",threshold:[0,.99,1]});
+   observer.observe(el);
+   return ()=>observer.disconnect();
+ },[]);
+ return shortcut;
+}
 
 export function Stage({children,className}:{children:ReactNode;className:string}){
  const ref=useRef<HTMLElement>(null);

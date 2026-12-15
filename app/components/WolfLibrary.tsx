@@ -1,4 +1,5 @@
 "use client";
+import {usePanelShortcut} from "./Stage";
 import {rooms} from "../data/rooms";
 import Image from "next/image";
 import {useEffect,useState} from "react";
@@ -9,6 +10,7 @@ import OfficialMusic from "./OfficialMusic";
 const songs=getRadioTracks("wolfibeat");
 const tabs=["Instrumentales","Collaborations","Sorties officielles"];
 export default function WolfLibrary(){
+ const shortcut=usePanelShortcut();
   const [category,select]=useState(0);
   const [active,setActive]=useState("");
   useEffect(()=>{
@@ -22,7 +24,7 @@ export default function WolfLibrary(){
   },[]);
   return <section className="wolf-bank sampler stage" id="productions" aria-labelledby="bank-title">
     <h3 id="bank-title">Sampler Room</h3>
-    <div className="sample-led"><span aria-live="polite">{songs.find(t=>t.id===active)?.title||tabs[category]}</span><button onClick={()=>window.dispatchEvent(new Event("ltc:radio:open"))}>POCKET ↗</button></div>
+    <div className="sample-led"><span aria-live="polite">{songs.find(t=>t.id===active)?.title||tabs[category]}</span><button ref={shortcut} onClick={()=>window.dispatchEvent(new Event("ltc:radio:open"))}>POCKET ↗</button></div>
     <div role="group" aria-label="Filtrer les productions">{tabs.map((label,i)=>
       <button key={label} type="button" aria-pressed={category===i} onClick={()=>select(i)}>{label}</button>)}</div>
     <div key={category} className="wolf-pads">{category===2?releases.filter(t=>/wolfibeat/i.test(t.title)).map(t=>
