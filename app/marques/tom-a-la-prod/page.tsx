@@ -95,8 +95,7 @@ export default function TomALaProdPage() {
             <div>
               <h3>Réalisation artistique</h3>
               <p>
-                Choix de structure, arrangement, sélection des prises et
-                cohérence entre le fond et la forme.
+                La réalisation fait partie de l’accompagnement en session, selon le temps réservé et les besoins du morceau. Après les prises : édition, sélection, restructuration de l’instrumentale, répétitions, silences, transitions et déplacements de phrases, en collaboration avec l’artiste.
               </p>
             </div>
           </article>
@@ -123,6 +122,7 @@ export default function TomALaProdPage() {
         </div>
       </section>
 
+      <section className="content-section" aria-labelledby="talp-learning"><p className="eyebrow">TaLP / KNOWLEDGE LAB</p><h2 id="talp-learning">Transmettre ce qui fonctionne.</h2><p>Des ressources originales pensées pour les artistes, producteurs et ingénieurs du son : préparation de session, raccourcis, méthodes d’édition et bases du mixage. Des guides PDF sont en préparation. Les futurs ateliers d’écriture et de réalisation seront proposés après validation de leur format.</p><Link className="text-link" href="/academy">Explorer LTC Academy →</Link></section>
       <section className="content-section" aria-labelledby="studio-portal-title">
         <p className="eyebrow">Votre parcours studio</p>
         <h2 id="studio-portal-title">Préparer votre session</h2>
