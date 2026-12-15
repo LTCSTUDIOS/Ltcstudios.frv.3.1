@@ -11,7 +11,7 @@ export const site = {
 
 export const primaryNavigation = [
   { label: "Réservations", href: "/reserver" },
-  { label: "Artistes & créatifs", href: "/ecosysteme" },
+  { label: "Identités & créateurs", href: "/ecosysteme" },
   { label: "Services", href: "/services" },
   { label: "Catalogue", href: "/projets" },
   { label: "Merch", href: "/merch" },
@@ -35,16 +35,16 @@ export const brands = [
   {
     index: "01",
     name: "SeaKlone",
-    role: "Projet artistique",
+    role: "Rappeur · Auteur-interprète",
     description:
-      "Un rap introspectif, mélancolique et cinématique porté par Tom Loup — laboratoire créatif et vitrine artistique de la maison.",
+      "SeaKlone est l’identité de Tom Loup en tant que rappeur et auteur-interprète. Un rap introspectif, mélancolique et cinématique.",
     href: "/artistes/seaklone",
     cta: "Écouter les EP",
   },
   {
     index: "02",
     name: "WOLFIBEAT",
-    role: "Production musicale",
+    role: "Beatmaker · Producteur musical",
     description:
       "Des productions originales, émotionnelles et mélodiques, pensées pour les artistes et développées comme un catalogue à long terme.",
     href: "/beatmakers/wolfibeat",
@@ -53,7 +53,7 @@ export const brands = [
   {
     index: "03",
     name: "TOMALAPROD",
-    role: "Studio & ingénierie",
+    role: "Ingénieur du son · Réalisateur musical",
     description:
       "Enregistrement, réalisation artistique, mixage et mastering au service d’une intention claire et d’un son qui tient dans le temps.",
     href: "/ingenieurs-son/tom-a-la-prod",
@@ -67,13 +67,13 @@ export const creativeUniverses = [
   {
     index: "04",
     name: "SKYLEN.",
-    role: "Artiste · Beatmaker · Graphiste",
+    role: "Auteur-interprète · Producteur · Créateur visuel",
     description: "Musique, création visuelle et collaborations artistiques. Découvrez ses sorties et son univers.",
     href: "/artistes/skylen",
     cta: "Entrer dans l’univers",
   },
   ...brands.slice(2),
-  {index:"05",name:"RDLO",role:"Rappeurs de l’ombre",description:"Un projet collectif de création musicale et de scène. Univers en construction.",href:"/artistes/rdlo",cta:"Découvrir le projet"},
+  {index:"05",name:"RDLO",role:"Collectif artistique",description:"Un projet collectif de création musicale et de scène. Univers en construction.",href:"/artistes/rdlo",cta:"Découvrir le projet"},
 ];
 
 // Registry: one identity per route, shared infrastructure and independent navigation.

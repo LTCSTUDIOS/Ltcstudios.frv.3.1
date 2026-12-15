@@ -7,7 +7,30 @@
       "skylen",
       "studio"
     ],
-    "src": "/media/radio/walkin-in-the-valley.mp3"
+    "src": "/media/radio/walkin-in-the-valley.mp3",
+    "credits": [
+      {
+        "role": "performance",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "production",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
+      },
+      {
+        "role": "mix",
+        "name": "TaLP"
+      },
+      {
+        "role": "mastering",
+        "name": "TaLP"
+      }
+    ],
+    "releaseStatus": "unreleased"
   },
   {
     "id": "on-the-road",
@@ -30,11 +53,15 @@
       },
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ],
     "organization": "LTC Studios",
@@ -45,18 +72,19 @@
     "title": "WATCH",
     "artist": "WOLFIBEAT",
     "universes": [
-      "wolfibeat"
+      "wolfibeat",
+      "studio"
     ],
     "src": "/media/radio/watch.mp3",
     "wolfBank": "instrumental",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
       }
     ]
   },
@@ -68,7 +96,8 @@
       "rdlo",
       "skylen",
       "seaklone",
-      "wolfibeat"
+      "wolfibeat",
+      "studio"
     ],
     "src": "/media/radio/no-way.mp3",
     "wolfBank": "placement",
@@ -83,11 +112,15 @@
       },
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ],
     "organization": "LTC Studios"
@@ -97,9 +130,32 @@
     "title": "BIG BO$$",
     "artist": "SKYLEN.",
     "universes": [
-      "skylen"
+      "skylen",
+      "studio"
     ],
-    "src": "/media/radio/big-bo.mp3"
+    "src": "/media/radio/big-bo.mp3",
+    "credits": [
+      {
+        "role": "performance",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "production",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
+      },
+      {
+        "role": "mix",
+        "name": "TaLP"
+      },
+      {
+        "role": "mastering",
+        "name": "TaLP"
+      }
+    ]
   },
   {
     "id": "crimes",
@@ -113,11 +169,15 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ]
   },
@@ -126,18 +186,19 @@
     "title": "CHEATING",
     "artist": "WOLFIBEAT",
     "universes": [
-      "wolfibeat"
+      "wolfibeat",
+      "studio"
     ],
     "src": "/media/radio/cheating.mp3",
     "wolfBank": "instrumental",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
       }
     ]
   },
@@ -148,54 +209,139 @@
     "universes": [
       "rdlo",
       "skylen",
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
-    "src": "/media/radio/timeless.mp3"
+    "src": "/media/radio/timeless.mp3",
+    "credits": [
+      {
+        "role": "mix",
+        "name": "TaLP"
+      },
+      {
+        "role": "mastering",
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
+      }
+    ]
   },
   {
     "id": "ego-death",
     "title": "EGO DEATH",
     "artist": "SKYLEN.",
     "universes": [
-      "skylen"
+      "skylen",
+      "studio"
     ],
-    "src": "/media/radio/ego-death.mp3"
+    "src": "/media/radio/ego-death.mp3",
+    "credits": [
+      {
+        "role": "performance",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "production",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
+      },
+      {
+        "role": "mix",
+        "name": "TaLP"
+      },
+      {
+        "role": "mastering",
+        "name": "TaLP"
+      }
+    ]
   },
   {
     "id": "salomon-s-paradox",
     "title": "SALOMON'S PARADOX",
     "artist": "SKYLEN.",
     "universes": [
-      "skylen"
+      "skylen",
+      "studio"
     ],
-    "src": "/media/radio/salomon-s-paradox.mp3"
+    "src": "/media/radio/salomon-s-paradox.mp3",
+    "credits": [
+      {
+        "role": "performance",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "production",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
+      },
+      {
+        "role": "mix",
+        "name": "TaLP"
+      },
+      {
+        "role": "mastering",
+        "name": "TaLP"
+      }
+    ]
   },
   {
     "id": "tangos-de-un-duende-andante",
     "title": "Tangos de un duende andante",
     "artist": "SKYLEN.",
     "universes": [
-      "skylen"
+      "skylen",
+      "studio"
     ],
-    "src": "/media/radio/tangos-de-un-duende-andante.mp3"
+    "src": "/media/radio/tangos-de-un-duende-andante.mp3",
+    "credits": [
+      {
+        "role": "performance",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "production",
+        "name": "SKYLEN."
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
+      },
+      {
+        "role": "mix",
+        "name": "TaLP"
+      },
+      {
+        "role": "mastering",
+        "name": "TaLP"
+      }
+    ]
   },
   {
     "id": "scandal",
     "title": "SCANDAL",
     "artist": "WOLFIBEAT",
     "universes": [
-      "wolfibeat"
+      "wolfibeat",
+      "studio"
     ],
     "src": "/media/radio/scandal.mp3",
     "wolfBank": "instrumental",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
       }
     ]
   },
@@ -204,17 +350,22 @@
     "title": "AFIDA",
     "artist": "SeaKlone · prod. Double Diamond",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/afida.mp3",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ]
   },
@@ -223,17 +374,22 @@
     "title": "ALÉAS",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/aleas.mp3",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ]
   },
@@ -242,17 +398,22 @@
     "title": "D00R",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/d00r.mp3",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ]
   },
@@ -261,17 +422,22 @@
     "title": "Essencia",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/essencia.mp3",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ]
   },
@@ -280,17 +446,22 @@
     "title": "GTM",
     "artist": "SeaKlone · prod. ZEY",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/gtm.mp3",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ]
   },
@@ -299,17 +470,22 @@
     "title": "Jeu Lassant",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/jeu-lassant.mp3",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ]
   },
@@ -318,17 +494,22 @@
     "title": "L0G1QU3",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/l0g1qu3.mp3",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ]
   },
@@ -337,17 +518,22 @@
     "title": "MIST4K3",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/mist4k3.mp3",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ]
   },
@@ -356,17 +542,22 @@
     "title": "MY TRUTH",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/my-truth.mp3",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ]
   },
@@ -375,17 +566,22 @@
     "title": "Polies Moi",
     "artist": "SeaKlone · Hippy Jack",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/polies-moi.mp3",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ]
   },
@@ -394,17 +590,22 @@
     "title": "REALIDAD",
     "artist": "SeaKlone · prod. IVEERN",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/realidad.mp3",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ]
   },
@@ -413,17 +614,22 @@
     "title": "Sabes",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/sabes.mp3",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ]
   },
@@ -432,17 +638,22 @@
     "title": "V1B3",
     "artist": "SeaKlone · prod. Prymus",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/v1b3.mp3",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ]
   },
@@ -451,17 +662,22 @@
     "title": "DMB",
     "artist": "SeaKlone · prod. 777mia",
     "universes": [
-      "seaklone"
+      "seaklone",
+      "studio"
     ],
     "src": "/media/radio/dmb.mp3",
     "credits": [
       {
         "role": "mix",
-        "name": "TALP"
+        "name": "TaLP"
       },
       {
         "role": "mastering",
-        "name": "TALP"
+        "name": "TaLP"
+      },
+      {
+        "role": "recording",
+        "name": "TaLP"
       }
     ]
   }
