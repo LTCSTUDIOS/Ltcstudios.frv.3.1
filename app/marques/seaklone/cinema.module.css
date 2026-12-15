@@ -8,3 +8,10 @@
 .actions{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;padding-top:1rem}.actions a:not([class]){text-decoration:underline;text-underline-offset:.3em}
 .players{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem;margin:2rem 0}
 @media(max-width:600px){.identity h1{font-size:clamp(3.2rem,15vw,5rem)}.cinema :global(.official-clip__screen){aspect-ratio:4/3}.actions{align-items:flex-start}}
+@media(min-width:1050px){
+ .cinema{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.35fr);gap:clamp(1rem,3vw,3rem);align-items:center;padding-block:clamp(2rem,4vw,4rem)}
+ .identity h1{font-size:clamp(4rem,7.3vw,7.8rem)}
+ .cinema :global(.official-clip){margin:0;min-width:0;width:100%;padding-block:0!important}
+ .cinema :global(.official-clip h2){font-size:clamp(2rem,3.8vw,4rem);margin:.4rem 0 1rem}
+ .actions{grid-column:1/-1;padding:0}
+}

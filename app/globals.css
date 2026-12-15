@@ -2930,3 +2930,18 @@ body:has(.site-header[data-universe="studio"]) main > .studio-console { padding:
 @media(max-width:480px){.sky-frame-nav a,.sea-index a,.wolf-index a,.console-body h1{overflow-wrap:anywhere}}
 
 
+@media(min-width:1000px){
+ .pocket-radio .pocket-device{padding:.9rem 1rem}
+ .pocket-radio .pocket-screen{min-height:0;padding:.65rem}
+ .pocket-device .pocket-screen__track{min-height:4.2rem;margin:.5rem 0}
+ .pocket-radio .pocket-wheel{width:clamp(150px,21vh,210px);margin:.9rem auto .3rem}
+ .pocket-device .pocket-frequency{display:flex;align-items:center;gap:1rem;margin:.3rem 0}
+ .pocket-device .pocket-frequency select{min-width:0;flex:1}
+ .pocket-device .track-credits{margin:.5rem 0 0;padding:.5rem}
+ .pocket-device .pocket-speaker{margin:.5rem auto .25rem}
+ .pocket-device .pocket-hardware{padding-block:.15rem .4rem}
+ .pocket-device .pocket-device__badge{margin-bottom:.5rem}
+}
+@media(min-width:1000px) and (min-height:850px){.pocket-radio .pocket-device:not(:has(details[open])){position:sticky;top:6.5rem}}
+
+.film-select{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}.film-select button{cursor:pointer;min-height:44px;background:#0c192b;border:1px solid #6d849e;color:#e3effe;font-size:.85rem;padding:.65rem .85rem;text-align:left}.film-select button[aria-pressed=true]{background:#c9dcf5;color:#0a1422}.film-select button:focus-visible{outline:3px solid #ffe46d;outline-offset:3px}
