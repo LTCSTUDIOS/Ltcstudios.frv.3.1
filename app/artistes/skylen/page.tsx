@@ -1,6 +1,6 @@
 import Link from "next/link";
 import OfficialMusic from "../../components/OfficialMusic";
-import {singles} from "../../data/skylen";
+import {singles,skylenAlternatives} from "../../data/skylen";
 import SkylenGallery from "../../components/SkylenGallery";
 import {getSkyPresentation} from "../../data/skylen-media.server";
 import SkylenVideo from "../../components/SkylenVideo";
@@ -17,7 +17,7 @@ export default function Skylen() {
       <p>Retrouvez les chaînes musique, réseaux et booking sur la télécommande.</p></div>
       <aside><h2>En résidence</h2><p>Deux artistes, un studio mobile et un lieu pour écrire et enregistrer ensemble.</p><Link href="/residences">Lire le carnet de résidence →</Link></aside>
     </section>
-    <section className="content-section content-section--ink" id="discographie"><p className="eyebrow">SKYLEN. / MUSIC</p><h2>Discographie.</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,290px),1fr))",gap:"1rem"}}>{singles.map(([title,id])=><OfficialMusic key={id} title={title} artist="SKYLEN." provider="spotify" url={"https://open.spotify.com/album/"+id} alternatives={id==="2q8qWMEEHGYTxLoUm1fgrf"?[{provider:"amazon",url:"https://music.amazon.es/albums/B0GZKVW3JP"}]:id==="2o9ahkElJIG9Pgo4k2xYx4"?[{provider:"amazon",url:"https://music.amazon.es/albums/B0GSRZ4SDS"}]:id==="7H8qzqWF6f24p0emV0G1t2"?[{provider:"apple",url:"https://music.apple.com/us/song/1767243132"}]:[]}/>)}</div></section>
+    <section className="content-section content-section--ink" id="discographie"><p className="eyebrow">SKYLEN. / MUSIC</p><h2>Discographie.</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,290px),1fr))",gap:"1rem"}}>{singles.map(([title,id])=><OfficialMusic key={id} title={title} artist="SKYLEN." provider="spotify" url={"https://open.spotify.com/album/"+id} alternatives={skylenAlternatives(id)}/>)}</div></section>
     <SkylenGallery />
   </>;
 }
