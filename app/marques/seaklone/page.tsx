@@ -27,7 +27,35 @@ export default function SeaKlonePage() {
 
   // Official album destinations, not track URLs with the track query stripped.
   const albumUrls = ["https://music.apple.com/us/album/vide-feat-prod-prymus-ep/6780505570","https://music.apple.com/us/album/faux-d%C3%A9part-ep/1893363039","https://music.apple.com/us/album/r%C3%A9sidents-feat-prod-by-ojeez-ii-ep/1880414360"];
-  const records = ["VIDE","FAUX DÉPART","RÉSIDENTS"].map((title,i)=>({
+  // Release links from each official Dibsteur SmartLink (checked 2026-12-15).
+  // External services use direct links; the Apple and Spotify embeds remain opt-in.
+  const platformDestinations = {
+    "VIDE": [
+      {provider:"spotify",url:"https://open.spotify.com/album/57iaJXHFXBzGLpltpy7f8a"},
+      {provider:"deezer",url:"https://www.deezer.com/album/1006178321"},
+      {provider:"amazon",url:"https://music.amazon.com/albums/B0H5CSTNCM"},
+      {provider:"youtubeMusic",url:"https://music.youtube.com/playlist?list=OLAK5uy_lH_spxB7EUe0P8j305bHM9QoKLy1hgvCg"},
+      {provider:"tidal",url:"https://tidal.com/album/533637556/u"},
+      {provider:"soundcloud",url:"https://on.soundcloud.com/zlVQWlJqz9dMA7EBs1"}
+    ],
+    "FAUX DÉPART": [
+      {provider:"spotify",url:"https://open.spotify.com/album/73Q1jKDyOACiAYs1RleFPT"},
+      {provider:"deezer",url:"https://www.deezer.com/album/961407441"},
+      {provider:"amazon",url:"https://music.amazon.fr/albums/B0GX78XCLX"},
+      {provider:"youtubeMusic",url:"https://music.youtube.com/playlist?list=OLAK5uy_kHGKzp30J70nApmY5lwAuU99QL45P2bN4"},
+      {provider:"tidal",url:"https://tidal.com/album/515875388/u"},
+      {provider:"soundcloud",url:"https://linktw.in/ArjiCZ"}
+    ],
+    "RÉSIDENTS": [
+      {provider:"spotify",url:"https://open.spotify.com/album/776vxYKF71Je7ecBkpV6dW"},
+      {provider:"deezer",url:"https://www.deezer.com/album/928114681"},
+      {provider:"amazon",url:"https://music.amazon.fr/albums/B0GQCW6BXP"},
+      {provider:"youtubeMusic",url:"https://music.youtube.com/playlist?list=OLAK5uy_mMxMl2M6OIKSk_L3bGw7-K2oTlQafY5gw"},
+      {provider:"tidal",url:"https://tidal.com/album/502588038/u"},
+      {provider:"soundcloud",url:"https://on.soundcloud.com/Ax4IDEzTFaKToeTifW"}
+    ]
+  } as const;
+  const records = (["VIDE","FAUX DÉPART","RÉSIDENTS"] as const).map((title,i)=>({
     title,appleUrl:albumUrls[i],cover:"/media/seaklone/"+["vide-cover.webp","faux-depart.jpg","residents.jpg"][i],
     tracks:tracks.filter(t=>t.ep&&t.release===title).map(t=>t.title)
   }));
@@ -60,7 +88,7 @@ export default function SeaKlonePage() {
         <div className={styles.players}>{records.map(({title:release,cover,appleUrl},i) => {
           const track = tracks.find(t => t.ep && t.release === release);
           const smartlink=seakloneProjects.find(p=>p.title===release)?.links.find(l=>l.label==="Écouter le projet")?.href;
-          return track ? <div key={release} id={"album-"+i}><OfficialMusic title={release} artist="SeaKlone" cover={cover} provider="apple" url={appleUrl} alternatives={smartlink?[{provider:"platforms",url:smartlink}]:[]} /></div> : null;
+          return track ? <div key={release} id={"album-"+i}><OfficialMusic title={release} artist="SeaKlone" cover={cover} provider="apple" url={appleUrl} alternatives={[...platformDestinations[release],...(smartlink?[{provider:"platforms" as const,url:smartlink}]:[])]} /></div> : null;
         })}</div>
         <a
           className="button button--paper"
