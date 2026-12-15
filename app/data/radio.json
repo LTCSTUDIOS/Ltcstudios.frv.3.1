@@ -19,15 +19,15 @@
       },
       {
         "role": "recording",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ],
     "releaseStatus": "unreleased"
@@ -53,11 +53,15 @@
       },
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
+      },
+      {
+        "role": "recording",
+        "name": "TaLp"
       }
     ],
     "organization": "LTC Studios",
@@ -75,11 +79,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -106,11 +110,11 @@
       },
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ],
     "organization": "LTC Studios"
@@ -136,11 +140,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -156,11 +160,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -214,11 +218,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -233,11 +237,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -252,11 +256,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -271,11 +275,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -290,11 +294,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -309,11 +313,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -328,11 +332,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -347,11 +351,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -366,11 +370,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -385,11 +389,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -404,11 +408,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -423,11 +427,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -442,11 +446,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -461,11 +465,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   },
@@ -480,11 +484,11 @@
     "credits": [
       {
         "role": "mix",
-        "name": "TaLP"
+        "name": "TaLp"
       },
       {
         "role": "mastering",
-        "name": "TaLP"
+        "name": "TaLp"
       }
     ]
   }
