@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import YouTubeActions from "./YouTubeActions";
 import {useEffect,useRef,useState} from "react";
 import type {SkyDVD} from "../data/media";
 
@@ -18,11 +19,11 @@ export default function SkyScreen({disc,intro=false}:{disc:SkyDVD;intro?:boolean
     {disc.captions&&<track kind="captions" src={disc.captions} srcLang="fr" label="Français"/>}
   </video>{intro&&<button type="button" className="sky-sound" aria-pressed={audible} onClick={()=>{const v=video.current;if(!v)return;v.muted=audible;if(!audible){if(!v.volume)v.volume=1;window.dispatchEvent(new Event("ltc:video"));void v.play().catch(()=>{v.muted=true})}}}>{audible?"Couper le son":"Activer le son"}</button>}</div>;
   return <div className="sky-screen">
-    {playing?<iframe title={disc.title} src={"https://www.youtube.com/embed/"+disc.videoId+"?playsinline=1&autoplay=1"} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>:
+    {playing?<iframe title={disc.title} src={"https://www.youtube.com/embed/"+disc.videoId+"?playsinline=1&rel=0&autoplay=1"} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>:
     <button className="sky-launch" type="button" onClick={()=>{window.dispatchEvent(new Event("ltc:video"));setPlaying(true)}}>
       <Image src="/media/skylen/logo.png" width={320} height={150} alt="SKYLEN."/>
       <span>▶ {disc.title}</span>
     </button>}
-    <a target="_blank" rel="noopener noreferrer" onClick={()=>{setPlaying(false);window.dispatchEvent(new Event("ltc:video"))}} href={"https://www.youtube.com/watch?v="+disc.videoId}>Ouvrir sur YouTube ↗</a>
+    <YouTubeActions videoId={disc.videoId} title={disc.title} onOpen={()=>{setPlaying(false);window.dispatchEvent(new Event("ltc:video"))}}/>
   </div>;
 }
