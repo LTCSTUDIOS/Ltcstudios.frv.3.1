@@ -3,7 +3,24 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { getIronSession } from "iron-session";
 
+export type StudioSession = {
+  id: string;
+  startsAt: string;
+  title: string;
+  place: string;
+  status: "requested" | "confirmed";
+};
+
+function isStudioSession(value: unknown): value is StudioSession {
+  if (!value || typeof value !== "object") return false;
+  const s = value as Record<string, unknown>;
+  return ["id","title","place"].every(k => typeof s[k] === "string" && String(s[k]).trim().length>0 && String(s[k]).length<=200)
+    && typeof s.startsAt === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/.test(s.startsAt) && Number.isFinite(Date.parse(s.startsAt))
+    && (s.status === "requested" || s.status === "confirmed");
+}
+
 export type Member = {
+  sessions?: StudioSession[];
   dashboard?: "tom" | "sky";
   updates?: Record<string,string>;
   id: string;
@@ -18,7 +35,8 @@ export type Member = {
 function isMember(value: unknown): value is Member {
   if (!value || typeof value !== "object") return false;
   const m = value as Record<string, unknown>;
-  return (m.dashboard===undefined || (m.dashboard==="tom" && m.role==="Professionnel") || (m.dashboard==="sky" && m.role==="Artiste")) &&
+  return (m.sessions===undefined || (Array.isArray(m.sessions) && m.sessions.every(isStudioSession) && new Set(m.sessions.map(s=>s.id)).size===m.sessions.length)) &&
+    (m.dashboard===undefined || (m.dashboard==="tom" && m.role==="Professionnel") || (m.dashboard==="sky" && m.role==="Artiste")) &&
     (m.updates===undefined || (m.updates!==null && typeof m.updates==="object" && !Array.isArray(m.updates) && Object.values(m.updates).every(v=>typeof v==="string"))) &&
     typeof m.role==="string" && ["id", "name", "project", "note"].every(k => typeof m[k] === "string" && m[k]) &&
     ["Client", "Artiste", "Professionnel"].includes(String(m.role)) &&
