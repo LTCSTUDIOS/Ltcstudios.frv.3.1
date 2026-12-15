@@ -17,6 +17,7 @@ export const primaryNavigation = [
   { label: "Merch", href: "/merch" },
   { label: "Radio", href: "/radio" },
   { label: "Club", href: "/club" },
+  { label: "Academy", href: "/academy" },
   { label: "Résidences", href: "/residences" },
   { label: "Mon espace", href: "/espace" },
   { label: "Contact", href: "/contact" },
@@ -83,9 +84,9 @@ export const universeThemes = [
   { path: "/artistes/skylen", slug: "skylen", key: "skylen", name: "SKYLEN.",
     navigation: [{label:"CH01 · TV",href:"/artistes/skylen"},{label:"CH02 · Musique",href:"/artistes/skylen/sorties"},{label:"CH03 · Scène",href:"/artistes/skylen/booking#scene"},{label:"CH04 · Bio",href:"/artistes/skylen#bio"},{label:"CH05 · Photos",href:"/artistes/skylen#photos"},{label:"CH06 · DVD",href:"/artistes/skylen/dvd"},{label:"Merch",href:"/merch#skylen"}] },
   { path: "/beatmakers/wolfibeat", slug: "wolfibeat", key: "wolfibeat", name: "WOLFIBEAT",
-    navigation: [{label:"Univers",href:"/beatmakers/wolfibeat"},{label:"Beat Store",href:"/beatmakers/wolfibeat/store"},{label:"Contact",href:"/beatmakers/wolfibeat#artist-contact"},{label:"Sur mesure",href:"/beatmakers/wolfibeat#brief"},{label:"Drum kits & PDF",href:"/beatmakers/wolfibeat#digital"},{label:"Merch",href:"/merch#wolfibeat"}] },
+    navigation: [{label:"Univers",href:"/beatmakers/wolfibeat"},{label:"Beat Store",href:"/beatmakers/wolfibeat/store"},{label:"Contact",href:"/beatmakers/wolfibeat#artist-contact"},{label:"Sur mesure",href:"/beatmakers/wolfibeat#brief"},{label:"Academy",href:"/beatmakers/wolfibeat/academy"},{label:"Drum kits & PDF",href:"/beatmakers/wolfibeat#digital"},{label:"Merch",href:"/merch#wolfibeat"}] },
   { path: "/ingenieurs-son/tom-a-la-prod", slug: "tom-a-la-prod", key: "studio", name: "TOMALAPROD",
-    navigation: [{label:"Studio",href:"/ingenieurs-son/tom-a-la-prod"},{label:"Réalisations",href:"/ingenieurs-son/tom-a-la-prod/videos"},{label:"Réserver",href:"/ingenieurs-son/tom-a-la-prod/reserver"},{label:"Session mobile",href:"/ingenieurs-son/tom-a-la-prod#session-mobile"},{label:"Mix & master",href:"/ingenieurs-son/tom-a-la-prod/reserver#mixage"},{label:"Résidences",href:"/ingenieurs-son/tom-a-la-prod/residences"},{label:"Mon espace",href:"/espace#sessions"},{label:"Contact",href:"/ingenieurs-son/tom-a-la-prod#brief"}] },
+    navigation: [{label:"Studio",href:"/ingenieurs-son/tom-a-la-prod"},{label:"Réalisations",href:"/ingenieurs-son/tom-a-la-prod/videos"},{label:"Réserver",href:"/ingenieurs-son/tom-a-la-prod/reserver"},{label:"Session mobile",href:"/ingenieurs-son/tom-a-la-prod#session-mobile"},{label:"Mix & master",href:"/ingenieurs-son/tom-a-la-prod/reserver#mixage"},{label:"Résidences",href:"/ingenieurs-son/tom-a-la-prod/residences"},{label:"Academy",href:"/ingenieurs-son/tom-a-la-prod/academy"},{label:"Mon espace",href:"/espace#sessions"},{label:"Contact",href:"/ingenieurs-son/tom-a-la-prod#brief"}] },
   {path:"/artistes/rdlo",slug:"rdlo",key:"rdlo",name:"RDLO",navigation:[{label:"Univers",href:"/artistes/rdlo"},{label:"Clips",href:"/artistes/rdlo/videos"},{label:"Contact",href:"/artistes/rdlo#contact"}]},
 ] as const;
 

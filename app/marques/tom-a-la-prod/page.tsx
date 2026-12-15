@@ -122,7 +122,7 @@ export default function TomALaProdPage() {
         </div>
       </section>
 
-      <section className="content-section" aria-labelledby="talp-learning"><p className="eyebrow">TaLP / KNOWLEDGE LAB</p><h2 id="talp-learning">Transmettre ce qui fonctionne.</h2><p>Des ressources originales pensées pour les artistes, producteurs et ingénieurs du son : préparation de session, raccourcis, méthodes d’édition et bases du mixage. Des guides PDF sont en préparation. Les futurs ateliers d’écriture et de réalisation seront proposés après validation de leur format.</p><Link className="text-link" href="/academy">Explorer LTC Academy →</Link></section>
+      <section className="content-section" aria-labelledby="talp-learning"><p className="eyebrow">TaLP / KNOWLEDGE LAB</p><h2 id="talp-learning">Transmettre ce qui fonctionne.</h2><p>Des ressources originales pensées pour les artistes, producteurs et ingénieurs du son : préparation de session, raccourcis, méthodes d’édition et bases du mixage. Des guides PDF sont en préparation. Les futurs ateliers d’écriture et de réalisation seront proposés après validation de leur format.</p><Link className="text-link" href="/ingenieurs-son/tom-a-la-prod/academy">Explorer TaLP Academy →</Link></section>
       <section className="content-section" aria-labelledby="studio-portal-title">
         <p className="eyebrow">Votre parcours studio</p>
         <h2 id="studio-portal-title">Préparer votre session</h2>
