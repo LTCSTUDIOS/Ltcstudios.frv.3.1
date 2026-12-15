@@ -1,12 +1,9 @@
 "use client";
 import {useEffect,useState} from "react";
 import Image from "next/image";
-type Provider="apple"|"spotify"|"deezer"|"amazon"|"youtubeMusic"|"tidal"|"soundcloud"|"platforms";
+import {musicProviders as names, useMusicPreference, setMusicPreference, type MusicProvider as Provider} from "./MusicPreferences";
 type Source={provider:Provider;url:string};
 type Props={title:string;provider:"apple"|"spotify";url:string;artist?:string;cover?:string;alternatives?:Source[]};
-const names:Record<Provider,string>={apple:"Apple Music",spotify:"Spotify",deezer:"Deezer",amazon:"Amazon Music",youtubeMusic:"YouTube Music",tidal:"TIDAL",soundcloud:"SoundCloud",platforms:"Toutes les plateformes"};
-const preferenceKey="ltc:music-preference:v1";
-const preferenceEvent="ltc:music-preference";
 function getEmbed(source:Source){
  if(source.provider==="apple")return source.url.replace("https://music.apple.com/","https://embed.music.apple.com/");
  if(source.provider==="spotify")return "https://open.spotify.com/embed"+new URL(source.url).pathname;
@@ -15,15 +12,10 @@ function getEmbed(source:Source){
 export default function OfficialMusic({title,provider,url,artist,cover,alternatives=[]}:Props){
  const [active,setActive]=useState(false);
  const [blocked,setBlocked]=useState(false);
- const [preferred,setPreferred]=useState<Provider|null>(null);
+ const preferred=useMusicPreference();
  const sources:Source[]=[{provider,url},...alternatives.filter(s=>s.provider!==provider)];
  const selected=sources.find(s=>s.provider===preferred)??sources[0];
  const embed=getEmbed(selected);
- useEffect(()=>{
-  const read=()=>{try{const p=localStorage.getItem(preferenceKey);setPreferred(p&&Object.hasOwn(names,p)?p as Provider:null)}catch{}};
-  read();window.addEventListener(preferenceEvent,read);window.addEventListener("storage",read);
-  return()=>{window.removeEventListener(preferenceEvent,read);window.removeEventListener("storage",read)};
- },[]);
  useEffect(()=>{
   const close=()=>setActive(false);
   const onMusic=(e:Event)=>{if((e as CustomEvent<string>).detail!==selected.url)close()};
@@ -33,7 +25,7 @@ export default function OfficialMusic({title,provider,url,artist,cover,alternati
  },[selected.url,embed]);
  useEffect(()=>{setActive(false);setBlocked(false)},[selected.url]);
  const stopOther=()=>{window.dispatchEvent(new Event("ltc:video"));window.dispatchEvent(new CustomEvent("ltc:official-music",{detail:selected.url}))};
- const choose=(p:Provider)=>{setPreferred(p);try{localStorage.setItem(preferenceKey,p)}catch{}window.dispatchEvent(new Event(preferenceEvent))};
+ const choose=(p:Provider)=>setMusicPreference(p);
  return <article style={{padding:".8rem",border:"1px solid #8295ae66",borderRadius:8,minWidth:0}}>
   <div style={{display:"grid",gridTemplateColumns:"minmax(58px,96px) minmax(0,1fr)",gap:".85rem",alignItems:"center"}}>
    <div style={{aspectRatio:"1",overflow:"hidden",border:"1px solid #8295ae66",display:"grid",placeItems:"center",background:"#10151d",color:"#d5dce7",textAlign:"center"}}>

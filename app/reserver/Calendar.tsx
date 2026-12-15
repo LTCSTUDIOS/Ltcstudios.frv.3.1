@@ -39,12 +39,12 @@ export default function Calendar({today,now}: {today:string;now:number}) {
     const fields=new FormData(event.currentTarget);
     const proposed=String(fields.get("proposedPlace")??"").trim();
     const place=locations[location]+(proposed?" · "+proposed:"");
-    if(location==="other"&&!proposed){setError("Indiquez la ville et le lieu proposé.");return;}
+    if((location==="other"||location==="home")&&!proposed){setError("Indiquez au minimum votre ville et votre pays.");return;}
     const reference="REC-"+crypto.randomUUID().slice(0,8).toUpperCase();
     const title="["+reference+"] Demande studio · " + fields.get("artist") + " · " + fields.get("service");
     const body=[title,display.format(start)+" → "+display.format(end)+" (heure de Paris)",
       hours+" h · "+price,
-      place+" · sur confirmation de Tom",location!=="hq"?"Déplacement sous réserve de faisabilité, regroupement des sessions et devis accepté.":"", "Réponse : "+fields.get("email"), String(fields.get("note") || "")].filter(Boolean).join("\n");
+      place+" · sur confirmation de Tom",location!=="hq"?"Déplacement sur devis selon la destination, la durée, la logistique et les disponibilités. Horaires de référence : Paris ; heure locale à convenir avec Tom.":"", "Réponse : "+fields.get("email"), String(fields.get("note") || "")].filter(Boolean).join("\n");
     const gmail="https://mail.google.com/mail/?"+new URLSearchParams({view:"cm",fs:"1",to:site.email,su:title,body});
     const calendar=new URLSearchParams({action:"TEMPLATE",text:title,dates:googleStamp(start)+"/"+googleStamp(end),ctz:studioZone,
       add:site.email,location:place,details:body});
@@ -67,7 +67,7 @@ export default function Calendar({today,now}: {today:string;now:number}) {
           {Object.entries(locations).map(([id,label])=><option key={id} value={id}>{label}{id==="hq"?"":" · sur devis"}</option>)}
         </select></label>
         {today<=residency.last&&<p>Du 14 au 18 décembre 2026 inclus, sessions à Madrid sur devis. Reprise au QG le 19 décembre.</p>}
-        {location!=="hq"&&<><p>Studio mobile : 4 h minimum hors résidence confirmée. Déplacement étudié selon le nombre de sessions regroupées, les frais et les disponibilités. Aucun déplacement garanti.</p><label>{location==="other"?"Ville et lieu proposé":"Lieu proposé (studio, résidence, domicile…)"}<input name="proposedPlace" required={location==="other"} maxLength={180}/></label></>}
+        {location!=="hq"&&<><p>Studio mobile en France et à l’international : domicile, studio, résidence ou lieu de votre choix. 4 h minimum hors résidence confirmée. Devis personnalisé selon la distance, le transport, le matériel et les disponibilités.</p><label>{location==="other"||location==="home"?"Ville, pays et type de lieu":"Lieu proposé (studio, résidence, domicile…)" }<input name="proposedPlace" required={location==="other"||location==="home"} placeholder={location==="other"||location==="home"?"Ex. Sydney, Australie — domicile":"Ex. studio partenaire, quartier…"} maxLength={180}/></label><small>Pas besoin de communiquer votre adresse privée exacte à cette étape. Les horaires sont exprimés en heure de Paris ; l’heure locale sera confirmée avec Tom.</small></>}
       </>
       <div className={s.month}><button type="button" aria-label="Mois précédent" disabled={month<=today.slice(0,7)} onClick={()=>{setMonth(adjacentMonth(month,-1));setDay("");setTime("");clear()}}>←</button>
         <strong aria-live="polite">{monthName.format(new Date(month+"-01T12:00:00Z"))}</strong>
@@ -80,7 +80,7 @@ export default function Calendar({today,now}: {today:string;now:number}) {
             aria-label={dateLabel.format(new Date(iso+"T12:00:00Z"))} onClick={()=>{setDay(iso);setTime("");clear();}}>{i+1}</button>;
         })}
       </div>
-      <div className={s.pair}><label>Début · Paris / Madrid
+      <div className={s.pair}><label>Début · heure de Paris
         <select required disabled={!day} value={time} onChange={e=>setTime(e.target.value)}>
           <option value="">Choisir</option>
           {startTimes.map(t=>{

@@ -49,7 +49,18 @@ export const locations = {
   toulouse: "Toulouse",
   lille: "Lille",
   nice: "Nice",
-  other: "Autre ville / lieu proposé",
+  barcelona: "Barcelone · Espagne",
+  lisbon: "Lisbonne · Portugal",
+  porto: "Porto · Portugal",
+  brussels: "Bruxelles · Belgique",
+  geneva: "Genève · Suisse",
+  london: "Londres · Royaume-Uni",
+  berlin: "Berlin · Allemagne",
+  amsterdam: "Amsterdam · Pays-Bas",
+  rome: "Rome · Italie",
+  montreal: "Montréal · Canada",
+  home: "À domicile · chez vous",
+  other: "Autre destination · partout dans le monde",
 } as const;
 export type LocationId = keyof typeof locations;
 export const mobileMinimumHours = 4;

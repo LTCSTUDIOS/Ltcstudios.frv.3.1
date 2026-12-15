@@ -1,4 +1,5 @@
 import ClientRequest from "./ClientRequest";
+import MusicPreferences from "../components/MusicPreferences";
 import Dashboard from "./Dashboard";
 import Link from "next/link";
 import { available, currentMember, listeningLink } from "./access";
@@ -28,5 +29,5 @@ export default async function MemberSpace({searchParams}: {searchParams: Promise
       </form> : <p>Les invitations sont fermées sur cette version.</p>}
       <Link href="/contact">Contacter le studio →</Link>
     </>}</aside>
-  </section>{member && <Dashboard member={member}/>}</>;
+  </section><MusicPreferences/>{member && <Dashboard member={member}/>}</>;
 }
