@@ -117,21 +117,21 @@ export default function Home() {
 
       <section className="brands-section content-section">
         <SectionHeading
-          eyebrow="02 — Artistes & créatifs"
+          eyebrow="02 — Identités & créateurs"
           title="Une maison. Des univers singuliers."
           introduction="Découvrez les artistes et les créatifs, leurs identités, leurs œuvres et leurs savoir-faire. Chaque univers conserve sa personnalité."
         />
         <div className="brand-grid">
           {[brands[0], ...creativeUniverses].map((brand) => (
-            <article className="brand-card" key={brand.href} data-portal={brand.index}>
+            <Link className="brand-card identity-portal" key={brand.href} href={brand.href} data-portal={brand.index}>
               <div className="brand-card__meta">
                 <span>{brand.index}</span>
                 <span>{brand.role}</span>
               </div>
               <h3>{brand.name}</h3>
               <p>{brand.description}</p>
-              <TextLink href={brand.href}>{brand.cta}</TextLink>
-            </article>
+              <span className="text-link">{brand.cta} <span aria-hidden="true">→</span></span>
+            </Link>
           ))}
         </div>
       </section>
