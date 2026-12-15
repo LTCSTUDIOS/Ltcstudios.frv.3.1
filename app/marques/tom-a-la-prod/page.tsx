@@ -41,7 +41,7 @@ export default function TomALaProdPage() {
 
       <section className="studio-quick-actions content-section" aria-label="Réservations rapides"><Link href="/ingenieurs-son/tom-a-la-prod/reserver#calendrier"><small>01 / RECORD</small><strong>2 h de studio</strong><span>80 € · Demander un créneau →</span></Link><Link href="/ingenieurs-son/tom-a-la-prod/reserver#mixage"><small>02 / MIX</small><strong>Mixage à distance</strong><span>100 € · Voir le forfait →</span></Link><Link href="/ingenieurs-son/tom-a-la-prod/reserver#mastering"><small>03 / MASTER</small><strong>Mastering stéréo</strong><span>40 € · Demander un master →</span></Link></section>
       <section id="session-mobile" className="content-section studio-mobile-info">
-        <p className="eyebrow">MOBILE / RECORD</p><h2>Studio mobile.</h2><p>Enregistrement et production sur place, selon le lieu et les conditions techniques. Déplacement et matériel à convenir avant la session.</p>
+        <p className="eyebrow">MOBILE / RECORD</p><h2>Studio mobile.</h2><p>Votre studio, partout dans le monde. À domicile, en studio partenaire ou en résidence artistique : enregistrement et production sur place, selon les conditions techniques. Chaque déplacement fait l’objet d’un devis personnalisé et d’une confirmation préalable.</p>
         <Link className="button button--paper" href="#brief">Demander une session mobile</Link>
       </section>
       {rooms.studio.photos?.map(photo=><Image key={photo.src} {...photo} alt={photo.alt} width={1200} height={800} className="studio-photo"/>)}
