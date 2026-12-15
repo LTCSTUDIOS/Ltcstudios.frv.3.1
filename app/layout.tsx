@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/archivo";
 import "@fontsource-variable/bodoni-moda";
 import "./globals.css";
+import "./stage.css";
 import ScrollStart from "./components/ScrollStart";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";

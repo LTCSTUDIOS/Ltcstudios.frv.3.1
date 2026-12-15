@@ -1,0 +1,40 @@
+.stage.polar{background:#050d19!important;isolation:isolate}
+.polar::before{content:"";position:absolute;inset:0 -16px;background:linear-gradient(90deg,#0207114d,transparent 55%),linear-gradient(0deg,#020712 0%,transparent 34%),url(/media/seaklone/shelf.webp) center/cover;transform:translateX(var(--drift,0px));transition:transform .65s ease-out;z-index:-1}
+.polar h1,.polar p{text-shadow:0 2px 18px #000b}
+.polar .official-clip__screen{border:1px solid #c1e0ff88;outline:6px solid #010407;box-shadow:0 15px 70px #000b,0 30px 60px #7bbcff36!important}
+.polar .official-clip .film-select button{border-radius:3px;box-shadow:inset 4px 0 #0005,inset 6px 0 #fff2,0 4px #010613;transition:transform .24s;flex:1 1 11rem;background:linear-gradient(125deg,#2c415b,#070f18)}
+.polar .film-select button[aria-pressed=true]{background:linear-gradient(120deg,#fff,#a2b9cb)}
+.film-spine{display:block;font:10px/1.6 monospace;letter-spacing:.18em}
+.archive{margin-top:clamp(3rem,9vw,10rem)}
+.sleeves{display:flex;align-items:flex-end;gap:4%;perspective:800px}
+.sleeves button{color:inherit;background:none;border:0;padding:0;width:28%;min-width:0;cursor:pointer;text-align:left;font:600 clamp(.61rem,1vw,.78rem)/1.4 monospace;text-shadow:0 1px 5px #000;overflow-wrap:anywhere}
+.case-face{position:relative;display:grid;align-items:end;aspect-ratio:1;margin:0 0 .85rem;transform:rotateY(-27deg) rotateX(5deg);transform-origin:left center;box-shadow:5px 1px 0 #60707e,7px 1px 0 #0c151d,6px 12px 20px #000a;transition:transform .38s;outline:1px solid #cee2f5a1;background:repeating-radial-gradient(circle at 75% 30%,#222c52 1%,#07142e 3%,#be3474 6%);color:white}
+.case-face img,.case-face::after{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.case-face::after{content:"";background:linear-gradient(110deg,#fff3,transparent 22% 45%,#fff2 46%,transparent 70%);box-shadow:inset 6px 0 #000a,inset 8px 0 #fff4}
+.case-face i{position:absolute;right:4%;bottom:4%;background:#000c;padding:3px;font:10px monospace}
+.sleeves button:is(:hover,:focus-visible,[aria-pressed=true]) .case-face,.polar .film-select button:hover{transform:translateY(-8px) rotateY(0) scale(1.05)}
+.archive dialog{background:#091322;color:#edf6ff;border:1px solid #7493ac;width:min(92vw,470px);padding:0;margin:auto;max-height:88dvh}
+.archive dialog::backdrop{background:#010610d9}
+.archive dialog>div{padding:1.2rem}
+.archive dialog form{text-align:right}
+.archive dialog h2{font-size:2rem;margin:.5rem 0}
+.archive dialog nav{display:flex;justify-content:space-between;align-items:center}
+.archive dialog button{min-width:44px;min-height:44px;border:1px solid #829db9;background:#15273d;color:white;cursor:pointer}
+.archive dialog ol{padding-left:1.6rem;font-size:.88rem;line-height:1.6}
+.unpack{position:relative;width:55%;margin:1rem 12%;isolation:isolate}
+.unpack .case-face{transform:none}
+.unpack>span:last-child{display:none}
+.unpack:before{content:"";position:absolute;inset:2%;background:radial-gradient(circle,#111 8%,#cad6de 9% 12%,transparent 13%),repeating-conic-gradient(#93afbb,#deefff,#52637b,#99b5cf,#cfb3af,#93afbb 50%);border-radius:100%;transform:translateX(48%);z-index:-1}
+[id^=album-]{scroll-margin-top:8rem}
+[id^=album-]:target{outline:2px solid #9bddff}
+@media(max-width:1049px){.polar:before{background-size:cover,cover,auto 620px;background-position:top,top,center top;background-repeat:no-repeat}.polar .archive{max-width:400px;margin:6rem 0 1.6rem}.polar h1+p+p{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ .unpack,.stage{animation:arrival .45s ease-out}
+ .unpack:before{animation:slide-disc .48s ease-out}
+ .splice:after,.tuning:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#8cbfff4a 0 2px,transparent 2px 7px);backdrop-filter:blur(4px);animation:splice .34s steps(5) forwards;z-index:3}
+ @keyframes arrival{from{opacity:.55;transform:perspective(1200px) translateZ(-18px)}}
+ @keyframes slide-disc{from{transform:translateX(0) rotate(-35deg)}}
+ @keyframes splice{0%{clip-path:inset(5% 0 65%)}40%{clip-path:inset(50% 0 20%);transform:translateX(-3%)}80%{clip-path:inset(70% 0 18%)}100%{opacity:0;visibility:hidden}}
+}
+@media(prefers-reduced-motion:reduce){.stage *,.stage:before,.case-face,.polar .film-select button{transition:none!important;animation:none!important}}
+

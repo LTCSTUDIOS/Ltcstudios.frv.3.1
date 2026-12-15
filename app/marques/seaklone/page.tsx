@@ -1,4 +1,5 @@
 import Link from "next/link";
+import {Stage,Archive} from "../../components/Stage";
 import OfficialClip from "../../components/OfficialClip";
 import styles from "./cinema.module.css";
 import OfficialMusic from "../../components/OfficialMusic";
@@ -25,13 +26,17 @@ export default function SeaKlonePage() {
     (project) => project.owner === "SeaKlone",
   );
 
+  const records = ["VIDE","FAUX DÉPART","RÉSIDENTS"].map((title,i)=>({
+    title,cover:"/media/seaklone/"+["vide-cover.webp","faux-depart.jpg","residents.jpg"][i],
+    tracks:tracks.filter(t=>t.ep&&t.release===title).map(t=>t.title)
+  }));
   const latest = seakloneProjects.find(project => project.isLatestRelease);
   const listen = latest?.links.find(link => link.label === "Écouter le projet");
 
   return (
     <>
-      <section className={styles.cinema}>
-        <div className={styles.identity}><p className="eyebrow">LTC STUDIOS / UNIVERS 01</p><h1>SeaKlone<span>.</span></h1><p className={styles.tagline}>Dire vrai, même quand la forme tremble.</p><p className={styles.intro}>Du rap français où le piano, les silences et la voix portent des textes sur le manque et les liens qui restent.</p></div>
+      <Stage className={styles.cinema+" polar"}>
+        <div className={styles.identity}><p className="eyebrow">CYCLONE ARCHIVE　/　01</p><h1>SeaKlone<span>.</span></h1><p className={styles.tagline}>Dire vrai, même quand la forme tremble.</p><p className={styles.intro}>Du rap français où le piano, les silences et la voix portent des textes sur le manque et les liens qui restent.</p><Archive items={records}/></div>
         <OfficialClip featured />
         <div className={styles.actions}>
         {listen && <a target="_blank" rel="noopener noreferrer" className="button button--paper" href={listen.href}>Écouter {latest?.title}</a>}
@@ -42,7 +47,7 @@ export default function SeaKlonePage() {
         <Link href="/artistes/seaklone/sorties">Toutes les sorties →</Link>
         <a href="#brief">Proposer une collaboration</a>
         </div>
-      </section>
+      </Stage>
 
       <nav className="sea-index" aria-label="Explorer SeaKlone"><Link href="#discographie"><small>01 / LES ŒUVRES</small>Discographie</Link><Link href="/artistes/seaklone/sorties"><small>02 / LE CATALOGUE</small>Toutes les sorties</Link><Link href="/artistes/seaklone/booking"><small>03 / LA SCÈNE</small>Concerts</Link></nav>
       <section id="discographie" className="projects-section content-section content-section--ink">
@@ -64,9 +69,9 @@ export default function SeaKlonePage() {
             </article>;
           })}
         </div>
-        <div className={styles.players}>{["VIDE", "FAUX DÉPART", "RÉSIDENTS"].map(release => {
+        <div className={styles.players}>{records.map(({title:release},i) => {
           const track = tracks.find(t => t.ep && t.release === release);
-          return track ? <OfficialMusic key={release} title={release} provider="apple" url={track.url.split("?")[0]} /> : null;
+          return track ? <div key={release} id={"album-"+i}><OfficialMusic title={release} provider="apple" url={track.url.split("?")[0]} /></div> : null;
         })}</div>
         <a
           className="button button--paper"
