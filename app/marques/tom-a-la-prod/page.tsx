@@ -27,8 +27,8 @@ export default function TomALaProdPage() {
         <div className="console-top"><span>03 / LTC AUDIO SYSTEM</span><span>STUDIO · MOBILE · REMOTE</span></div>
         <div className="console-body">
           <div><p className="console-kicker">[ SIGNAL / HUMAN ]</p><h1 id="studio-console-title">Tom à la<br/>Prod<span className="console-cursor">_</span></h1>
-          <p>Enregistrer l’intention. Organiser l’énergie. Préserver l’émotion.</p>
-          <Link className="button button--ink" href="/ingenieurs-son/tom-a-la-prod/reserver">Réserver une session →</Link></div>
+          <p>L’ingé son préféré de ton ingé son préféré.</p>
+          <p>REC / MIX / MASTER — Du premier souffle au master final.</p><Link className="button button--ink" href="/ingenieurs-son/tom-a-la-prod/reserver">Réserver une session →</Link></div>
           <ControlRoom/>
         </div>
         <nav className="console-routing" aria-label="Parcours studio">
@@ -42,10 +42,13 @@ export default function TomALaProdPage() {
       <section className="studio-quick-actions content-section" aria-label="Réservations rapides"><Link href="/ingenieurs-son/tom-a-la-prod/reserver#calendrier"><small>01 / RECORD</small><strong>2 h de studio</strong><span>80 € · Demander un créneau →</span></Link><Link href="/ingenieurs-son/tom-a-la-prod/reserver#mixage"><small>02 / MIX</small><strong>Mixage à distance</strong><span>100 € · Voir le forfait →</span></Link><Link href="/ingenieurs-son/tom-a-la-prod/reserver#mastering"><small>03 / MASTER</small><strong>Mastering stéréo</strong><span>40 € · Demander un master →</span></Link></section>
       <section id="session-mobile" className="content-section studio-mobile-info">
         <p className="eyebrow">MOBILE / RECORD</p><h2>Studio mobile.</h2><p>Votre studio, partout dans le monde. À domicile, en studio partenaire ou en résidence artistique : enregistrement et production sur place, selon les conditions techniques. Chaque déplacement fait l’objet d’un devis personnalisé et d’une confirmation préalable.</p>
+        <div className="brand-grid"><article className="brand-card"><p className="eyebrow">FIELD / COMPACT</p><h3>Studio nomade.</h3><p>Antelope Zen Go Synergy Core, microphones adaptés aux voix, monitoring et traitement en temps réel selon la configuration. Un espace de création transportable pour enregistrer sans interrompre l'inspiration.</p></article><article className="brand-card"><p className="eyebrow">RESIDENCY / EXTENDED</p><h3>Résidence longue durée.</h3><p>Pour les projets plus ambitieux, le parc mobile peut intégrer le RØDE NT2-A ou l'Antelope Edge Duo, selon les besoins et les conditions du lieu. Captation, direction, production et suivi du projet sur plusieurs jours ou semaines.</p></article></div>
         <Link className="button button--paper" href="#brief">Demander une session mobile</Link>
       </section>
       {rooms.studio.photos?.map(photo=><Image key={photo.src} {...photo} alt={photo.alt} width={1200} height={800} className="studio-photo"/>)}
+      <section className="content-section" aria-labelledby="hq-title"><p className="eyebrow">HQ / SIGNAL CHAIN</p><h2 id="hq-title">Un studio hybride. Pas une collection de gadgets.</h2><p>Le studio principal s'appuie sur une Antelope Discrete 8 Pro Synergy Core, une chaîne analogique modulaire au format 500 et des outils numériques de production, d'édition et de mixage. Le choix du micro et des traitements dépend de la voix, du morceau et de l'intention artistique.</p><p>Le parc comprend notamment le RØDE NT2-A, le Shure SM7B et l'Antelope Edge Duo. Ce dernier permet d'explorer plusieurs signatures de microphones et directivités grâce à la modélisation Antelope. Une extension du parc avec l'Edge Solo est à l'étude, sans achat confirmé.</p><a className="text-link" href="https://en.antelopeaudio.com/products/edge-duo/" target="_blank" rel="noopener noreferrer">Découvrir la technologie de modélisation ↗</a></section>
       <StudioEquipment />
+      <section className="content-section" aria-labelledby="method-talp"><p className="eyebrow">HUMAN / CRAFT</p><h2 id="method-talp">L'oreille avant la machine.</h2><p>Mon approche s'est enrichie au cours d'une immersion professionnelle auprès de Fanny Pisonero, chez Voltaire Record à Aubagne, en 2026. Préparation des sessions, sélection des prises, organisation des voix et cohérence du mix : la technique doit rester au service de l'artiste.</p><p>Je travaille autant sur la confiance et l'interprétation que sur la précision du signal. L'objectif : une session fluide, un son identifiable et des fichiers propres pour la suite du projet.</p><Link className="text-link" href="/ingenieurs-son/tom-a-la-prod/radio">Écouter les réalisations →</Link></section>
       <section className="brand-manifesto content-section">
         <div className="brand-manifesto__title">
           <p className="eyebrow">Univers 03</p>
@@ -53,9 +56,7 @@ export default function TomALaProdPage() {
         </div>
         <div className="brand-manifesto__body">
           <p>
-            Tom à la Prod regroupe l’activité de studio et d’ingénierie du son
-            portée par Tom Loup. L’accompagnement peut commencer à la prise de
-            voix, au stade de la maquette ou sur une session déjà organisée.
+            Je suis Tom Loup, ingénieur du son, producteur et rappeur. Avec TaLP, je mets ces expériences au service de ton morceau, de la première maquette à la version finale.
           </p>
           <p>
             Le travail cherche l’équilibre entre précision, caractère et
@@ -94,8 +95,7 @@ export default function TomALaProdPage() {
             <div>
               <h3>Réalisation artistique</h3>
               <p>
-                Choix de structure, arrangement, sélection des prises et
-                cohérence entre le fond et la forme.
+                La réalisation fait partie de l’accompagnement en session, selon le temps réservé et les besoins du morceau. Après les prises : édition, sélection, restructuration de l’instrumentale, répétitions, silences, transitions et déplacements de phrases, en collaboration avec l’artiste.
               </p>
             </div>
           </article>
@@ -122,6 +122,7 @@ export default function TomALaProdPage() {
         </div>
       </section>
 
+      <section className="content-section" aria-labelledby="talp-learning"><p className="eyebrow">TaLP / KNOWLEDGE LAB</p><h2 id="talp-learning">Transmettre ce qui fonctionne.</h2><p>Des ressources originales pensées pour les artistes, producteurs et ingénieurs du son : préparation de session, raccourcis, méthodes d’édition et bases du mixage. Des guides PDF sont en préparation. Les futurs ateliers d’écriture et de réalisation seront proposés après validation de leur format.</p><Link className="text-link" href="/academy">Explorer LTC Academy →</Link></section>
       <section className="content-section" aria-labelledby="studio-portal-title">
         <p className="eyebrow">Votre parcours studio</p>
         <h2 id="studio-portal-title">Préparer votre session</h2>

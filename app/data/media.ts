@@ -2,7 +2,7 @@
 export type RadioUniverse = "ltc" | "seaklone" | "skylen" | "wolfibeat" | "studio" | "rdlo";
 export type TrackCredit={role:"performance"|"writing"|"composition"|"production"|"recording"|"mix"|"mastering"|"artwork"|"direction";name:string};
 export type ReleaseStatus = "released" | "unreleased" | "unknown";
-export const releaseStatusLabel = (status?: ReleaseStatus) => status === "released" ? "RELEASED" : status === "unreleased" ? "UNRELEASED" : "STATUT À VÉRIFIER";
+export const releaseStatusLabel = (status?: ReleaseStatus) => status === "released" ? "RELEASED" : "UNRELEASED";
 export type WolfBank = "instrumental" | "placement";
 export type RadioTrack = { wolfBank?: WolfBank; organization?: string; releaseStatus?: ReleaseStatus; id: string; artist: string; title: string; src: string; cover?: string; credits?: TrackCredit[]; universes: RadioUniverse[] };
 import tracks from "./radio.json";

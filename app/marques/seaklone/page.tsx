@@ -57,7 +57,7 @@ export default function SeaKlonePage() {
   } as const;
   const records = (["VIDE","FAUX DÉPART","RÉSIDENTS"] as const).map((title,i)=>({
     title,appleUrl:albumUrls[i],cover:"/media/seaklone/"+["vide-cover.webp","faux-depart.jpg","residents.jpg"][i],
-    tracks:tracks.filter(t=>t.ep&&t.release===title).map(t=>t.title)
+    tracks:tracks.filter(t=>t.ep&&t.release===title).map(t=>t.release==="FAUX DÉPART"?t.title+" · prod. KYLO · REC / MIX / MASTER TaLP · LTC Studios":t.title)
   }));
   const latest = seakloneProjects.find(project => project.isLatestRelease);
   const listen = latest?.links.find(link => link.label === "Écouter le projet");
@@ -88,7 +88,7 @@ export default function SeaKlonePage() {
         <div className={styles.players}>{records.map(({title:release,cover,appleUrl},i) => {
           const track = tracks.find(t => t.ep && t.release === release);
           const smartlink=seakloneProjects.find(p=>p.title===release)?.links.find(l=>l.label==="Écouter le projet")?.href;
-          return track ? <div key={release} id={"album-"+i}><OfficialMusic title={release} artist="SeaKlone" cover={cover} provider="apple" url={appleUrl} alternatives={[...platformDestinations[release],...(smartlink?[{provider:"platforms" as const,url:smartlink}]:[])]} /></div> : null;
+          return track ? <div key={release} id={"album-"+i}><OfficialMusic title={release} artist="SeaKlone" cover={cover} provider="apple" url={appleUrl} alternatives={[...platformDestinations[release],...(smartlink?[{provider:"platforms" as const,url:smartlink}]:[])]} />{release==="FAUX DÉPART"&&<details><summary>Crédits des 5 titres</summary><p>Production : KYLO · REC / MIX / MASTER : TaLP · Label : LTC Studios</p><ol>{tracks.filter(t=>t.release===release).map(t=><li key={t.url}>{t.title} — KYLO · TaLP · LTC Studios</li>)}</ol></details>}{release==="RÉSIDENTS"&&<Link className="text-link" href="/merch#seaklone-residents-cd">CD numéroté · Lots de 15 →</Link>}</div> : null;
         })}</div>
         <a
           className="button button--paper"
