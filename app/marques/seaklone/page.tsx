@@ -25,8 +25,10 @@ export default function SeaKlonePage() {
     (project) => project.owner === "SeaKlone",
   );
 
+  // Official album destinations, not track URLs with the track query stripped.
+  const albumUrls = ["https://music.apple.com/us/album/vide-feat-prod-prymus-ep/6780505570","https://music.apple.com/us/album/faux-d%C3%A9part-ep/1893363039","https://music.apple.com/us/album/r%C3%A9sidents-feat-prod-by-ojeez-ii-ep/1880414360"];
   const records = ["VIDE","FAUX DÉPART","RÉSIDENTS"].map((title,i)=>({
-    title,cover:"/media/seaklone/"+["vide-cover.webp","faux-depart.jpg","residents.jpg"][i],
+    title,appleUrl:albumUrls[i],cover:"/media/seaklone/"+["vide-cover.webp","faux-depart.jpg","residents.jpg"][i],
     tracks:tracks.filter(t=>t.ep&&t.release===title).map(t=>t.title)
   }));
   const latest = seakloneProjects.find(project => project.isLatestRelease);
@@ -55,10 +57,10 @@ export default function SeaKlonePage() {
           eyebrow="Sélection 2026"
           title="Discographie."
         />
-        <div className={styles.players}>{records.map(({title:release,cover},i) => {
+        <div className={styles.players}>{records.map(({title:release,cover,appleUrl},i) => {
           const track = tracks.find(t => t.ep && t.release === release);
           const smartlink=seakloneProjects.find(p=>p.title===release)?.links.find(l=>l.label==="Écouter le projet")?.href;
-          return track ? <div key={release} id={"album-"+i}><OfficialMusic title={release} artist="SeaKlone" cover={cover} provider="apple" url={track.url.split("?")[0]} alternatives={smartlink?[{provider:"platforms",url:smartlink}]:[]} /></div> : null;
+          return track ? <div key={release} id={"album-"+i}><OfficialMusic title={release} artist="SeaKlone" cover={cover} provider="apple" url={appleUrl} alternatives={smartlink?[{provider:"platforms",url:smartlink}]:[]} /></div> : null;
         })}</div>
         <a
           className="button button--paper"
