@@ -3,6 +3,7 @@
 import {useState} from "react";
 import {usePocketDemo} from "../../components/usePocketDemo";
 import Link from "next/link";
+import {useLibrary} from "../../components/OfficialMusic";
 import s from "./current-demos.module.css";
 
 export type Demo = {id:string; title:string; version:string; credits:string; trackId:string};
@@ -10,13 +11,14 @@ const clock = (n:number) => Number.isFinite(n) ? `${Math.floor(n/60)}:${String(M
 
 export default function CurrentDemos({demos}:{demos:Demo[]}){
  const rows=demos.slice(0,5);
+ const [effects,saveEffects]=useLibrary("effects");
  const [selected,setSelected]=useState(0);
  const demo=rows[selected];
  const {playing,elapsed,duration,error,toggle,seek}=usePocketDemo("seaklone",demo?.trackId??"");
  if(!demo)return null;
  const number=String(selected+1).padStart(2,"0");
  return <section className={s.section} id="maquettes" aria-labelledby="sea-demos-title">
-  <header className={s.header}><div><p className={s.eyebrow}>CYCLONE / TRANSMISSIONS</p><h2 id="sea-demos-title">Maquettes du moment.</h2><p>Une sélection de versions de travail que j’ai envie de partager, en marge des sorties officielles.</p></div><Link className={s.badge} href="/artistes/seaklone/radio">RADIO LIVE ↗</Link></header>
+  <header className={s.header}><div><p className={s.eyebrow}>CYCLONE / TRANSMISSIONS</p><h2 id="sea-demos-title">Maquettes du moment.</h2><p>Une sélection de versions de travail que j’ai envie de partager, en marge des sorties officielles.</p></div><div className={s.modes}><Link className={s.badge} href="/artistes/seaklone/radio">RADIO LIVE ↗</Link><button type="button" className={s.motion} aria-pressed={effects!=="off"} onClick={()=>saveEffects(effects==="off"?"":"off")}>Ambiance animée</button></div></header>
   <div className={s.deck} id="toi" data-on-air={playing}>
    <div className={s.plate}><div className={s.slot} aria-hidden="true"></div><button className={s.discButton} type="button" onClick={toggle} aria-label={(playing?"Pause : ":"Charger le disque : ")+demo.title}><span className={s.disc}><i/><strong>{number}</strong></span></button><span className={s.plateLabel}>LTC / DISC SYSTEM</span></div>
    <div className={s.controls}>

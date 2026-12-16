@@ -31,3 +31,7 @@
  @keyframes shore-drift{to{transform:translateY(7%);opacity:.68}}
 }}
 @media(max-width:600px){.ridge>div{inset:12% -25% -4%}.ridge>div+div{inset:48% -15% -3%}}
+
+.depth{position:relative;isolation:isolate;overflow:hidden}
+.depth::before{content:"";position:absolute;inset:-30% -9%;z-index:-1;pointer-events:none;background:conic-gradient(from 133deg at 51% 1%,transparent 8deg,#4bb5c83b 24deg,transparent 40deg,#3b86ba35 62deg,transparent 83deg);opacity:.68}
+@media(prefers-reduced-motion:no-preference){html:not([data-ltc-still]) .depth::before{animation:deep-current 14s ease-in-out infinite alternate}@keyframes deep-current{from{transform:translateX(-11%) rotate(-7deg);opacity:.44}to{transform:translateX(9%) rotate(9deg);opacity:.9}}}
