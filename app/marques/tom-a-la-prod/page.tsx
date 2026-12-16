@@ -1,3 +1,4 @@
+import IdentityGallery from "../../components/IdentityGallery";
 import type { Metadata } from "next";
 import Image from "next/image";
 import {rooms} from "../../data/rooms";
@@ -153,6 +154,7 @@ export default function TomALaProdPage() {
         <Link className="button button--ink" href="/ingenieurs-son/tom-a-la-prod/espace-studio">Découvrir l’espace studio</Link>
       </section>
       <section id="mix" className="scope-panel content-section"><h2>Faire mixer un morceau</h2><p>Travail à distance possible. Présentez votre titre, le nombre de pistes et votre échéance.</p><Link href="/ingenieurs-son/tom-a-la-prod/reserver#mixage">Demander un mix à partir du forfait à 100 € →</Link></section>
+      <IdentityGallery universe="studio" />
       <ProjectBrief brand="studio" />
     </>
   );
