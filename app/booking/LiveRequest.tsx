@@ -1,18 +1,24 @@
 "use client";
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { site } from "../data/site";
 import s from "../components/brief.module.css";
 
-export default function LiveRequest({artist}: {artist:string}) {
+export default function LiveRequest({artist,duo=false}: {artist:string;duo?:boolean}) {
+  const [primary,setPrimary]=useState(artist);
+  const [guest,setGuest]=useState(duo);
+  const names=["SeaKlone","Skylen"];
+  const second=names.find(n=>n!==primary);
+  const roster=[primary,guest?second:""].filter(Boolean);
   const [draft,setDraft] = useState<{subject:string; body:string}>();
   function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const value = (key:string) => String(data.get(key) ?? "").trim();
     setDraft({
-      subject: [value("artist"), value("format"), value("place"), value("date")].filter(Boolean).join(" · "),
+      subject: [roster.join(" × "), value("format"), value("place"), value("date")].filter(Boolean).join(" · "),
       body: [
-        "Booking — " + value("artist"), value("format"),
+        "Artiste principal — " + value("artist"), guest?"Avec — "+second:"", value("format"),
         "Lieu / Venue: " + value("place"), "Date: " + (value("date") || "À discuter / To discuss"),
         value("details"), "Contact: " + value("contact"),
       ].filter(Boolean).join("\n\n"),
@@ -22,9 +28,15 @@ export default function LiveRequest({artist}: {artist:string}) {
     <div><p className="eyebrow">LTC Studios · Live booking</p><h2 id="live-title">Proposer une date.</h2>
       <p>Choisissez l’artiste et présentez votre événement. LTC transmet la proposition pour validation avec les artistes concernés.</p>
       <p lang="en">Select an artist and tell us about your event. The artists will confirm availability and terms after reviewing your proposal.</p>
+      <div aria-live="polite">
+      {roster.includes("SeaKlone")&&<p><Link href="/artistes/seaklone/sorties">SeaKlone · Références</Link><br/><a href="/press/SeaKlone-FR-EN.pdf" download>Dossier de presse SeaKlone · FR / EN ↓</a></p>}
+      {roster.includes("Skylen")&&<p><Link href="/artistes/skylen/sorties">SKYLEN. · Références</Link><br/>Dossier photo en attente de validation.</p>}
+      </div>
       <a className={s.email} href={"mailto:" + site.email}>{site.email}</a></div>
     <div><form className={s.form} onSubmit={prepare} onChange={()=>setDraft(undefined)}>
-      <label>Artiste / Artist<select name="artist" defaultValue={artist}><option>SeaKlone</option><option>Skylen</option><option>SeaKlone × Skylen</option></select></label>
+      <label>Artiste principal / Main artist<select required name="artist" value={primary} onChange={e=>{setPrimary(e.target.value);setGuest(false)}}>
+        <option value="">Choisir un artiste</option>{names.map(n=><option key={n}>{n}</option>)}</select></label>
+      {primary&&<label>Formation<select name="formation" value={guest?"group":"solo"} onChange={e=>setGuest(e.target.value==="group")}><option value="solo">{primary} · Solo</option><option value="group">{primary} × {second}</option></select></label>}
       <label>Format<select name="format"><option>Concert</option><option>Showcase</option><option>Live filmé / Filmed session</option></select></label>
       <label>Salle, ville, pays / Venue, city, country<input required name="place" maxLength={150}/></label>
       <label>Date envisagée / Proposed date<input type="date" name="date"/></label>

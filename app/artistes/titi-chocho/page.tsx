@@ -30,7 +30,7 @@ export default function ArtistDraft(){
    </div>
    <div style={{maxWidth:"70rem",margin:"2rem auto 0",borderTop:"1px solid #666",paddingTop:"1rem"}}>
      <h2>Univers en préparation.</h2>
-     <p>Cette maquette attend les photographies, le catalogue, les crédits et la validation de l'artiste. Aucun booking ni morceau n'est proposé à ce stade.</p>
+     <p>Cette maquette attend les photographies, le catalogue, les crédits et la validation de l’artiste. Aucun booking ni morceau n’est proposé à ce stade.</p>
    </div>
  </Stage>
 }
