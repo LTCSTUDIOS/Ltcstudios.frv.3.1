@@ -32,3 +32,8 @@
 .chassis :global(.wolf-pads)>button:active{transform:translateY(3px);box-shadow:0 2px 0 #111415}
 @media(max-width:480px){.stamp{text-align:left}.chassis{padding:1rem}.plate{gap:.5rem}}
 @media(prefers-reduced-motion:reduce){.chassis :global(.wolf-pads)>button{transition:none;transform:none}}
+
+.chassis:global(.wolf-bank){border-width:1px 2px 5px;background:radial-gradient(ellipse at 18% 0%,#a7a48a39,transparent 58%),repeating-linear-gradient(5deg,#fff1 0 1px,transparent 1px 4px),linear-gradient(151deg,#515451,#212529 60%,#111519);box-shadow:inset 0 2px 0 #e2dfb46b,inset 0 -12px 0 #0e1114,8px 13px 0 #101315,12px 23px 26px #000a}
+.chassis .plate{border-block-end:3px ridge #8b8b762f}.telemetry{font:700 .72rem/1.4 ui-monospace,monospace;letter-spacing:.1em}
+.chassis :global(.wolf-pad-face){background:radial-gradient(ellipse at 27% 12%,#92918766,transparent 60%),linear-gradient(154deg,#5b5e5e,#2c3032 67%,#212529);border-bottom-width:5px;border-bottom-color:#15171a}
+@media(min-width:700px){.chassis:global(.wolf-bank){padding-right:clamp(2rem,4vw,4rem)}}

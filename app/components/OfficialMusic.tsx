@@ -2,6 +2,7 @@
 import {MediaSlot,stopMedium} from "./PocketMedia";
 import {musicProviders,useMusicPreference,setMusicPreference,type MusicProvider} from "./MusicPreferences";
 import Image from "next/image";
+import creditStyle from "./credits-reveal.module.css";
 import {useEffect,useRef,useState,useSyncExternalStore} from "react";
 import type {Work} from "../data/catalog";
 import {getRadioTracks} from "../data/media";
@@ -62,6 +63,6 @@ export default function OfficialMusic({item,anchor}:{item:Work;anchor?:string}){
  <a className="music-direct" href={links[service]} onClick={quiet} target="_blank" rel="noopener noreferrer">{service} ↗</a>
  {active&&<MediaSlot source={embed} service={active} title={title} artist={artist} onClose={()=>setActive("")}><iframe title={title+" — "+active} src={embed} width="100%" height={active==="Spotify"?152:450} allow="encrypted-media; fullscreen; picture-in-picture"/></MediaSlot>}
  {notice&&<small role="status">{notice}</small>}
- <dialog ref={dialog} aria-label={title}><form method="dialog"><button>Fermer ×</button></form><h3>{title}</h3><p>{artist} {item.year}</p>{item.info&&<p>{item.info}</p>}<ol>{item.titles?.map(t=><li key={t}>{t}</li>)}</ol><a href={links[service]} onClick={quiet} target="_blank" rel="noopener noreferrer">{service} ↗</a></dialog>
+ <dialog ref={dialog} aria-label={title} className={artist==="SeaKlone"?creditStyle.card:undefined}><form method="dialog"><button>Fermer ×</button></form><h3>{title}</h3><p>{artist} {item.year}</p>{item.info&&<p>{item.info}</p>}{item.credits&&<div className={creditStyle.inner}><p className={creditStyle.kicker}>Fiche signal / Crédits</p><p>{item.credits}</p></div>}<ol>{item.titles?.map(t=><li key={t}>{t}</li>)}</ol><a href={links[service]} onClick={quiet} target="_blank" rel="noopener noreferrer">{service} ↗</a></dialog>
  </article>
 }

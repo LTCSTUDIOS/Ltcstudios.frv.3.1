@@ -67,7 +67,7 @@ export default function TomALaProdPage() {
           <h3 id="toi-study">SeaKlone — TOI</h3>
           <p>Production : Prymus · Réalisation et mise à plat : Tom à la Prod.</p>
           <p>Version de travail réalisée en résidence en décembre 2026. Traitements de voix, montage, balance et finition provisoire intégrés. Le niveau d’export d’origine est conservé. Ce n’est ni une sortie officielle ni un master final validé.</p>
-          <StudyAudio src="/media/studio/studies/seaklone-toi-map-v2.mp3" title="SeaKlone — TOI, mise à plat V2"/>
+          <StudyAudio trackId="seaklone-toi-map-v2" title="SeaKlone — TOI, mise à plat V2"/>
         </article>}
         <h3>Comprendre le chemin du signal.</h3>
         <p>Un futur comparateur sonore permettra d’écouter le même passage avec les traitements ajoutés progressivement, à niveau comparable.</p>
