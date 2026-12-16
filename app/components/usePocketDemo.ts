@@ -4,8 +4,8 @@ import {flushSync} from "react-dom";
 import {getRadioTracks,type RadioStation} from "../data/media";
 
 const element=()=>document.getElementById("ltc-radio-player");
-const events=["timeupdate","loadedmetadata","durationchange","play","pause","ended","emptied"];
-const initial={playing:false,elapsed:0,duration:0};
+const events=["timeupdate","loadedmetadata","durationchange","play","pause","ended","emptied","volumechange"];
+const initial={playing:false,elapsed:0,duration:0,volume:1};
 export function usePocketDemo(station:RadioStation,trackId:string){
  const [state,setState]=useState(initial);
  const [failed,setFailed]=useState<string|null>(null);
@@ -13,8 +13,10 @@ export function usePocketDemo(station:RadioStation,trackId:string){
    const root=element();if(!root)return;
    function sync(){
      const audio=root?.querySelector("audio");
-     if(root?.dataset.track!==trackId||!audio){setState(initial);return;}
-     setState({playing:!audio.paused,elapsed:audio.currentTime||0,duration:Number.isFinite(audio.duration)?audio.duration:0});
+     if(!audio){setState(initial);return;}
+     const volume=audio.muted?0:audio.volume;
+     if(root?.dataset.track!==trackId){setState({...initial,volume});return;}
+     setState({playing:!audio.paused,elapsed:audio.currentTime||0,duration:Number.isFinite(audio.duration)?audio.duration:0,volume});
    }
    function fail(){if(root?.dataset.track===trackId)setFailed(trackId);}
    const observer=new MutationObserver(sync);
@@ -40,5 +42,6 @@ export function usePocketDemo(station:RadioStation,trackId:string){
    const root=element();const a=root?.querySelector("audio");
    if(a&&root?.dataset.track===trackId&&Number.isFinite(a.duration))a.currentTime=Math.max(0,Math.min(time,a.duration));
  }
- return {...state,error:failed===trackId,toggle,seek};
+ function adjustVolume(v:number){const a=element()?.querySelector("audio");if(a&&Number.isFinite(v)){a.volume=Math.max(0,Math.min(1,v));a.muted=v===0;}}
+ return {...state,error:failed===trackId,toggle,seek,adjustVolume};
 }

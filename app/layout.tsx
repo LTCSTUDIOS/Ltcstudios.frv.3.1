@@ -5,6 +5,7 @@ import "./globals.css";
 import "./stage.css";
 import "./next-level.css";
 import ScrollStart from "./components/ScrollStart";
+import SceneMotion from "./components/SceneMotion";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { site } from "./data/site";
@@ -90,7 +91,7 @@ export default function RootLayout({
       <body>
         <ScrollStart />
         <SiteHeader />
-        <main id="contenu">{children}</main>
+        <main id="contenu"><SceneMotion/>{children}</main>
         <SiteFooter />
       </body>
     </html>

@@ -49,7 +49,7 @@ export default function Home() {
           </p>
           <div className="action-row">
             <Link className="button button--ink" href="/ecosysteme">
-              Explorer les univers
+              Explorer les planètes
             </Link>
             <Link className="button-link" href="/reserver">
               Réserver une session
