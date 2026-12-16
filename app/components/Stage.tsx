@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import record from "./record-reveal.module.css";
+import HoloRecord from "./HoloRecord";
 import {useRef,useState,useEffect, type ReactNode, type MouseEvent} from "react";
 
 // De-duplicate the floating shortcut only while its hardware equivalent is visible.
@@ -57,7 +58,7 @@ export function Archive({items,cinematic=false}:{items:Sleeve[];cinematic?:boole
  <dialog ref={viewer} className={cinematic?record.modal:undefined} aria-label="Pochettes et titres" onClick={e=>{if(e.target===viewer.current) viewer.current?.close()}}>
  {cinematic&&<span className={record.flightCover} key={"flight-"+item.title} aria-hidden="true">{item.cover&&<Image src={item.cover} alt="" width={300} height={300}/>}</span>}
  <div className={cinematic?record.panel:undefined}><form method="dialog"><button>Fermer ×</button></form>
- {cinematic?<div key={item.title} className={record.presentation} aria-hidden="true"><div className={record.jewel}><div className={record.disc}><b>{String(position+1).padStart(2,"0")}</b></div><div className={record.lid}>{item.cover?<Image src={item.cover} alt="" width={300} height={300}/>:<span>{item.title}</span>}</div></div></div>:<div key={item.title} className="unpack"><Case item={item} index={position}/></div>}
+ {cinematic?<div key={item.title} className={record.presentation}><HoloRecord title={item.title} cover={item.cover} serial={String(position+1).padStart(2,"0")}/></div>:<div key={item.title} className="unpack"><Case item={item} index={position}/></div>}
  <h2 aria-live="polite">{item.title}</h2><ol>{item.tracks?.map(t=><li key={t}>{t}</li>)}</ol>
  <nav><button onClick={()=>step(-1)} aria-label="Disque précédent">←</button>
  <a href={"#album-"+position} onClick={()=>viewer.current?.close()}>Accéder au lecteur ↓</a>
