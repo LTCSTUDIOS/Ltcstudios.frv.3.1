@@ -50,16 +50,25 @@ export default function TomALaProdPage() {
       <StudioEquipment />
       <section className="content-section" aria-labelledby="method-talp"><p className="eyebrow">HUMAN / CRAFT</p><h2 id="method-talp">L'oreille avant la machine.</h2><p>Dix ans de musique, d’expérimentation et de recherche sonore. Mon parcours mêle pratique indépendante, développement de mon propre studio, rencontres artistiques et expériences professionnelles, dont un stage en studio en 2026. Artiste, producteur et ingénieur du son, j’aborde chaque morceau avec cette double sensibilité : celle du créateur et celle du technicien.</p><p>Je travaille autant sur la confiance et l'interprétation que sur la précision du signal. L'objectif : une session fluide, un son identifiable et des fichiers propres pour la suite du projet.</p><Link className="text-link" href="/ingenieurs-son/tom-a-la-prod/radio">Écouter les réalisations →</Link></section>
       <section id="mise-a-plat" className="content-section" aria-labelledby="talp-map-title">
-        <p className="eyebrow">TaLP / WORK IN PROGRESS</p>
-        <h2 id="talp-map-title">La mise à plat. Avant le mix final.</h2>
-        <p>Une première version d’écoute pour saisir l’intention du morceau pendant la création. On cherche la cohérence de l’interprétation, de l’arrangement et de l’équilibre général, sans confondre cette étape avec un mix ou un master définitif.</p>
+        <p className="eyebrow">TaLP / CONTINUOUS WORKFLOW</p>
+        <h2 id="talp-map-title">De la prise à une mise à plat déjà produite.</h2>
+        <p>Chez TaLP, le travail de réalisation et de mixage commence pendant l’enregistrement : sélection et nettoyage des prises, montage, traitements de voix, équilibre de l’instrumentale et écoute des bus. Le morceau avance pendant que l’artiste crée, au lieu de repousser toute la technique à la fin de la session.</p>
         <div className="brand-grid">
-          <article className="brand-card"><p className="eyebrow">01 / CAPTURE</p><h3>Garder l’énergie.</h3><p>Fixer les prises, le placement de voix et les choix artistiques qui donnent son identité au morceau.</p></article>
-          <article className="brand-card"><p className="eyebrow">02 / LISTEN</p><h3>Écouter le morceau.</h3><p>Repérer les transitions, les passages à reprendre et les intentions de balance. Conserver une écoute témoin datée.</p></article>
-          <article className="brand-card"><p className="eyebrow">03 / NEXT</p><h3>Préparer la finition.</h3><p>Décider avec l’artiste de ce qui doit rester, évoluer ou être réenregistré avant le mix.</p></article>
+          <article className="brand-card"><p className="eyebrow">01 / CAPTURE & EDIT</p><h3>Garder l’énergie.</h3><p>Enregistrer, sélectionner et éditer progressivement les prises, sans interrompre l’élan de l’artiste.</p></article>
+          <article className="brand-card"><p className="eyebrow">02 / MIX IN THE BOX</p><h3>Construire le son en continu.</h3><p>Travailler les traitements de piste et les bus pendant la session. Si nécessaire, alléger la charge du processeur en figeant les pistes traitées, tout en conservant une session modifiable.</p></article>
+          <article className="brand-card"><p className="eyebrow">03 / CONTROL & FINISH</p><h3>Réécouter avant de livrer.</h3><p>La mise à plat peut déjà être proche du résultat final. Les dernières coupes, transitions, écoutes de contrôle et décisions de mastering restent adaptées au morceau et à la prestation convenue.</p></article>
         </div>
-        <p className="eyebrow">Exemple d’écoute · En préparation</p>
-        <p>Une étude de cas sonore sera ajoutée après validation de la version et des autorisations de diffusion.</p>
+        <h3>Comprendre le chemin du signal.</h3>
+        <p>Un futur comparateur sonore permettra d’écouter le même passage avec les traitements ajoutés progressivement, à niveau comparable.</p>
+        <ol>
+          <li>Prises brutes et instrumentale, sans traitements ajoutés à la session.</li>
+          <li>Édition, nettoyage et balance de référence.</li>
+          <li>Traitements de voix.</li>
+          <li>Traitements de l’instrumentale et bus de mix.</li>
+          <li>Finition du mix et mastering.</li>
+        </ol>
+        <p className="eyebrow">Comparateur audio · En préparation</p>
+        <p>Les extraits d’étude seront disponibles après validation artistique et des droits de diffusion. Une mise à plat déjà traitée n’est pas assimilée à un signal brut.</p>
         <Link className="text-link" href="/ingenieurs-son/tom-a-la-prod/academy">Approfondir la méthode avec TaLP Academy →</Link>
       </section>
 
