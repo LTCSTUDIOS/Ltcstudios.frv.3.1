@@ -4,7 +4,7 @@ import {musicProviders,useMusicPreference,setMusicPreference,type MusicProvider}
 import Image from "next/image";
 import {useEffect,useRef,useState,useSyncExternalStore} from "react";
 import type {Work} from "../data/catalog";
-import {radioTracks} from "../data/media";
+import {getRadioTracks} from "../data/media";
 
 function subscribe(update:()=>void){
  window.addEventListener("storage",update);window.addEventListener("ltc:library",update);
@@ -34,7 +34,7 @@ export default function OfficialMusic({item,anchor}:{item:Work;anchor?:string}){
  const [notice,setNotice]=useState("");
  const [failed,setFailed]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null);
- const local=radioTracks.findIndex(t=>t.id===item.radioId);
+ const local=getRadioTracks("ltc").findIndex(t=>t.id===item.radioId);
  const canEmbed=(key:string)=>key==="Spotify"?links[key]?.startsWith("https://open.spotify.com/album/"):key==="Apple Music"&&links[key]?.startsWith("https://music.apple.com/fr/album/");
  const service=Object.hasOwn(links,preferred)?preferred:Object.keys(links).find(canEmbed)||Object.keys(links)[0];
  const primary=canEmbed(service)?service:Object.keys(links).find(canEmbed);
