@@ -1,3 +1,6 @@
+import {existsSync} from "node:fs";
+import {join} from "node:path";
+import StudyAudio from "../../components/StudyAudio";
 import IdentityGallery from "../../components/IdentityGallery";
 import Link from "next/link";
 import {seaAlbums} from "../../data/catalog";
@@ -58,6 +61,15 @@ export default function SeaKlonePage() {
           title="Discographie."
         />
         <Library items={seaAlbums}/>
+        {existsSync(join(process.cwd(), "public/media/studio/studies/seaklone-toi-map-v2.mp3")) && (
+          <article className="brand-card" id="toi" aria-labelledby="seaklone-toi-title">
+            <p className="eyebrow">Écoute studio · MAP V2</p>
+            <h3 id="seaklone-toi-title">TOI</h3>
+            <p>SeaKlone · prod. Prymus · réalisation et mise à plat : Tom à la Prod.</p>
+            <StudyAudio src="/media/studio/studies/seaklone-toi-map-v2.mp3" title="SeaKlone — TOI, mise à plat V2"/>
+            <Link className="text-link" href="/ingenieurs-son/tom-a-la-prod#toi-study">Découvrir la mise à plat chez Tom à la Prod →</Link>
+          </article>
+        )}
         <details><summary>FAUX DÉPART · Crédits des 5 titres</summary><p>Production · KYLO · REC / MIX / MASTER · TaLP · Label · LTC Studios</p><ol>{tracks.filter(t=>t.release==="FAUX DÉPART").map(t=><li key={t.url}>{t.title} — KYLO · TaLP · LTC Studios</li>)}</ol></details>
         <Link className="text-link" href="/merch#seaklone-residents-cd">RÉSIDENTS · CD numéroté · Lots de 15 →</Link>
         <a
