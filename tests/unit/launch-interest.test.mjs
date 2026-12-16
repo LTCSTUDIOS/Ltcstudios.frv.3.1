@@ -28,3 +28,19 @@ test("forged topics and malformed or oversized addresses fail", () => {
   }
   assert.equal(parseInterest("academy-guides", new FormData(), allowed), null);
 });
+
+test("CSV escapes formulas, quotes and newlines", async () => {
+  const {interestCsv} = await import("../../app/launch/model.ts");
+  const csv = interestCsv([{topic:'  =10,"topic"\nnewline', email:"+fan@example.test", created_at:new Date(0)}]);
+  assert.equal(csv, 'topic,email,created_at_utc\r\n"\'  =10,""topic"" newline","\'+fan@example.test","1970-01-01T00:00:00.000Z"\r\n');
+});
+
+test("export authorization requires the exact founder identity", async () => {
+  const {isFounder} = await import("../../app/espace/member-model.ts");
+  const founder = {id:"tom-founder", role:"Professionnel", dashboard:"tom"};
+  assert.equal(isFounder(founder), true);
+  assert.equal(isFounder(), false);
+  assert.equal(isFounder({...founder, id:"not-tom"}), false);
+  assert.equal(isFounder({...founder, role:"Artiste"}), false);
+  assert.equal(isFounder({...founder, dashboard:undefined}), false);
+});
