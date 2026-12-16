@@ -1,3 +1,4 @@
+import s from "./studio-inventory.module.css";
 import PhotoFeed, {type FeedPhoto} from "./PhotoFeed";
 
 const residence = "/media/residences/madrid";
@@ -16,7 +17,7 @@ const galleries = {
 
 export default function IdentityGallery({universe}:{universe:keyof typeof galleries}) {
   const {identity,photos,title} = galleries[universe];
-  return <section id="photos" className="content-section" aria-label={"Photographies — "+identity}>
+  return <section id="photos" className={"content-section"+(universe==="studio"?" "+s.photo:"")} aria-label={"Photographies — "+identity}>
     <p className="eyebrow">{identity} / PHOTO ARCHIVE</p>
     <h2>{title}</h2>
     <PhotoFeed identity={identity} photos={photos}/>
