@@ -1,4 +1,5 @@
 "use client";
+import PlaybackModeButtons from "./PlaybackModeButtons";
 import {Renewal} from "./RadioClock";
 import {useEffect,useRef,useState,useSyncExternalStore,type RefObject} from "react";
 import {createPortal} from "react-dom";
@@ -50,6 +51,7 @@ export default function RadioDock({seek,adjustVolume,skin,station,track,tracks,p
  {track?.releaseStatus&&track.releaseStatus!=="unknown"&&<small>{releaseStatusLabel(track.releaseStatus)}</small>}</div></div>
  <input type="range" aria-label="Position de lecture" min={0} max={duration||1} step=".1" value={Math.min(elapsed,duration||1)} disabled={!track||!duration} onChange={e=>{seek(Number(e.target.value))}}/><div className="radio-dock__time"><span>{time(elapsed)}</span><span>{time(duration)}</span></div>
  <div className="radio-dock__transport"><button type="button" aria-label="Titre précédent" disabled={tracks.length<2} onClick={previous}>◀◀</button><button type="button" aria-label={playing?"Pause":"Lecture"} disabled={!track} onClick={toggle}>{playing?"Ⅱ":"▶"}</button><button type="button" aria-label="Titre suivant" disabled={tracks.length<2} onClick={next}>▶▶</button></div>
+ <PlaybackModeButtons track={!!track} multiple={tracks.length>1}/>
  {compact?<details className={hardware.settings}><summary>Réglages et crédits</summary><Renewal station={station}/>{settings}</details>:settings} <Rift/><Link className="radio-dock__library" href={radioRoutes[station]} onClick={()=>setOpen(false)}>Bibliothèque complète →</Link>{(notice||status)&&<p role="status">{notice||status}</p>}</div>}
  <button ref={trigger} className="radio-dock__trigger" type="button" aria-expanded={open} aria-controls={open?"radio-dock-panel":undefined} onClick={()=>setOpen(v=>!v)}><span aria-hidden="true">{playing?"♫":"♪"}</span><small>POCKET / {medium&&!playing?medium.title:"RADIO"}</small><RadioSignal playing={playing}/><span aria-hidden="true">{open?"−":"+"}</span></button></aside>,document.body)
 }
