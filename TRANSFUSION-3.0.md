@@ -35,3 +35,7 @@ Pour ajouter une fiche, reprendre le modèle Resource de app/data/academy.ts. Re
 Founder Control vérifie la session et le rôle sur le serveur avant d’afficher les indicateurs de configuration. Le simulateur ne sauvegarde rien. Reporter les réglages validés dans policy et les poids dans register, puis passer par le cycle Git. Un poids nul conserve la disponibilité à la demande.
 
 27 tests et build réussis. Comptes factices, simulation et réinitialisation des réglages, refus hors fondateur, téléchargement réel du PDF gratuit sur trois formats. Test à 390 px avec PostgreSQL local et prestataires simulés, annulation et signature invalide refusées, répétitions concurrentes, un accès et une notification, expiration vérifiée. Aucune vente, transaction Stripe ou livraison mail externe.
+
+## Fallback ChatGPT · TOI sur les deux antennes
+
+P2 : PR #26 ouverte puis fusionnée après contrôle du rapport Codex, du diff, de la garde fondateur et de la preview READY. Base b3a04b0. Autorisation explicite de Tom : ajouter le MP3 MAP V2 déjà publié à CYCLONE RADIO et TALP RADIO. Même URL et empreinte, aucune modification du gain ou du fichier. Statut unreleased maintenu ; dérogation de programmation limitée à cette version et ces deux stations, et favoris personnels. Pas de LAB ni de radio générale. Ne pas réintroduire CRIMES, Sabes ou WALKIN IN THE VALLEY. Tests adaptés et à exécuter avant fusion. Les autres priorités restent analytics réels, immersion WOLFIBEAT et personnalisation facultative ; reprendre depuis main et les PR ouvertes, sans refaire P0–P2.
