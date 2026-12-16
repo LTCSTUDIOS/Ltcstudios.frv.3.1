@@ -41,7 +41,7 @@ export default function SeaKlonePage() {
     <div className={styles.odyssey}>
       <Stage className={styles.cinema+" polar"}>
         <div className={styles.ridge} aria-hidden="true"><div/><div/></div>
-        <div className={styles.identity}><p className="eyebrow">CYCLONE ARCHIVE　/　01</p><h1>SeaKlone<span>.</span></h1><p className={styles.tagline}>Dire vrai, même quand la forme tremble.</p><p className={styles.intro}>Du rap français où le piano, les silences et la voix portent des textes sur le manque et les liens qui restent.</p><Archive items={records}/></div>
+        <div className={styles.identity}><p className="eyebrow">CYCLONE ARCHIVE　/　01</p><h1>SeaKlone<span>.</span></h1><p className={styles.tagline}>Dire vrai, même quand la forme tremble.</p><p className={styles.intro}>Du rap français où le piano, les silences et la voix portent des textes sur le manque et les liens qui restent.</p><Archive items={records} cinematic/></div>
         <OfficialClip featured />
         <div className={styles.actions}>
         {listen && <a target="_blank" rel="noopener noreferrer" className="button button--paper" href={listen.href}>Écouter {latest?.title}</a>}

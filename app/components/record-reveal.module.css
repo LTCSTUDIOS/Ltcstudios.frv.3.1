@@ -1,0 +1,15 @@
+.modal[open]{--record-ice:#ade7ff;max-width:min(42rem,calc(100vw - 1.4rem));width:100%;max-height:min(86dvh,46rem);overflow:auto;padding:0;border:1px solid #6395b4;border-radius:.9rem;background:linear-gradient(154deg,#233e58,#0b1425 54%);color:#eaf6ff;box-shadow:0 1.5rem 6rem #000d,inset 0 1px #e6f4ff71;scrollbar-width:thin;scrollbar-color:#678eaa #0d1a2a}
+.modal::backdrop{background:radial-gradient(ellipse at 50% 43%,#223951b0,#020713e8 75%)}
+.modal[open]>div{padding:clamp(.65rem,2.4vw,1.6rem)}
+.modal form{display:flex;justify-content:end;margin:0}.modal form button{min-height:44px}
+.presentation{display:grid;place-items:center;min-height:clamp(8rem,28vw,14rem);margin:.05rem 0 .45rem;perspective:900px;background:radial-gradient(ellipse at 50% 54%,#5389a641,transparent 58%)}
+.jewel{position:relative;width:clamp(6.7rem,21vw,11rem);aspect-ratio:1;transform-style:preserve-3d;transform:translateX(-20%) rotateX(7deg) rotateY(-12deg);border:1px solid #7eb0c7;background:linear-gradient(156deg,#92c6de65,#07121b 60%);box-shadow:0 .9rem 2rem #000b,inset 0 0 0 5px #057da036}
+.lid,.disc{position:absolute;inset:0}.lid{z-index:2;display:grid;place-items:center;padding:.3rem;transform-origin:left center;transform:rotateY(-46deg);background:linear-gradient(151deg,#e1faff36,#193854ae 54%);border:1px solid #add9ea;box-shadow:inset 4px 0 #b8e4fe29,0 .45rem .75rem #0009;backface-visibility:visible}
+.lid img{display:block;width:100%;height:100%;object-fit:cover}.disc{z-index:1;inset:5%;border-radius:50%;display:grid;place-items:center;transform:translateX(53%) translateZ(8px) rotate(19deg);color:#a6eaff;font:.88rem ui-monospace,monospace;background:radial-gradient(circle,#0a1c2a 0 10%,#b5f7e899 11% 12%,transparent 13%),repeating-radial-gradient(circle,transparent 0 4px,#effbff32 5px 6px),conic-gradient(#234260,#b6e0e0,#345666,#8edce9,#102940,#628cb4,#234260);border:1px solid #b1defc;box-shadow:.3rem .6rem 1rem #03080f9c}
+.disc b{display:grid;place-items:center;border-radius:50%;width:30%;height:30%;background:#10263e;border:1px solid #b8f1ff}
+.modal :is(button,a):focus-visible{outline:2px solid #ffcc8f;outline-offset:3px}
+.modal ol{display:grid;gap:.45rem}.modal nav{display:flex;gap:.4rem;justify-content:space-between;align-items:center}.modal nav button{min-width:44px;min-height:44px}.modal nav a{color:var(--record-ice)}
+@media(prefers-reduced-motion:no-preference){html:not([data-ltc-still]) .modal[open] .presentation{animation:deliver .44s cubic-bezier(.16,.76,.27,1) both}html:not([data-ltc-still]) .modal[open] .lid{animation:unseal-disc .53s .17s cubic-bezier(.16,.76,.27,1) both}html:not([data-ltc-still]) .modal[open] .disc{animation:slide-disc .49s .32s cubic-bezier(.16,.76,.27,1) both}
+@keyframes deliver{0%{opacity:0;transform:translate(calc(var(--record-x,0px)*.65),calc(var(--record-y,0px)*.65)) scale(.42) rotate(-8deg)}100%{opacity:1;transform:none}}
+@keyframes unseal-disc{from{transform:rotateY(0)}to{transform:rotateY(-46deg)}}
+@keyframes slide-disc{from{transform:translateZ(3px) rotate(-31deg)}to{transform:translateX(53%) translateZ(8px) rotate(19deg)}}}

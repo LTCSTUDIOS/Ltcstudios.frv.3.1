@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
-import {useRef,useState,useEffect, type ReactNode} from "react";
+import record from "./record-reveal.module.css";
+import {useRef,useState,useEffect, type ReactNode, type MouseEvent} from "react";
 
 // De-duplicate the floating shortcut only while its hardware equivalent is visible.
 export function usePanelShortcut(){
@@ -33,16 +34,26 @@ export function Case({item,index}:{item:Sleeve;index:number}){
  <i>0{index+1}</i></span><span>{item.title.split(" (")[0]}</span></>
 }
 
-export function Archive({items}:{items:Sleeve[]}){
+export function Archive({items,cinematic=false}:{items:Sleeve[];cinematic?:boolean}){
  const viewer=useRef<HTMLDialogElement>(null);
  const [position,setPosition]=useState(0);
  const item=items[position];
+ function examine(e:MouseEvent<HTMLButtonElement>,i:number){
+   const dialog=viewer.current;
+   if(!dialog)return;
+   if(cinematic){
+     const r=e.currentTarget.getBoundingClientRect();
+     dialog.style.setProperty("--record-x", (r.left+r.width/2-window.innerWidth/2)+"px");
+     dialog.style.setProperty("--record-y", (r.top+r.height/2-window.innerHeight/2)+"px");
+   }
+   setPosition(i);dialog.showModal();
+ }
  if(!item)return null;
  return <div className="archive">
- <div className="sleeves">{items.map((entry,i)=><button type="button" key={entry.title} aria-label={"Examiner "+entry.title} onClick={()=>{setPosition(i);viewer.current?.showModal()}}><Case item={entry} index={i}/></button>)}</div>
- <dialog ref={viewer} aria-label="Pochettes et titres" onClick={e=>{if(e.target===viewer.current) viewer.current?.close()}}>
+ <div className="sleeves">{items.map((entry,i)=><button type="button" key={entry.title} aria-label={"Examiner "+entry.title} onClick={e=>examine(e,i)}><Case item={entry} index={i}/></button>)}</div>
+ <dialog ref={viewer} className={cinematic?record.modal:undefined} aria-label="Pochettes et titres" onClick={e=>{if(e.target===viewer.current) viewer.current?.close()}}>
  <div><form method="dialog"><button>Fermer ×</button></form>
- <div key={item.title} className="unpack"><Case item={item} index={position}/></div>
+ {cinematic?<div key={item.title} className={record.presentation} aria-hidden="true"><div className={record.jewel}><div className={record.disc}><b>{String(position+1).padStart(2,"0")}</b></div><div className={record.lid}>{item.cover?<Image src={item.cover} alt="" width={300} height={300}/>:<span>{item.title}</span>}</div></div></div>:<div key={item.title} className="unpack"><Case item={item} index={position}/></div>}
  <h2 aria-live="polite">{item.title}</h2><ol>{item.tracks?.map(t=><li key={t}>{t}</li>)}</ol>
  <nav><button onClick={()=>setPosition((position+items.length-1)%items.length)} aria-label="Disque précédent">←</button>
  <a href={"#album-"+position} onClick={()=>viewer.current?.close()}>Accéder au lecteur ↓</a>
