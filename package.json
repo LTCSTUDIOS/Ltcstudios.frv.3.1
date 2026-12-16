@@ -10,8 +10,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "check": "npm run lint && npm run test:members && npm run build",
-    "test:members": "node --experimental-strip-types --test tests/unit/member-model.test.mjs"
+    "check": "npm run lint && npm run test:members && npm run test:launch && npm run build",
+    "test:members": "node --experimental-strip-types --test tests/unit/member-model.test.mjs",
+    "test:launch": "node --experimental-strip-types --test tests/unit/launch-interest.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",

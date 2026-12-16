@@ -58,3 +58,7 @@ export function resolveMember(list: Member[], saved: MemberIdentity): Member | u
 export function upcomingSessions(member: Member, now: number): StudioSession[] {
   return (member.sessions??[]).filter(s=>Date.parse(s.startsAt)>=now).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt));
 }
+
+export function isFounder(member?: Pick<Member, "id" | "role" | "dashboard">) {
+  return member?.id === "tom-founder" && member.role === "Professionnel" && member.dashboard === "tom";
+}

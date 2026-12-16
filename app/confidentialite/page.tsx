@@ -44,6 +44,11 @@ export default function ConfidentialitePage() {
         </article>
 
         <article>
+          <h2>Alertes de lancement et actualités</h2>
+          <p>Lorsqu’un formulaire d’alerte est disponible, votre adresse e-mail, le sujet demandé et la date de votre demande sont conservés pour permettre le suivi de cette alerte. Recevoir les actualités est un choix distinct. Ces données ne sont pas publiées. Pour retirer votre demande ou vous désinscrire, écrivez à <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        </article>
+
+        <article>
           <h2>Liens vers des plateformes tierces</h2>
           <p>
             YouTube, Spotify, Apple Music, Instagram et BeatStars appliquent
@@ -54,7 +59,7 @@ export default function ConfidentialitePage() {
         <article>
           <h2>Évolution de cette politique</h2>
           <p>
-            Cette page sera mise à jour si un formulaire, un outil de mesure ou
+            Cette page sera mise à jour si un nouvel outil de mesure ou
             un autre traitement de données est ajouté. Aucun dispositif de ce
             type ne sera activé silencieusement.
           </p>
