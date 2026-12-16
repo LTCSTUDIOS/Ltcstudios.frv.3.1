@@ -1,6 +1,6 @@
 type Entry = {id:string; releaseStatus?:string};
 export type Status = "PUBLIC"|"PORTFOLIO"|"LABORATORY"|"REVIEW"|"PRIVATE";
-type Decision = {status:Status; weight:number};
+type Decision = {status:Status; weight:number; allowUnreleased?:boolean; stations?:readonly string[]};
 export const policy = {hours:3, limit:5};
 
 // The public register contains only already disclosed IDs. Never put private media here.
@@ -13,13 +13,20 @@ export const register:Record<string,Decision> = {
     "tangos-de-un-duende-andante","afida","aleas","d00r","essencia","gtm",
     "jeu-lassant","l0g1qu3","my-truth","polies-moi","realidad","v1b3","dmb"
   ].map(id=>[id,{status:"PUBLIC",weight:1}])),
-  "seaklone-toi-map-v2":{status:"PORTFOLIO",weight:0},
+  // Version MAP V2 explicitement autorisée par le fondateur, exclusivement sur les deux antennes.
+  "seaklone-toi-map-v2":{status:"PUBLIC",weight:2,allowUnreleased:true,stations:["seaklone","studio"]},
   "walkin-in-the-valley":{status:"REVIEW",weight:0},
   sabes:{status:"REVIEW",weight:0},
   crimes:{status:"PRIVATE",weight:0}
 };
 export function cleared(t:Entry){
-  return register[t.id]?.status==="PUBLIC" && t.releaseStatus!=="unreleased";
+  const decision=register[t.id];
+  return decision?.status==="PUBLIC" && (t.releaseStatus!=="unreleased" || decision.allowUnreleased===true);
+}
+export function stationEligible(station:string,t:Entry){
+  if(!cleared(t))return false;
+  const stations=register[t.id].stations;
+  return station==="favorites"||!stations||stations.includes(station);
 }
 export function ordered<T extends Entry>(catalogue:T[]){
   return catalogue.filter(cleared).sort((a,b)=>register[b.id].weight-register[a.id].weight);
@@ -41,10 +48,10 @@ function score(key:string,weight:number){
 export function programme(station:string,tracks:Entry[],slot:number,limit=policy.limit,
   weights:Record<string,number>={}){
   const indices=tracks.map((_,i)=>i);
-  if(station==="favorites")return indices.filter(i=>cleared(tracks[i]));
+  if(station==="favorites")return indices.filter(i=>stationEligible(station,tracks[i]));
   if(station==="laboratory")return indices; // already gated by laboratory()
   const weight=(i:number)=>weights[tracks[i].id]??register[tracks[i].id]?.weight;
-  const pool=indices.filter(i=>cleared(tracks[i])&&Number.isFinite(weight(i))&&weight(i)>0);
+  const pool=indices.filter(i=>stationEligible(station,tracks[i])&&Number.isFinite(weight(i))&&weight(i)>0);
   if(pool.length<2)return pool;
   const size=Math.min(limit,Math.max(1,Math.floor(pool.length/2)));
   function draw(from:number[],seed:number|string){
