@@ -1,3 +1,4 @@
+import IdentityGallery from "../../components/IdentityGallery";
 import Link from "next/link";
 import MusicHero from "../../components/MusicHero";
 import ProjectBrief from "../../components/ProjectBrief";
@@ -98,6 +99,7 @@ export default function WolfibeatPage() {
           <article><span>03</span><h3>Guides PDF</h3><p>Beatmaking, composition et organisation de projet.</p></article>
         </div><p className="resource-status"><span aria-hidden="true">▰ ▰ ▱ ▱</span> En préparation — aucun téléchargement ni achat ouvert.</p>
       </section>
+      <IdentityGallery universe="wolfibeat" />
       <ProjectBrief brand="wolfibeat" />
 
       <section className="next-panel content-section">
