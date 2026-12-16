@@ -31,3 +31,6 @@
  @keyframes unseal-disc{from{transform:rotateY(0)}to{transform:rotateY(-46deg)}}
  @keyframes slide-disc{from{transform:translateZ(3px) rotate(-31deg)}to{transform:translateX(53%) translateZ(8px) rotate(19deg)}}
 }
+
+.presentation{min-height:0;margin:.12rem 0 .75rem;padding:.65rem;background:radial-gradient(ellipse at 50% 46%,#2051784f,transparent 70%)}
+@media(prefers-reduced-motion:no-preference){html:not([data-ltc-still]) .modal[open][data-flight] .presentation{animation:reader-appear .34s .72s ease-out both}}

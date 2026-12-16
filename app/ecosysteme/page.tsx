@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { creativeUniverses } from "../data/site";
 import s from "./directory.module.css";
+import HoloRecord from "../components/HoloRecord";
 
 export const metadata = { title: "Artistes & créatifs", alternates: { canonical: "/ecosysteme" } };
 
@@ -21,7 +22,7 @@ export default function Ecosystem() {
     <section className="creative-directory" aria-labelledby="creative-directory-title">
       <h2 id="creative-directory-title">Choisissez votre planète.</h2>
       <nav className={s.planets} aria-label="Planètes des artistes et créatifs">{creativeUniverses.map(e =>
-        <Link key={e.href} href={e.href} data-portal={e.index}><span aria-hidden="true" className={s.planet}><i/></span><h3>{e.name}</h3><span>{e.role} · {e.cta} →</span></Link>)}</nav>
+        <Link key={e.href} href={e.href} data-portal={e.index} data-treatment={e.href==="/artistes/skylen"?"original":e.href==="/artistes/seaklone"?"holo":e.href==="/ingenieurs-son/tom-a-la-prod"?"matrix":undefined}>{e.href==="/artistes/seaklone"?<HoloRecord title={e.name} tile/>:e.href==="/artistes/skylen"?null:e.href==="/ingenieurs-son/tom-a-la-prod"?<HoloRecord title={e.name} tile serial="03" theme="matrix"/>:<span aria-hidden="true" className={s.planet}><i/></span>}<h3>{e.name}</h3><span>{e.role} · {e.cta} →</span></Link>)}</nav>
     </section>
     <section className="creative-directory" aria-labelledby="creative-resources-title">
       <h2 id="creative-resources-title">La maison et ses ressources.</h2>

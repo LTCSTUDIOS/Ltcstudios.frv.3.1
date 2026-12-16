@@ -1,0 +1,23 @@
+.scene{--rx:0deg;--ry:0deg;--spot-x:50%;--spot-y:45%;width:min(100%,17.5rem);aspect-ratio:1.04;perspective:760px;display:grid;place-items:stretch;color:#eef8ff;outline-offset:6px;isolation:isolate}
+.scene:focus-visible{outline:2px solid #bbf4ff;border-radius:.9rem}
+.scene[data-tile=true]{width:min(100%,10.5rem);margin:.1rem auto .5rem;aspect-ratio:.96}
+.object{position:relative;display:grid;grid-template-rows:auto 1fr auto;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));box-shadow:0 1.15rem 2.5rem #000b;border-radius:.81rem}
+.depth,.base,.shine,.vortex{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.depth{transform:translateZ(-8px);background:#040916;box-shadow:0 1px #b4e8ffb3,0 4px #0e223b,0 8px #101c31,0 9px #7899b37c;border:1px solid #718aab}
+.base{background:radial-gradient(ellipse at 42% 34%,#1d334c 0%,#091527 49%,#040914 83%);box-shadow:inset 0 0 0 4px #050a15,inset 0 0 0 5px #7f9bb979,inset 0 0 0 9px #10172b,inset 0 0 32px #000000d6;border:1px solid #a2b9cb}
+.vortex{transform:translateZ(14px);inset:10% 3% 12%;display:grid;place-items:center;filter:drop-shadow(0 0 9px #639fe872)}
+.mesh{width:100%;height:100%;display:block}
+.shine{transform:translateZ(19px);inset:1.4%;border:1px solid #e0efff4f;background:radial-gradient(ellipse 52% 39% at var(--spot-x) var(--spot-y),#edfdff83,transparent 71%),conic-gradient(from 174deg at var(--spot-x) var(--spot-y),transparent 25%,#72edff46 38%,#e0adff3c 48%,transparent 66%);opacity:.28;mix-blend-mode:screen}
+.inscription,.name{position:relative;transform:translateZ(24px);z-index:1;margin-inline:.8rem;text-align:left}
+.inscription{display:flex;align-items:center;justify-content:space-between;margin-top:.76rem;gap:.22rem;font:700 .61rem ui-monospace,monospace;letter-spacing:.13em;color:#d4edff}
+.inscription small{color:#8fb2c9;font:inherit}.dim{color:#7a99ba}
+.name{align-self:end;grid-row:3;display:flex;gap:.55rem;align-items:center;margin-bottom:.75rem;min-height:2.55rem;padding:.3rem .37rem;background:linear-gradient(90deg,#091220ed,#0d1d2abe);border-top:1px solid #5f83a39c;border-radius:.25rem}
+.name img{width:2.1rem;height:2.1rem;object-fit:cover;border-radius:.12rem}
+.name span,.name strong{display:block;color:#a8c9e6;font:.52rem ui-monospace,monospace;letter-spacing:.11em}
+.name strong{font:800 clamp(.72rem,2.4vw,1.08rem) ui-monospace,monospace;color:#f2faff;margin-top:.15rem;letter-spacing:.10em}
+.scene[data-tile=true] .inscription{font-size:.46rem;margin-inline:.53rem}.scene[data-tile=true] .name{margin-inline:.54rem;margin-bottom:.51rem}.scene[data-tile=true] .name strong{font-size:.73rem}
+@media(prefers-reduced-motion:no-preference){html:not([data-ltc-still]) .object{transition:transform .19s ease-out}html:not([data-ltc-still]) .scene:is(:hover,:focus-visible) .shine{opacity:.80}}
+@media(prefers-reduced-motion:reduce){.object{transform:none}.shine{opacity:.24}}
+:global(html[data-ltc-still]) .object{transform:none}.scene:global([data-tile=false]){margin-inline:auto}
+
+.scene[data-theme=matrix] .base{background:radial-gradient(ellipse at 42% 34%,#123c31 0%,#071b17 50%,#030f0d 83%);box-shadow:inset 0 0 0 4px #041210,inset 0 0 0 5px #7bbd9d,inset 0 0 0 9px #0f251f,inset 0 0 32px #000000d6;border-color:#94baa4}.scene[data-theme=matrix] .vortex{filter:drop-shadow(0 0 8px #46f7ab70)}.scene[data-theme=matrix] .shine{background:radial-gradient(ellipse 52% 39% at var(--spot-x) var(--spot-y),#c9ffe1a0,transparent 71%)}
