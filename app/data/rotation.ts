@@ -6,19 +6,21 @@ export const policy = {hours:3, limit:5};
 // The public register contains only already disclosed IDs. Never put private media here.
 export const register:Record<string,Decision> = {
   ...Object.fromEntries([
-    "on-the-road","watch","big-bo","no-way","timeless","mist4k3",
-    "ego-death","salomon-s-paradox","cheating","scandal"
+    "watch","big-bo","no-way","timeless","ego-death","salomon-s-paradox","cheating","scandal"
   ].map(id=>[id,{status:"PUBLIC",weight:2}])),
+  "tangos-de-un-duende-andante":{status:"PUBLIC",weight:1},
+  // Copies déjà publiques de SeaKlone : réaffectation éditoriale, pas de nouveau média.
   ...Object.fromEntries([
-    "tangos-de-un-duende-andante","afida","aleas","d00r","essencia","gtm",
+    "on-the-road","mist4k3","afida","aleas","d00r","essencia","gtm",
     "jeu-lassant","l0g1qu3","my-truth","polies-moi","realidad","v1b3","dmb"
-  ].map(id=>[id,{status:"PUBLIC",weight:1}])),
+  ].map(id=>[id,{status:"LABORATORY",weight:1}])),
   // Version MAP V2 explicitement autorisée par le fondateur, exclusivement sur les deux antennes.
   "seaklone-toi-map-v2":{status:"PUBLIC",weight:2,allowUnreleased:true,stations:["seaklone","studio"]},
   "walkin-in-the-valley":{status:"REVIEW",weight:0},
   sabes:{status:"REVIEW",weight:0},
   crimes:{status:"PRIVATE",weight:0}
 };
+export function labArchive(t:Entry){ return register[t.id]?.status==="LABORATORY"; }
 export function cleared(t:Entry){
   const decision=register[t.id];
   return decision?.status==="PUBLIC" && (t.releaseStatus!=="unreleased" || decision.allowUnreleased===true);

@@ -9,7 +9,7 @@ export default function Laboratory(){
  <p className="eyebrow">07 / LABORATORY</p><h1>LTC LAB</h1>
  <Rift wide inside/>
  <h2>Versions de travail</h2>
- <p>Démos, variantes et expériences proposées par les artistes. Ce programme est distinct des sorties officielles.</p>
+ <p>Les versions de travail et archives studio de SeaKlone ont leur fréquence ici. Pour les sorties officielles, retrouvez la <Link href="/artistes/seaklone/sorties">discographie de SeaKlone</Link>.</p>
  <LabTracks/>
  <details><summary>Comment participer ?</summary><p>Chaque artiste choisit une version et autorise sa diffusion avant l’ouverture d’une session. Il peut demander son retrait. Les retours des auditeurs resteront facultatifs. Aucune statistique d’écoute du LAB n’est collectée actuellement.</p></details>
  </section>
