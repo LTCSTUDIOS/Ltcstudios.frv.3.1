@@ -25,3 +25,13 @@ app/data/rotation.ts contient les décisions de programmation, le poids et la ca
 Fenêtres UTC de 3 h, prochaine heure affichée dans le fuseau de l’auditeur. La synchronisation suppose une horloge système correcte. Au plus cinq titres. Les créneaux impairs évitent les deux créneaux pairs voisins. Les petits catalogues alternent deux groupes séparés. Le transport conserve l’index du morceau chargé. MY RADIO garde l’ordre personnel.
 
 26 tests dont 250 transitions par station et contrôle de la pondération, npm run check et Chromium à 390, 768 et 1440 px. Relancer python tests/radio-browser.py après le build avec Playwright et Chromium installés. Horloge simulée pendant la lecture, passage au nouveau programme après la fin, favoris filtrés, navigation LAB sans interruption. Retour par annulation de la PR P1 ou restauration du déploiement P0.
+
+## P2 · Academy et pilotage
+
+P1 publié par #25, ab810cb0bc3f33e5b30b4b77c99eea4153313106, dpl_8Xdc7ECuDrHj1RTZ4pQypV6Jdpf7. Rotation et fin de piste contrôlées sur www aux trois formats après adaptation du test à la latence réseau. Retour P2 par restauration de ce déploiement ou PR inverse.
+
+Pour ajouter une fiche, reprendre le modèle Resource de app/data/academy.ts. Renseigner auteur et droits dans le document validé, identifiant stable, collection, version, langue, nombre de pages, résumé et chapitres. Ajouter à resources. Réserver public/academy aux PDF gratuits autorisés. Pour une révision, incrémenter la version, utiliser une URL distincte et archiver le précédent hors du site. Vérifier le fichier et son sommaire. Les six collections sont prévues, seule Avant le mix est publiée. La démo Écouter un mix reste générée derrière le contrôle de commande, absente du catalogue gratuit et désactivée en production.
+
+Founder Control vérifie la session et le rôle sur le serveur avant d’afficher les indicateurs de configuration. Le simulateur ne sauvegarde rien. Reporter les réglages validés dans policy et les poids dans register, puis passer par le cycle Git. Un poids nul conserve la disponibilité à la demande.
+
+27 tests et build réussis. Comptes factices, simulation et réinitialisation des réglages, refus hors fondateur, téléchargement réel du PDF gratuit sur trois formats. Test à 390 px avec PostgreSQL local et prestataires simulés, annulation et signature invalide refusées, répétitions concurrentes, un accès et une notification, expiration vérifiée. Aucune vente, transaction Stripe ou livraison mail externe.
