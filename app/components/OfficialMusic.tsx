@@ -29,7 +29,7 @@ export default function OfficialMusic({title,provider,url,artist,cover,alternati
  return <article style={{padding:".8rem",border:"1px solid #8295ae66",borderRadius:8,minWidth:0}}>
   <div style={{display:"grid",gridTemplateColumns:"minmax(58px,96px) minmax(0,1fr)",gap:".85rem",alignItems:"center"}}>
    <div style={{aspectRatio:"1",overflow:"hidden",border:"1px solid #8295ae66",display:"grid",placeItems:"center",background:"#10151d",color:"#d5dce7",textAlign:"center"}}>
-    {cover?<Image src={cover} alt={"Pochette de "+title} width={96} height={96} style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<span style={{fontSize:".7rem",padding:".3rem"}}>VISUEL À VENIR</span>}
+    {cover?<Image src={cover} alt={"Pochette de "+title} width={96} height={96} style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<div aria-hidden="true" style={{width:"100%",height:"100%",display:"grid",placeItems:"center",padding:".35rem",background:"radial-gradient(circle at 50% 50%,#383e47 0 12%,#11151b 13% 18%,#333943 19% 20%,#161a20 21% 30%,#343b45 31% 32%,#0b0e13 33%)"}}><span style={{display:"grid",placeItems:"center",gap:".12rem",padding:".3rem",background:"#0b0e13e8",border:"1px solid #c0c6d266",fontFamily:"monospace",fontSize:".62rem",letterSpacing:".07em",lineHeight:1.2}}><strong>{artist==="SKYLEN."?"SKY":"LTC"}</strong><span>RELEASE</span></span></div>}
    </div>
    <div style={{minWidth:0}}>{artist&&<p className="eyebrow" style={{margin:0}}>{artist}</p>}<h3 style={{margin:".2rem 0",overflowWrap:"anywhere"}}>{title}</h3>
    <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:".6rem"}}>
