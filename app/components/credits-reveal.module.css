@@ -1,0 +1,6 @@
+.card[open],.drawer[open]>.inner{background:radial-gradient(ellipse at 18% 0%,#285379,transparent 58%),linear-gradient(148deg,#142c42,#071422 65%);color:#f3f8ff;border:1px solid #74bad7;box-shadow:0 12px 40px #010811c9,inset 0 1px #bdefff55;border-radius:.5rem}
+.card[open]{width:min(36rem,calc(100% - 1.5rem));max-height:88dvh;overflow:auto;padding:clamp(1rem,3vw,2rem);transform-origin:center 85%}
+.card::backdrop{background:#010a18bb}.card a,.drawer[open]>.inner .kicker{color:#a7efff}
+.drawer[open]>.inner{padding:.75rem;margin:.5rem 0;transform-origin:center top}
+.inner{position:relative;min-width:0}.kicker{font:.72rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:#adefff}
+@media(prefers-reduced-motion:no-preference){html:not([data-ltc-still]) .card[open],html:not([data-ltc-still]) .drawer[open]>.inner{animation:unseal .46s cubic-bezier(.16,.76,.27,1) both}@keyframes unseal{0%{opacity:0;transform:perspective(620px) rotateX(-15deg) translateY(.85rem) scale(.96)}100%{opacity:1;transform:none}}}

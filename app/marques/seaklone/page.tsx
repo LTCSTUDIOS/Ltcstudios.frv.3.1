@@ -32,7 +32,7 @@ export default function SeaKlonePage() {
 
   const records = (["VIDE","FAUX DÉPART","RÉSIDENTS"] as const).map((title,i)=>({
     title,cover:"/media/seaklone/"+["vide-cover.webp","faux-depart.jpg","residents.jpg"][i],
-    tracks:tracks.filter(t=>t.ep&&t.release===title).map(t=>t.release==="FAUX DÉPART"?t.title+" · prod. KYLO · REC / MIX / MASTER TaLP · LTC Studios":t.title)
+    tracks:tracks.filter(t=>t.ep&&t.release===title).map(t=>t.title)
   }));
   const latest = seakloneProjects.find(project => project.isLatestRelease);
   const listen = latest?.links.find(link => link.label === "Écouter le projet");
@@ -66,7 +66,6 @@ export default function SeaKlonePage() {
           title="Discographie."
         />
         <Library items={seaAlbums}/>
-        <details><summary>FAUX DÉPART · Crédits des 5 titres</summary><p>Production · KYLO · REC / MIX / MASTER · TaLP · Label · LTC Studios</p><ol>{tracks.filter(t=>t.release==="FAUX DÉPART").map(t=><li key={t.url}>{t.title} — KYLO · TaLP · LTC Studios</li>)}</ol></details>
         <Link className="text-link" href="/merch#seaklone-residents-cd">RÉSIDENTS · CD numéroté · Lots de 15 →</Link>
         <a
           className="button button--paper"

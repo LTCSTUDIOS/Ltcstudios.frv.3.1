@@ -3,7 +3,7 @@ import {projects} from "./site";
 import tracks from "./seaklone-tracks.json";
 import {singles,skylenAlternatives} from "./skylen";
 
-export type Work={title:string;artist:string;id:string;cover?:string;year?:string;info?:string;links:Record<string,string>;titles?:string[];radioId?:string};
+export type Work={title:string;artist:string;id:string;cover?:string;year?:string;info?:string;credits?:string;links:Record<string,string>;titles?:string[];radioId?:string};
   const albumUrls = ["https://music.apple.com/us/album/vide-feat-prod-prymus-ep/6780505570","https://music.apple.com/us/album/faux-d%C3%A9part-ep/1893363039","https://music.apple.com/us/album/r%C3%A9sidents-feat-prod-by-ojeez-ii-ep/1880414360"];
   // Release links from each official Dibsteur SmartLink (checked 2026-12-15).
   // External services use direct links; the Apple and Spotify embeds remain opt-in.
@@ -37,7 +37,7 @@ const labels={spotify:"Spotify",amazon:"Amazon Music",apple:"Apple Music",deezer
 export const seaAlbums:Work[]=projects.filter(p=>p.owner==="SeaKlone"&&Object.hasOwn(platformDestinations,p.title)).map((p,i)=>{
  const songs=tracks.filter(t=>t.ep&&t.release===p.title);
  const destinations=platformDestinations[p.title as keyof typeof platformDestinations];
- return {id:destinations.find(d=>d.provider==="spotify")!.url.split("/").pop()!,title:p.title,artist:"SeaKlone",year:p.year,info:p.description,cover:p.cover?.src,titles:songs.map(t=>t.title),links:{
+ return {id:destinations.find(d=>d.provider==="spotify")!.url.split("/").pop()!,title:p.title,artist:"SeaKlone",year:p.year,info:p.description,credits:p.title==="FAUX DÉPART"?"Production : KYLO · Prise de son, mixage et mastering : Tom à la Prod · Label : LTC Studios":undefined,cover:p.cover?.src,titles:songs.map(t=>t.title),links:{
  "Apple Music":albumUrls[i].replace("/us/","/fr/"),...Object.fromEntries(destinations.map(d=>[labels[d.provider],d.url])),
  "Toutes les plateformes":p.links.find(l=>l.label==="Écouter le projet")!.href}};
 });
