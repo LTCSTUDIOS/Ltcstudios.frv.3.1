@@ -96,3 +96,7 @@ html[data-ltc-still] :is(.universe-signal,.splice:after,.tuning:after){display:n
 .radio-track-grid>div{min-width:0}.radio-track-grid>div button{overflow-wrap:anywhere}
 .rack>details[open]{max-height:52dvh;overflow:auto;scrollbar-color:#97d5a5 #0e1410}
 .rack>details>summary{position:sticky;top:0;background:#141d19;min-height:42px;padding:.5rem}
+.radio-dock .radio-dock__panel button.pocket-retune{background:#121920;color:#f8fafc;border:1px solid #8796aa;min-height:44px;padding:.65rem .85rem}
+.radio-dock .radio-dock__panel button.pocket-retune[aria-pressed=true]{color:#fff;background:#6c2840;border-color:#e096b3}
+.radio-dock .radio-dock__panel .radio-dock__top{position:sticky;top:0;background:var(--dock-panel);color:var(--dock-fg);z-index:3;min-height:44px}
+.radio-dock .radio-dock__panel .radio-dock__top button{min-width:44px;min-height:44px}
