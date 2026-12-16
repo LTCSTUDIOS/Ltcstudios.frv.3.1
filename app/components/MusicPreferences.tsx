@@ -55,17 +55,17 @@ export default function MusicPreferences() {
     <p className="eyebrow">POCKET / PRÉFÉRENCES</p>
     <h2 id="music-preferences-heading">Ma musique.</h2>
     <div style={{maxWidth:"38rem",display:"grid",gap:".9rem"}}>
-      <label htmlFor="ltc-preferred-provider">Ma plateforme d'écoute</label>
+      <label htmlFor="ltc-preferred-provider">Ma plateforme d’écoute</label>
       <select id="ltc-preferred-provider" value={preferred??""} onChange={e=>setMusicPreference(isProvider(e.target.value)?e.target.value:null)} style={{width:"100%",font:"inherit",background:"#10151d",color:"#f1f3f5",border:"1px solid #8295ae88",padding:".8rem",borderRadius:6}}>
         <option value="">Automatique · selon le titre</option>
         {Object.entries(musicProviders).map(([id,name])=><option key={id} value={id}>{name}</option>)}
       </select>
       <p role="status" style={{margin:0}}>{preferred?`Préférence : ${musicProviders[preferred]}`:"Aucune plateforme imposée."}</p>
-      <small>Ce choix s'applique aux lecteurs compatibles sur ce navigateur. Si la sortie n'est pas disponible sur votre plateforme, une autre source est proposée. La mémorisation dépend des réglages de votre navigateur.</small>
+      <small>Ce choix s’applique aux lecteurs compatibles sur ce navigateur. Si la sortie n’est pas disponible sur votre plateforme, une autre source est proposée. La mémorisation dépend des réglages de votre navigateur.</small>
       <button type="button" className="clip-inline" onClick={()=>setMusicPreference(null)} disabled={!preferred}>Réinitialiser mon choix</button>
       <div style={{borderTop:"1px solid #8295ae55",paddingTop:".8rem"}}>
         <p className="eyebrow">CONNEXION DES SERVICES</p>
-        <p>La connexion d'un compte musical et la synchronisation entre appareils ne sont pas encore disponibles. Vous pouvez déjà choisir votre service sans partager vos identifiants.</p>
+        <p>La connexion d’un compte musical et la synchronisation entre appareils ne sont pas encore disponibles. Vous pouvez déjà choisir votre service sans partager vos identifiants.</p>
       </div>
     </div>
   </section>;

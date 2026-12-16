@@ -4,7 +4,7 @@ import {rooms} from "../data/rooms";
 import Image from "next/image";
 import {useEffect,useState} from "react";
 import {getRadioTracks} from "../data/media";
-import releases from "../data/seaklone-tracks.json";
+import {seaSongs} from "../data/catalog";
 import OfficialMusic from "./OfficialMusic";
 
 const songs=getRadioTracks("wolfibeat");
@@ -27,8 +27,8 @@ export default function WolfLibrary(){
     <div className="sample-led"><span aria-live="polite">{songs.find(t=>t.id===active)?.title||tabs[category]}</span><button ref={shortcut} onClick={()=>window.dispatchEvent(new Event("ltc:radio:open"))}>POCKET ↗</button></div>
     <div role="group" aria-label="Filtrer les productions">{tabs.map((label,i)=>
       <button key={label} type="button" aria-pressed={category===i} onClick={()=>select(i)}>{label}</button>)}</div>
-    <div key={category} className="wolf-pads">{category===2?releases.filter(t=>/wolfibeat/i.test(t.title)).map(t=>
-      <OfficialMusic key={t.url} provider="apple" title={t.title+" · "+t.year} url={t.url}/>):
+    <div key={category} className="wolf-pads">{category===2?seaSongs.filter(t=>/wolfibeat/i.test(t.title+" "+t.artist)).map(t=>
+      <OfficialMusic key={t.id} item={t}/>):
       songs.map((t,index)=>{
         if(t.wolfBank!==(category===0?"instrumental":"placement"))return null;
         const playing=t.id===active;
