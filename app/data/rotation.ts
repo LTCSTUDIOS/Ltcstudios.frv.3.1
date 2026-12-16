@@ -1,6 +1,6 @@
 // Priority is editorial. A release label never grants new streaming rights.
 const selection = [
-  "on-the-road", "watch", "big-bo", "crimes", "no-way",
+  "on-the-road", "watch", "big-bo", "no-way",
   "timeless", "mist4k3", "ego-death", "salomon-s-paradox", "cheating", "scandal"
 ];
 type Entry={id:string;releaseStatus?:string};

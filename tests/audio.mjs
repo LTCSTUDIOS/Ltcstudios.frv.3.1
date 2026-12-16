@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {readFileSync} from "node:fs";
+import {existsSync,readFileSync} from "node:fs";
 import {ordered,rotationLength,successor} from "../app/data/rotation.ts";
 import {laboratory,trials} from "../app/data/media-bank.ts";
 
@@ -23,7 +23,10 @@ test("Short rotations retain the entire catalogue and MY RADIO order",()=>{
     assert.equal(successor(name,list,count-1),0);
     assert.equal(successor(name,list,list.length-1),0);
   }
-  assert.ok(catalogue.some(t=>t.id==="crimes"));
+  for(const id of ["crimes","sabes","walkin-in-the-valley"]){
+    assert.ok(!catalogue.some(t=>t.id===id));
+    assert.ok(!existsSync("public/media/radio/"+id+".mp3"));
+  }
   assert.equal(rotationLength("favorites",catalogue),catalogue.length);
 });
 test("LAB requires an authorized public trial, never just an unreleased tag",()=>{
