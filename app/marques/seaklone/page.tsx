@@ -38,8 +38,9 @@ export default function SeaKlonePage() {
   const listen = latest?.links.find(link => link.label === "Écouter le projet");
 
   return (
-    <>
+    <div className={styles.odyssey}>
       <Stage className={styles.cinema+" polar"}>
+        <div className={styles.ridge} aria-hidden="true"><div/><div/></div>
         <div className={styles.identity}><p className="eyebrow">CYCLONE ARCHIVE　/　01</p><h1>SeaKlone<span>.</span></h1><p className={styles.tagline}>Dire vrai, même quand la forme tremble.</p><p className={styles.intro}>Du rap français où le piano, les silences et la voix portent des textes sur le manque et les liens qui restent.</p><Archive items={records}/></div>
         <OfficialClip featured />
         <div className={styles.actions}>
@@ -58,7 +59,7 @@ export default function SeaKlonePage() {
       {existsSync(join(process.cwd(), "public/media/studio/studies/seaklone-toi-map-v2.mp3")) && (
         <CurrentDemos demos={[{id:"toi",title:"TOI",version:"Mise à plat · MAP V2",credits:"SeaKlone · prod. Prymus · réalisation et mise à plat : Tom à la Prod",src:"/media/studio/studies/seaklone-toi-map-v2.mp3"}]}/>
       )}
-      <section id="discographie" className="projects-section content-section content-section--ink">
+      <section id="discographie" className={"projects-section content-section content-section--ink "+styles.depth}>
         <SectionHeading
           light
           eyebrow="Sélection 2026"
@@ -108,6 +109,6 @@ export default function SeaKlonePage() {
         <h2>Les productions qui nourrissent la maison.</h2>
         <div className="action-row"><TextLink href="/">← Entrée 00 / LTC Studios</TextLink><TextLink href="/beatmakers/wolfibeat">Entrée 02 / WOLFIBEAT</TextLink></div>
       </section>
-    </>
+    </div>
   );
 }

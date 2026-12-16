@@ -1,0 +1,6 @@
+.level{position:relative;isolation:isolate;overflow:hidden;color:#e3fff4;background:radial-gradient(ellipse at 62% 9%,#193d42,transparent 58%),linear-gradient(155deg,#0e121f,#070d17 48%,#0c2030)!important}
+.field{position:absolute;pointer-events:none;z-index:-1;left:-42%;right:-42%;top:3.5rem;height:22rem;transform:perspective(28rem) rotateX(42deg) scale(1.05);transform-origin:center top;background:repeating-linear-gradient(90deg,transparent 0 42px,#7aeeb851 42px 43px),repeating-linear-gradient(0deg,transparent 0 40px,#8addff55 40px 41px);mask-image:radial-gradient(ellipse,#0008,transparent 63%)}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+ .field{animation:grid-depth linear both;animation-timeline:view();animation-range:entry 0% exit 55%}
+ @keyframes grid-depth{to{transform:perspective(28rem) rotateX(50deg) scale(1.2) translateY(2rem);opacity:.35}}
+}}

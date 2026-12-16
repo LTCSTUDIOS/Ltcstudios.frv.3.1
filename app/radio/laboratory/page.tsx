@@ -1,10 +1,12 @@
 import Link from "next/link";
 import {Rift} from "../../components/Rift";
 import LabTracks from "./LabTracks";
+import styles from "./level.module.css";
 export const metadata={title:"LTC LAB · Laboratory",alternates:{canonical:"/radio/laboratory"}};
 export default function Laboratory(){
 
- return <section className="lab-world content-section">
+ return <section className={"lab-world content-section "+styles.level}>
+ <div className={styles.field} aria-hidden="true"/>
  <Link href="/radio">← LTC Radio</Link>
  <p className="eyebrow">07 / LABORATORY</p><h1>LTC LAB</h1>
  <Rift wide inside/>
