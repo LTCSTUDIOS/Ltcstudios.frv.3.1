@@ -1,3 +1,6 @@
+import {existsSync} from "node:fs";
+import {join} from "node:path";
+import StudyAudio from "../../components/StudyAudio";
 import IdentityGallery from "../../components/IdentityGallery";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -59,6 +62,13 @@ export default function TomALaProdPage() {
           <article className="brand-card"><p className="eyebrow">02 / MIX IN THE BOX</p><h3>Construire le son en continu.</h3><p>Travailler les traitements de piste et les bus pendant la session. Si nécessaire, alléger la charge du processeur en figeant les pistes traitées, tout en conservant une session modifiable.</p></article>
           <article className="brand-card"><p className="eyebrow">03 / CONTROL & FINISH</p><h3>Réécouter avant de livrer.</h3><p>La mise à plat peut déjà être proche du résultat final. Les dernières coupes, transitions, écoutes de contrôle et décisions de mastering restent adaptées au morceau et à la prestation convenue.</p></article>
         </div>
+        {existsSync(join(process.cwd(),"public/media/studio/studies/seaklone-toi-map-v2.mp3"))&&<article className="brand-card" aria-labelledby="toi-study">
+          <p className="eyebrow">TaLP / CASE STUDY 001 · MAP V2</p>
+          <h3 id="toi-study">SeaKlone — TOI</h3>
+          <p>Production : Prymus · Réalisation et mise à plat : Tom à la Prod.</p>
+          <p>Version de travail réalisée en résidence en décembre 2026. Traitements de voix, montage, balance et finition provisoire intégrés. Le niveau d’export d’origine est conservé. Ce n’est ni une sortie officielle ni un master final validé.</p>
+          <StudyAudio src="/media/studio/studies/seaklone-toi-map-v2.mp3" title="SeaKlone — TOI, mise à plat V2"/>
+        </article>}
         <h3>Comprendre le chemin du signal.</h3>
         <p>Un futur comparateur sonore permettra d’écouter le même passage avec les traitements ajoutés progressivement, à niveau comparable.</p>
         <ol>
