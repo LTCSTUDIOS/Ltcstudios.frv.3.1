@@ -3,11 +3,11 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { getIronSession } from "iron-session";
 
-import {parseMembers, resolveMember, type Member, type MemberIdentity} from "./member-model";
+import {parseMembers, rotateFounderKey, resolveMember, type Member, type MemberIdentity} from "./member-model";
 export type {Member,StudioSession} from "./member-model";
 
 export function members(): Member[] {
-  return parseMembers(process.env.LTC_MEMBERS ?? "[]");
+  return rotateFounderKey(parseMembers(process.env.LTC_MEMBERS ?? "[]"), process.env.LTC_FOUNDER_KEY_DIGEST);
 }
 
 export function available() {
