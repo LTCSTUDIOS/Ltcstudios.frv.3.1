@@ -27,3 +27,12 @@ export function reception(trial:Trial,totals?:Reception){
  if(completed>starts||replays>starts||[starts,completed,replays,favorites,...Object.values(feedback)].some(n=>!Number.isSafeInteger(n)||n<0))return null;
  return {id:trial.id,starts,completion:starts?completed/starts:null,replays,favorites,feedback:trial.feedbackEnabled?feedback:null};
 }
+
+// LAB has its own files and approvals. An entry in radio.json never opts an artist in.
+export function laboratory(entries:readonly Trial[]=trials,now=Date.now()){
+ return entries.filter(t=>eligible(t,now)&&/^[a-z0-9-]+$/.test(t.id)).map(t=>({
+   id:"lab-"+t.id, title:t.edition.title+" · "+t.edition.version,
+   artist:t.edition.artistId, src:"/media/laboratory/"+t.id+".mp3",
+   universes:[], releaseStatus:"unreleased" as const,
+ }));
+}

@@ -9,7 +9,7 @@ import Image from "next/image";
 import Link from "next/link";
 import RadioSignal from "./RadioSignal";
 import TrackCredits from "./TrackCredits";
-import {radioNames,radioRoutes,releaseStatusLabel,type RadioTrack,type RadioUniverse,type RadioStation} from "../data/media";
+import {getRadioTracks,radioNames,radioRoutes,releaseStatusLabel,type RadioTrack,type RadioUniverse,type RadioStation} from "../data/media";
 const subscribe=()=>()=>{};
 const client=()=>true;
 const server=()=>false;
@@ -45,7 +45,7 @@ export default function RadioDock({seek,adjustVolume,skin,station,track,tracks,p
  <input type="range" aria-label="Position de lecture" min={0} max={duration||1} step=".1" value={Math.min(elapsed,duration||1)} disabled={!track||!duration} onChange={e=>{seek(Number(e.target.value))}}/><div className="radio-dock__time"><span>{time(elapsed)}</span><span>{time(duration)}</span></div>
  <div className="radio-dock__transport"><button type="button" aria-label="Titre précédent" disabled={tracks.length<2} onClick={previous}>◀◀</button><button type="button" aria-label={playing?"Pause":"Lecture"} disabled={!track} onClick={toggle}>{playing?"Ⅱ":"▶"}</button><button type="button" aria-label="Titre suivant" disabled={tracks.length<2} onClick={next}>▶▶</button></div>
  <label className="radio-dock__volume">Volume radio {Math.round(volume*100)} %<input type="range" min={0} max={1} step=".01" value={volume} disabled={!track} onChange={e=>{adjustVolume(Number(e.target.value))}}/></label>
- <label className="radio-dock__station">Fréquence<select value={station} onChange={e=>{setNotice("");window.dispatchEvent(new CustomEvent("ltc:radio:station",{detail:{station:e.target.value}}))}}>{stations.map(s=><option key={s} value={s} disabled={s==="favorites"&&!favorites.length}>{radioNames[s]}</option>)}</select></label>
- {track&&<><FavoriteButton id={track.id}/><TrackCredits track={track}/></>}<Rift/><Link className="radio-dock__library" href={radioRoutes[skin]} onClick={()=>setOpen(false)}>Bibliothèque complète →</Link>{(notice||status)&&<p role="status">{notice||status}</p>}</div>}
+ <label className="radio-dock__station">Fréquence<select value={station} onChange={e=>{setNotice("");window.dispatchEvent(new CustomEvent("ltc:radio:station",{detail:{station:e.target.value}}))}}>{stations.map(s=><option key={s} value={s} disabled={s==="favorites"?!favorites.length:s==="laboratory"&&!getRadioTracks(s).length}>{radioNames[s]}</option>)}</select></label>
+ {track&&<>{station!=="laboratory"&&<FavoriteButton id={track.id}/>}<TrackCredits track={track}/></>}<Rift/><Link className="radio-dock__library" href={radioRoutes[station==="laboratory"?station:skin]} onClick={()=>setOpen(false)}>Bibliothèque complète →</Link>{(notice||status)&&<p role="status">{notice||status}</p>}</div>}
  <button ref={trigger} className="radio-dock__trigger" type="button" aria-expanded={open} aria-controls={open?"radio-dock-panel":undefined} onClick={()=>setOpen(v=>!v)}><span aria-hidden="true">{playing?"♫":"♪"}</span><small>POCKET / {medium&&!playing?medium.title:"RADIO"}</small><RadioSignal playing={playing}/><span aria-hidden="true">{open?"−":"+"}</span></button></aside>,document.body)
 }
