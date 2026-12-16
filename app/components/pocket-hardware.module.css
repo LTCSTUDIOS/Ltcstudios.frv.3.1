@@ -1,0 +1,18 @@
+.shell:global(#radio-dock-panel){box-sizing:border-box;width:min(22rem,100%);max-height:min(65dvh,33rem);padding:.8rem;border:1px solid color-mix(in srgb,var(--dock-accent),#91a7af 28%);border-bottom-width:5px;border-radius:1.55rem;background:linear-gradient(148deg,#34485a,#141f2b 30%,#0a1119 80%);box-shadow:0 .9rem 2.5rem #000b,inset 0 1px #eaffff51,inset 0 0 0 4px #08111bc5;scrollbar-width:thin;scrollbar-color:#819db3 #121d29;overscroll-behavior:contain}
+.shell::-webkit-scrollbar{width:7px}.shell::-webkit-scrollbar-track{background:#121d29;border-radius:12px}.shell::-webkit-scrollbar-thumb{background:#819db3;border:2px solid #121d29;border-radius:12px}
+.shell:global(#radio-dock-panel) :global(.radio-dock__top){margin:-.2rem -.15rem .35rem;padding:0 .3rem;background:#1a2938;border-radius:.9rem .9rem .3rem .3rem;letter-spacing:.085em}
+.shell :global(.dock-signal-line){margin:.35rem 0;padding:.3rem .4rem;border-bottom:1px solid #678da359}
+.display{display:grid;grid-template-columns:3.55rem minmax(0,1fr);align-items:center;gap:.55rem;min-height:4.2rem;padding:.42rem;border:1px solid #5b7d92;border-radius:.75rem;background:radial-gradient(ellipse at 38% 0%,#193c51,#0a1c2b 70%);box-shadow:inset 0 2px 9px #000b}
+.display :global(.radio-dock__art){width:3.55rem;height:3.55rem;aspect-ratio:1;margin:0;border-radius:.42rem;overflow:hidden}
+.display :global(.radio-dock__art) img{width:100%;height:100%;object-fit:cover}
+.display :global(.radio-dock__art)>div{min-height:0!important;padding:0!important}
+.display :global(.radio-dock__art)>div>*{display:none}
+.readout{min-width:0}.readout :global(.radio-dock__title){margin:.1rem 0;font-size:.95rem;line-height:1.15;overflow-wrap:anywhere}.readout :global(.radio-dock__artist){margin:.2rem 0;color:#c5d8e6;font-size:.71rem}.readout small{color:#92d8eb;font-size:.64rem}
+.shell:global(#radio-dock-panel)>input[type=range]{accent-color:#9bd7ed;margin:.36rem 0 0}
+.shell:global(#radio-dock-panel) :global(.radio-dock__time){margin:0}
+.shell:global(#radio-dock-panel) :global(.radio-dock__transport){width:max-content;margin:.4rem auto;display:flex;gap:.25rem;padding:.25rem;border-radius:2.5rem;background:linear-gradient(170deg,#4b6172,#263849 52%,#111d2a);border:1px solid #718a9b;box-shadow:inset 0 1px #e1f4ff77,0 3px 0 #020810}
+.shell:global(#radio-dock-panel) :global(.radio-dock__transport) button{width:44px;height:44px;min-width:44px;min-height:44px;box-shadow:0 2px 7px #0008,inset 0 1px #fff4}
+.settings{border-block-start:1px solid #6583976b;margin-top:.35rem;padding-inline:.1rem;color:#d9ebf7;font-size:.75rem}
+.settings summary{min-height:34px;display:list-item;padding:.45rem 0;cursor:pointer}.shell :global(.radio-dock__library){margin-top:.15rem}
+@media(max-width:600px){.shell:global(#radio-dock-panel){max-height:min(62dvh,30rem);padding:.58rem}.display{min-height:3.6rem;grid-template-columns:3rem minmax(0,1fr)}.display :global(.radio-dock__art){width:3rem;height:3rem}}
+@media(forced-colors:active){.shell:global(#radio-dock-panel){scrollbar-color:auto}}
