@@ -24,7 +24,7 @@ export function Library({items,label="Discographie"}:{items:Work[];label?:string
  <option value="">Automatique</option>{Object.values(musicProviders).map(name=><option key={name}>{name}</option>)}</select></label>
  <small>Favoris et préférence sur cet appareil. Extraits ou écoute selon votre accès. Les services proposés varient par œuvre.</small>
 
- <div className="music-grid" aria-label={label}>{items.map((item,i)=><OfficialMusic key={item.id} item={item} anchor={item.titles?"album-"+i:undefined}/>)}</div></div>
+ <div role="group" className="music-grid" aria-label={label}>{items.map((item,i)=><OfficialMusic key={item.id} item={item} anchor={item.titles?"album-"+i:undefined}/>)}</div></div>
 }
 
 export default function OfficialMusic({item,anchor}:{item:Work;anchor?:string}){

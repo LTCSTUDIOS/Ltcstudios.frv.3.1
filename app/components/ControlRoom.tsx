@@ -3,7 +3,7 @@ import {usePanelShortcut} from "./Stage";
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {getRadioTracks,radioTracks} from "../data/media";
-import levels from "../data/levels.json";
+import levels from "../data/pulses.json";
 import TrackCredits from "./TrackCredits";
 
 const bank=getRadioTracks("studio");

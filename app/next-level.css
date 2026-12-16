@@ -94,3 +94,5 @@ html[data-ltc-still] :is(.universe-signal,.splice:after,.tuning:after){display:n
 @media(prefers-reduced-motion:no-preference){html:not([data-ltc-still]) [data-console=tom] h2[data-inscription]::after{animation:tom-arrival .42s steps(6)}}
 @keyframes tom-arrival{from{transform:translateX(-1rem) skewX(15deg)}65%{transform:translateX(10px)}}
 .radio-track-grid>div{min-width:0}.radio-track-grid>div button{overflow-wrap:anywhere}
+.rack>details[open]{max-height:52dvh;overflow:auto;scrollbar-color:#97d5a5 #0e1410}
+.rack>details>summary{position:sticky;top:0;background:#141d19;min-height:42px;padding:.5rem}

@@ -37,7 +37,7 @@ const labels={spotify:"Spotify",amazon:"Amazon Music",apple:"Apple Music",deezer
 export const seaAlbums:Work[]=projects.filter(p=>p.owner==="SeaKlone"&&Object.hasOwn(platformDestinations,p.title)).map((p,i)=>{
  const songs=tracks.filter(t=>t.ep&&t.release===p.title);
  const destinations=platformDestinations[p.title as keyof typeof platformDestinations];
- return {id:"sea-"+i,title:p.title,artist:"SeaKlone",year:p.year,info:p.description,cover:p.cover?.src,titles:songs.map(t=>t.title),links:{
+ return {id:destinations.find(d=>d.provider==="spotify")!.url.split("/").pop()!,title:p.title,artist:"SeaKlone",year:p.year,info:p.description,cover:p.cover?.src,titles:songs.map(t=>t.title),links:{
  "Apple Music":albumUrls[i].replace("/us/","/fr/"),...Object.fromEntries(destinations.map(d=>[labels[d.provider],d.url])),
  "Toutes les plateformes":p.links.find(l=>l.label==="Écouter le projet")!.href}};
 });
