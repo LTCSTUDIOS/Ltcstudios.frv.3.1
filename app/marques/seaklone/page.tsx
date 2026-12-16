@@ -1,3 +1,4 @@
+import IdentityGallery from "../../components/IdentityGallery";
 import Link from "next/link";
 import {Stage,Archive} from "../../components/Stage";
 import OfficialClip from "../../components/OfficialClip";
@@ -123,6 +124,7 @@ export default function SeaKlonePage() {
         </div>
       </section>
 
+      <IdentityGallery universe="seaklone" />
       <ProjectBrief brand="seaklone" />
 
       <section className="next-panel content-section">
