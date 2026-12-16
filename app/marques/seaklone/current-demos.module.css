@@ -18,3 +18,16 @@
 @media(max-width:600px){.header{display:block}.badge{display:none}.deck{grid-template-columns:1fr;padding:.8rem}.plate{min-height:6rem}.transport{grid-template-columns:auto minmax(1rem,1fr);gap:.5rem}.time{grid-column:2;justify-self:end}}
 
 @media(prefers-reduced-motion:no-preference){html:not([data-ltc-still]) .deck[data-on-air=true] .scan{animation:lock-on 800ms ease-out both}@keyframes lock-on{0%{transform:translateY(-9%);opacity:.28}55%{transform:translateY(3%);opacity:.85}100%{transform:none;opacity:1}}}
+
+.deck{background:linear-gradient(164deg,#394a5d,#202e41 12%,#0b1420 55%,#111b27);border-radius:1.05rem;border:1px solid #7691a3;box-shadow:0 12px 0 #02060e,0 30px 70px #000b,inset 0 1px #bdefff77}
+.plate{border-radius:.6rem;grid-template-rows:auto minmax(0,1fr) auto;display:grid;grid-template-columns:1fr;padding:.8rem;background:linear-gradient(160deg,#20364a,#080f19 60%);box-shadow:inset 0 4px 20px #000b}
+.slot{height:.62rem;width:min(78%,14rem);border-radius:4rem;background:#020610;border-bottom:1px solid #96ecff6c;box-shadow:0 1px 5px #000;margin-bottom:.3rem}
+.discButton{cursor:pointer;appearance:none;background:transparent;border:0;color:#e5fbff;padding:0 1rem;position:relative;display:grid;place-items:center;min-height:44px}
+.disc{display:grid;place-items:center;width:clamp(5rem,15vw,9rem);aspect-ratio:1;border-radius:50%;isolation:isolate;position:relative;background:conic-gradient(from 25deg,#142c40,#7bc3da,#284353,#d3f3ff 28%,#143a50 45%,#141e33 60%,#5495ab 82%,#142c40);box-shadow:0 .6rem 1rem #000b,inset 0 0 0 1px #deffff7d}
+.disc::before{content:"";position:absolute;inset:5%;border-radius:inherit;background:repeating-radial-gradient(circle,#defaff26 0 1px,transparent 1px 4px);z-index:-1}
+.disc i{position:absolute;inset:30%;border-radius:inherit;background:#10293e;border:1px solid #aff6ff6a;z-index:-1}
+.disc strong{font:700 1.15rem ui-monospace,monospace;text-shadow:0 0 .4rem #000}
+.lcd{display:flex;justify-content:space-between;gap:.45rem;color:var(--ice);background:#071d2c;border:1px solid #497d94;box-shadow:inset 0 0 16px #2b697960;padding:.55rem .65rem;margin-bottom:.8rem;font:.72rem ui-monospace,monospace;letter-spacing:.12em}
+.badge{text-decoration:none}
+@media(prefers-reduced-motion:no-preference){html:not([data-ltc-still]) .deck[data-on-air=true] .disc{animation:disc-in .58s cubic-bezier(.15,.7,.25,1) both}@keyframes disc-in{0%{transform:translateY(14%) rotate(-12deg)}70%{transform:translateY(-13%) rotate(9deg) scaleY(.88)}100%{transform:translateY(-5%) rotate(5deg)}}}
+@media(max-width:600px){.plate{min-height:9rem}.badge{display:inline-block;margin-top:.7rem}.disc{width:5.25rem}.plateLabel{padding:.35rem}}

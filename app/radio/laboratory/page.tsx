@@ -7,6 +7,7 @@ export default function Laboratory(){
 
  return <section className={"lab-world content-section "+styles.level}>
  <div className={styles.field} aria-hidden="true"/>
+ <div className={styles.rack} aria-hidden="true"><div className={styles.bay}><small>LTC / SIGNAL ROUTING</small><span className={styles.jacks}/><span className={styles.jacks}/></div><div className={styles.bay}><small>COOLANT / CLOSED LOOP</small><span className={styles.coolant}/></div><div className={styles.bay}><small>BUS 07 / STUDIO LAB</small><span className={styles.fins}/></div></div>
  <Link href="/radio">← LTC Radio</Link>
  <p className="eyebrow">07 / LABORATORY</p><h1>LTC LAB</h1>
  <Rift wide inside/>
