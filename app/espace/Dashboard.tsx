@@ -20,7 +20,7 @@ export default function Dashboard({member}:{member:Member}) {
         <h3>{label}</h3>
         <div>
           {typeof note==="string" && note.trim() ? <p>{note}</p> :
-            label==="Administration" ? <p>Aucune commande d’administration activée.</p> :
+            label==="Administration" ? <p>Tableau de pilotage du site en lecture seule. {member.id==="tom-founder"&&member.role==="Professionnel"&&view==="tom"&&<Link href="/espace/administration">Ouvrir Founder Control →</Link>}</p> :
             label.startsWith("Projets") ? <p>{member.project}</p> :
             label==="Écoutes privées" ? <p>Les liens disponibles figurent dans votre fiche projet.</p> :
             <p>Aucune information partagée pour le moment.</p>}
