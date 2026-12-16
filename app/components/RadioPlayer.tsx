@@ -1,5 +1,6 @@
 "use client";
-import {successor} from "../data/rotation";
+import {useSlot} from "./RadioClock";
+import {programme,windowAt,successor} from "../data/rotation";
 import Link from "next/link";
 import RadioDock from "./RadioDock";
 import RadioSignal from "./RadioSignal";
@@ -11,7 +12,7 @@ export default function RadioPlayer({universe}:{universe:RadioUniverse}){
  const [manual,setManual]=useState<RadioStation|null>(null);
  const favorites=useFavorites();
  const station=manual??universe,tracks=getRadioTracks(station,favorites);
- const [selection,setSelection]=useState<{station:RadioStation;index:number}>({station:"ltc",index:0});
+ const [selection,setSelection]=useState<{station:RadioStation;index:number}|null>(null);
  const [playing,setPlaying]=useState(false);const [status,setStatus]=useState("");
  const audio=useRef<HTMLAudioElement>(null),resume=useRef(false);
  useEffect(()=>{
@@ -25,7 +26,8 @@ export default function RadioPlayer({universe}:{universe:RadioUniverse}){
  const positions=useRef(new Map<string,number>());
  const last=useRef(new Map<RadioStation,number>());
  const restore=useRef(0);
- const index=selection.station===station?Math.min(selection.index,Math.max(0,tracks.length-1)):0;
+ const slot=useSlot();
+ const index=selection?.station===station?Math.min(selection.index,Math.max(0,tracks.length-1)):(programme(station,tracks,slot)[0]??0);
  const track=tracks[index],src=track?.src;
  useEffect(()=>{
    function choose(e:Event){const detail=(e as CustomEvent<RadioStation|Tune>).detail;const t=typeof detail==="string"?{station:detail}:detail;
@@ -35,7 +37,7 @@ export default function RadioPlayer({universe}:{universe:RadioUniverse}){
    if(t.station==="favorites"&&!list.length){setStatus("Ajoutez des titres à vos favoris.");return;}
    const a=audio.current;
    if(t.index===undefined&&document.getElementById("ltc-radio-player")?.dataset.station===t.station){if(t.play&&a)void a.play().catch(()=>setStatus("Appuyez sur lecture pour démarrer."));return;}
-   const i=t.index===undefined?(last.current.get(t.station)??0):Number.isInteger(t.index)&&t.index!>=0&&t.index!<list.length?t.index!:0;
+   const i=t.index===undefined?(last.current.get(t.station)??programme(t.station,list,windowAt(Date.now()))[0]??0):Number.isInteger(t.index)&&t.index!>=0&&t.index!<list.length?t.index!:0;
    const target=list[i];
    if(a&&target&&a.getAttribute("src")!==target.src)restore.current=t.index===undefined?(positions.current.get(target.id)??0):0;
    resume.current=Boolean(list.length&&(t.play||audio.current&&!audio.current.paused));
@@ -51,11 +53,11 @@ export default function RadioPlayer({universe}:{universe:RadioUniverse}){
    return()=>{window.removeEventListener("ltc:video",silence);document.removeEventListener("volumechange",pauseVideo,true);window.removeEventListener("ltc:radio:station",choose);window.removeEventListener("ltc:radio:follow",follow);document.removeEventListener("play",pauseVideo,true);};
  },[]);
  useEffect(()=>{const a=audio.current;if(resume.current&&src&&a){resume.current=false;void a.play().catch(()=>setStatus("Appuyez sur lecture pour démarrer."))}},[src]);
- function move(offset:number,ended=false){restore.current=0;if(!tracks.length)return;resume.current=ended||Boolean(audio.current&&!audio.current.paused);const next=ended?successor(station,tracks,index):(index+offset+tracks.length)%tracks.length;
+ function move(offset:number,ended=false){restore.current=0;if(!tracks.length)return;resume.current=ended||Boolean(audio.current&&!audio.current.paused);const next=successor(station,tracks,index,offset);
  if(next<0){resume.current=false;return;}if(next===index){if(audio.current&&resume.current){audio.current.currentTime=0;void audio.current.play().catch(()=>setStatus("Appuyez sur lecture pour démarrer."))}resume.current=false;return;}setSelection({station,index:next});setStatus("")}
  return <><div id="ltc-radio-player" data-station={station} data-track={track?.id} data-skin={universe} data-pinned={manual!==null} data-playing={playing} className="ltc-radio" aria-label={radioNames[station]}><div className="header-radio-mark"><RadioSignal playing={playing}/></div><div className="ltc-radio__copy">
- <Link href={radioRoutes[station==="laboratory"?station:universe]}><strong>{radioNames[station]}</strong><small className="header-radio-state">{playing?"ON AIR":"STANDBY"}</small></Link>
- {track?<><span>{track.artist} — {track.title}</span><audio ref={audio} src={src} hidden preload="none" aria-label={track.title} onLoadedMetadata={e=>{const a=e.currentTarget;if(restore.current>0&&restore.current<a.duration-.5)a.currentTime=restore.current;restore.current=0}} onTimeUpdate={e=>{const a=e.currentTarget;if(a.currentTime>0&&!a.ended&&a.currentSrc.endsWith(track.src)){last.current.set(station,index);positions.current.set(track.id,a.currentTime)}}} onPause={()=>setPlaying(false)} onEmptied={()=>setPlaying(false)} onPlay={()=>{setPlaying(true);setManual(station);window.dispatchEvent(new Event("ltc:audio"));document.querySelectorAll("video").forEach(v=>{if(!v.muted)v.pause()});setStatus("")}} onError={()=>setStatus("Audio indisponible")} onEnded={()=>{positions.current.delete(track.id);move(1,true)}}/><button type="button" className="compact-play" aria-label={playing?"Pause radio":"Lecture radio"} onClick={()=>{const a=audio.current;if(!a)return;if(a.paused)void a.play().catch(()=>setStatus("Lecture indisponible"));else a.pause()}}>{playing?"Ⅱ":"▶"}</button></>:<span>Programmation à venir</span>}
+ <Link href={radioRoutes[station]}><strong>{radioNames[station]}</strong><small className="header-radio-state">{playing?"ON AIR":"STANDBY"}</small></Link>
+ {track?<><span>{track.artist} — {track.title}</span><audio ref={audio} src={src} hidden preload="none" aria-label={track.title} onLoadedMetadata={e=>{const a=e.currentTarget;if(restore.current>0&&restore.current<a.duration-.5)a.currentTime=restore.current;restore.current=0}} onTimeUpdate={e=>{const a=e.currentTarget;if(a.currentTime>0&&!a.ended&&a.currentSrc.endsWith(track.src)){last.current.set(station,index);positions.current.set(track.id,a.currentTime)}}} onPause={()=>setPlaying(false)} onEmptied={()=>setPlaying(false)} onPlay={()=>{setSelection({station,index});setPlaying(true);setManual(station);window.dispatchEvent(new Event("ltc:audio"));document.querySelectorAll("video").forEach(v=>{if(!v.muted)v.pause()});setStatus("")}} onError={()=>setStatus("Audio indisponible")} onEnded={()=>{positions.current.delete(track.id);move(1,true)}}/><button type="button" className="compact-play" aria-label={playing?"Pause radio":"Lecture radio"} onClick={()=>{const a=audio.current;if(!a)return;if(a.paused)void a.play().catch(()=>setStatus("Lecture indisponible"));else a.pause()}}>{playing?"Ⅱ":"▶"}</button></>:<span>Programmation à venir</span>}
  {status&&<span role="status">{status}</span>}</div>
  <button type="button" className="header-radio-open" aria-label="Ouvrir les commandes radio" onClick={()=>window.dispatchEvent(new Event("ltc:radio:open"))}>＋</button>
  {tracks.length>1&&<div className="radio-skip"><button type="button" onClick={()=>move(-1)} aria-label="Morceau précédent">‹</button><button type="button" onClick={()=>move(1)} aria-label="Morceau suivant">›</button></div>}

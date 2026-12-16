@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {existsSync,readFileSync} from "node:fs";
-import {ordered,rotationLength,successor} from "../app/data/rotation.ts";
+import {ordered,programme,successor,windowAt,nextAt,register} from "../app/data/rotation.ts";
 import {laboratory,trials} from "../app/data/media-bank.ts";
 
 const catalogue=JSON.parse(readFileSync("app/data/radio.json","utf8"));
@@ -17,17 +17,35 @@ test("Short rotations retain the entire catalogue and MY RADIO order",()=>{
     const original=catalogue.filter(t=>name==="ltc"||t.universes.includes(name));
     const list=ordered(original);
     assert.deepEqual(new Set(list),new Set(original));
-    const count=rotationLength(name,list);
-    assert.ok(count>0 && count<=5);
-    assert.ok(!list.slice(0,count).some(t=>t.releaseStatus==="unreleased"));
-    assert.equal(successor(name,list,count-1),0);
-    assert.equal(successor(name,list,list.length-1),0);
+    for(let slot=169000;slot<169250;slot++){
+      const now=programme(name,list,slot);
+      const next=programme(name,list,slot+1);
+      assert.ok(now.length>0&&now.length<=5);
+      assert.deepEqual(now,programme(name,list,slot));
+      assert.equal(new Set([...now,...next]).size,now.length+next.length);
+      assert.equal(successor(name,list,now.at(-1),1,slot),now[0]);
+      assert.equal(successor(name,list,now[0],-1,slot),now.at(-1));
+      assert.equal(successor(name,list,now[0],1,slot+1),next[0]);
+    }
   }
   for(const id of ["crimes","sabes","walkin-in-the-valley"]){
     assert.ok(!catalogue.some(t=>t.id===id));
     assert.ok(!existsSync("public/media/radio/"+id+".mp3"));
   }
-  assert.equal(rotationLength("favorites",catalogue),catalogue.length);
+  assert.deepEqual(programme("favorites",catalogue,8),catalogue.map((_,i)=>i));
+});
+test("UTC boundaries, rights, weights and isolated station seeds",()=>{
+  const edge=Date.parse("2026-12-15T00:00:00Z");
+  assert.equal(nextAt(windowAt(edge-1)),edge);
+  assert.equal(windowAt(edge+10800000),windowAt(edge)+1);
+  const denied=["unknown","crimes","sabes","walkin-in-the-valley","seaklone-toi-map-v2"].map(id=>({id}));
+  denied.push({id:"watch",releaseStatus:"unreleased"});
+  for(const station of ["ltc","favorites"]) assert.deepEqual(programme(station,denied,42),[]);
+  assert.notDeepEqual(programme("ltc",catalogue,5),programme("studio",catalogue,5));
+  const hits=w=>Array.from({length:500},(_,slot)=>programme("ltc",catalogue,slot,5,{watch:w})).filter(q=>q.some(i=>catalogue[i].id==="watch")).length;
+  assert.equal(hits(0),0);
+  assert.ok(hits(8)>hits(1));
+  assert.ok(catalogue.every(t=>register[t.id].status==="PUBLIC"&&existsSync("public"+t.src)));
 });
 test("LAB requires an authorized public trial, never just an unreleased tag",()=>{
   const trial={id:"test",approval:"authorized",access:"public",submittedByArtist:true,
