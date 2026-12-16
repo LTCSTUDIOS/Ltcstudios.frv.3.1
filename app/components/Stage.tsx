@@ -42,21 +42,25 @@ export function Archive({items,cinematic=false}:{items:Sleeve[];cinematic?:boole
    const dialog=viewer.current;
    if(!dialog)return;
    if(cinematic){
-     const r=e.currentTarget.getBoundingClientRect();
+     const r=(e.currentTarget.querySelector(".case-face")??e.currentTarget).getBoundingClientRect();
+     dialog.setAttribute("data-flight","");
+     dialog.style.setProperty("--record-scale",String(Math.max(.24,Math.min(1,r.width/Math.min(208,Math.max(120,window.innerWidth*.24))))));
      dialog.style.setProperty("--record-x", (r.left+r.width/2-window.innerWidth/2)+"px");
      dialog.style.setProperty("--record-y", (r.top+r.height/2-window.innerHeight/2)+"px");
    }
    setPosition(i);dialog.showModal();
  }
+ function step(offset:number){ viewer.current?.removeAttribute("data-flight");setPosition((position+items.length+offset)%items.length); }
  if(!item)return null;
  return <div className="archive">
  <div className="sleeves">{items.map((entry,i)=><button type="button" key={entry.title} aria-label={"Examiner "+entry.title} onClick={e=>examine(e,i)}><Case item={entry} index={i}/></button>)}</div>
  <dialog ref={viewer} className={cinematic?record.modal:undefined} aria-label="Pochettes et titres" onClick={e=>{if(e.target===viewer.current) viewer.current?.close()}}>
- <div><form method="dialog"><button>Fermer ×</button></form>
+ {cinematic&&<span className={record.flightCover} key={"flight-"+item.title} aria-hidden="true">{item.cover&&<Image src={item.cover} alt="" width={300} height={300}/>}</span>}
+ <div className={cinematic?record.panel:undefined}><form method="dialog"><button>Fermer ×</button></form>
  {cinematic?<div key={item.title} className={record.presentation} aria-hidden="true"><div className={record.jewel}><div className={record.disc}><b>{String(position+1).padStart(2,"0")}</b></div><div className={record.lid}>{item.cover?<Image src={item.cover} alt="" width={300} height={300}/>:<span>{item.title}</span>}</div></div></div>:<div key={item.title} className="unpack"><Case item={item} index={position}/></div>}
  <h2 aria-live="polite">{item.title}</h2><ol>{item.tracks?.map(t=><li key={t}>{t}</li>)}</ol>
- <nav><button onClick={()=>setPosition((position+items.length-1)%items.length)} aria-label="Disque précédent">←</button>
+ <nav><button onClick={()=>step(-1)} aria-label="Disque précédent">←</button>
  <a href={"#album-"+position} onClick={()=>viewer.current?.close()}>Accéder au lecteur ↓</a>
- <button onClick={()=>setPosition((position+1)%items.length)} aria-label="Disque suivant">→</button></nav>
+ <button onClick={()=>step(1)} aria-label="Disque suivant">→</button></nav>
  </div></dialog></div>
 }
