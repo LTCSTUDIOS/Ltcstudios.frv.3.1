@@ -62,3 +62,13 @@ export function upcomingSessions(member: Member, now: number): StudioSession[] {
 export function isFounder(member?: Pick<Member, "id" | "role" | "dashboard">) {
   return member?.id === "tom-founder" && member.role === "Professionnel" && member.dashboard === "tom";
 }
+
+// LTC_MEMBERS is a write-only sensitive registry in Vercel. Rotate only the
+// existing founder's digest, never create an account or grant a role here.
+export function rotateFounderKey(list: Member[], digest: string | undefined): Member[] {
+  if (digest === undefined) return list;
+  const valid = /^[a-f0-9]{64}$/.test(digest) &&
+    !list.some(member => !isFounder(member) && member.digest === digest);
+  if (!valid) return list.filter(member => !isFounder(member));
+  return list.map(member => isFounder(member) ? {...member, digest} : member);
+}
