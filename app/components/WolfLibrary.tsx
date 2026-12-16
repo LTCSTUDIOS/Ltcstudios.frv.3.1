@@ -6,6 +6,7 @@ import {useEffect,useState} from "react";
 import {getRadioTracks} from "../data/media";
 import {seaSongs} from "../data/catalog";
 import OfficialMusic from "./OfficialMusic";
+import styles from "./wolf-sampler.module.css";
 
 const songs=getRadioTracks("wolfibeat");
 const tabs=["Instrumentales","Placements","Sorties officielles"];
@@ -22,9 +23,10 @@ export default function WolfLibrary(){
     sync();
     return ()=>observer.disconnect();
   },[]);
-  return <section className="wolf-bank sampler stage" id="productions" aria-labelledby="bank-title">
+  return <section className={"wolf-bank sampler stage "+styles.chassis} id="productions" aria-labelledby="bank-title">
+    <div className={styles.plate}><div><strong>WOLFIBEAT</strong><small>WB / SAMPLER ROOM · SOUND SUPPLY</small></div><div className={styles.stamp}>LTC STUDIOS<br/>DIGITAL INSTRUMENT</div></div>
     <h3 id="bank-title">Sampler Room</h3>
-    <div className="sample-led"><span aria-live="polite">{songs.find(t=>t.id===active)?.title||tabs[category]}</span><button ref={shortcut} onClick={()=>window.dispatchEvent(new Event("ltc:radio:open"))}>POCKET ↗</button></div>
+    <div className={"sample-led "+styles.lcd}><div className={styles.readout} aria-live="polite"><small><i aria-hidden="true" className={styles.lamp} data-on={Boolean(songs.find(t=>t.id===active))}/>{songs.find(t=>t.id===active)?"PLAYBACK":"BANK SELECT"}</small><strong>{songs.find(t=>t.id===active)?.title||tabs[category]}</strong></div><button type="button" ref={shortcut} onClick={()=>window.dispatchEvent(new Event("ltc:radio:open"))}>POCKET ↗</button></div>
     <div role="group" aria-label="Filtrer les productions">{tabs.map((label,i)=>
       <button key={label} type="button" aria-pressed={category===i} onClick={()=>select(i)}>{label}</button>)}</div>
     <div key={category} className="wolf-pads">{category===2?seaSongs.filter(t=>/wolfibeat/i.test(t.title+" "+t.artist)).map(t=>
