@@ -1,3 +1,4 @@
+import LaunchInterest from "../components/LaunchInterest";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "../components/Elements";
@@ -24,8 +25,10 @@ export default function MerchPage(){
        <div><p className="eyebrow">Édition / En préparation</p><h3>{c.title}</h3><p>{c.description}</p></div>
        {progress!==null?<div><p>{c.confirmedUnits} / {c.target} éditions · {progress} %</p><progress aria-label={"Progression "+c.title} max={100} value={progress} style={{width:"100%",accentColor:"currentColor"}}/></div>:<div><div aria-hidden="true" style={{height:8,borderRadius:4,border:"1px solid currentColor",opacity:.45}}/><p>{c.target ? "Objectif du lot : "+c.target+" exemplaires. Commandes non ouvertes." : "Objectif et compteur non activés."}</p></div>}
        <small>{c.id==="seaklone-residents-cd"?"Numérotation continue · Envoi par lots de 15 après ouverture des commandes.":c.universe==="seaklone"?"Expéditions groupées envisagées autour du 15 et de la fin du mois.":"Fabrication après validation du seuil, des conditions et du fournisseur."}</small>
+       <LaunchInterest topic={c.title}/>
       </article>})}</div>
     </section>
+    <section className="content-section" aria-labelledby="digital-editions"><p className="eyebrow">LTC / DIGITAL EDITIONS</p><h2 id="digital-editions">Les œuvres en édition numérique.</h2><p>Éditions audio, livrets et contenus complémentaires en préparation. Aucun téléchargement payant ni commande ouverte.</p><LaunchInterest topic="Éditions musicales numériques LTC Studios"/><Link className="text-link" href="/academy">Guides et ressources Academy →</Link></section>
     <section className="content-section" aria-label="Collections en préparation">
       <div className="brand-grid">
         {collections.map(item=><article className="brand-card merch-collection" id={item.id} key={item.id}>
