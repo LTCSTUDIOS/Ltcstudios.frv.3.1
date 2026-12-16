@@ -49,6 +49,20 @@ export default function TomALaProdPage() {
       <section className="content-section" aria-labelledby="hq-title"><p className="eyebrow">HQ / SIGNAL CHAIN</p><h2 id="hq-title">Un studio hybride. Pas une collection de gadgets.</h2><p>Le studio principal s'appuie sur une Antelope Discrete 8 Pro Synergy Core, une chaîne analogique modulaire au format 500 et des outils numériques de production, d'édition et de mixage. Le choix du micro et des traitements dépend de la voix, du morceau et de l'intention artistique.</p><p>Le parc comprend notamment le RØDE NT2-A, le Shure SM7B et l'Antelope Edge Duo. Ce dernier permet d'explorer plusieurs signatures de microphones et directivités grâce à la modélisation Antelope. </p><a className="text-link" href="https://en.antelopeaudio.com/products/edge-duo/" target="_blank" rel="noopener noreferrer">Découvrir la technologie de modélisation ↗</a></section>
       <StudioEquipment />
       <section className="content-section" aria-labelledby="method-talp"><p className="eyebrow">HUMAN / CRAFT</p><h2 id="method-talp">L'oreille avant la machine.</h2><p>Dix ans de musique, d’expérimentation et de recherche sonore. Mon parcours mêle pratique indépendante, développement de mon propre studio, rencontres artistiques et expériences professionnelles, dont un stage en studio en 2026. Artiste, producteur et ingénieur du son, j’aborde chaque morceau avec cette double sensibilité : celle du créateur et celle du technicien.</p><p>Je travaille autant sur la confiance et l'interprétation que sur la précision du signal. L'objectif : une session fluide, un son identifiable et des fichiers propres pour la suite du projet.</p><Link className="text-link" href="/ingenieurs-son/tom-a-la-prod/radio">Écouter les réalisations →</Link></section>
+      <section id="mise-a-plat" className="content-section" aria-labelledby="talp-map-title">
+        <p className="eyebrow">TaLP / WORK IN PROGRESS</p>
+        <h2 id="talp-map-title">La mise à plat. Avant le mix final.</h2>
+        <p>Une première version d’écoute pour saisir l’intention du morceau pendant la création. On cherche la cohérence de l’interprétation, de l’arrangement et de l’équilibre général, sans confondre cette étape avec un mix ou un master définitif.</p>
+        <div className="brand-grid">
+          <article className="brand-card"><p className="eyebrow">01 / CAPTURE</p><h3>Garder l’énergie.</h3><p>Fixer les prises, le placement de voix et les choix artistiques qui donnent son identité au morceau.</p></article>
+          <article className="brand-card"><p className="eyebrow">02 / LISTEN</p><h3>Écouter le morceau.</h3><p>Repérer les transitions, les passages à reprendre et les intentions de balance. Conserver une écoute témoin datée.</p></article>
+          <article className="brand-card"><p className="eyebrow">03 / NEXT</p><h3>Préparer la finition.</h3><p>Décider avec l’artiste de ce qui doit rester, évoluer ou être réenregistré avant le mix.</p></article>
+        </div>
+        <p className="eyebrow">Exemple d’écoute · En préparation</p>
+        <p>Une étude de cas sonore sera ajoutée après validation de la version et des autorisations de diffusion.</p>
+        <Link className="text-link" href="/ingenieurs-son/tom-a-la-prod/academy">Approfondir la méthode avec TaLP Academy →</Link>
+      </section>
+
       <section className="brand-manifesto content-section">
         <div className="brand-manifesto__title">
           <p className="eyebrow">Univers 03</p>
