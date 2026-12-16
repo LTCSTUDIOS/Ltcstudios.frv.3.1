@@ -599,5 +599,31 @@
         "name": "TaLP"
       }
     ]
+  },
+  {
+    "id": "seaklone-toi-map-v2",
+    "title": "TOI — MAP V2",
+    "artist": "SeaKlone · prod. Prymus",
+    "universes": [
+      "seaklone",
+      "studio"
+    ],
+    "src": "/media/studio/studies/seaklone-toi-map-v2.mp3",
+    "releaseStatus": "unreleased",
+    "credits": [
+      {
+        "role": "performance",
+        "name": "SeaKlone"
+      },
+      {
+        "role": "production",
+        "name": "Prymus"
+      },
+      {
+        "role": "direction",
+        "name": "Tom à la Prod"
+      }
+    ],
+    "organization": "LTC Studios"
   }
 ]
