@@ -1,9 +1,9 @@
 import {execFileSync} from "node:child_process";
 import {readFileSync,writeFileSync} from "node:fs";
-// Only the published studio playlist. 125 ms stereo RMS buckets, -45 to 0 dBFS.
+// Only explicitly catalogued public radio files. 125 ms stereo RMS buckets, -45 to 0 dBFS.
 const levels={};
 for(const track of JSON.parse(readFileSync("app/data/radio.json","utf8"))){
- if(!track.universes.includes("studio")||!/^\/media\/radio\/[a-z0-9-]+\.mp3$/.test(track.src))continue;
+ if(!/^\/media\/radio\/[a-z0-9-]+\.mp3$/.test(track.src))continue;
  const buffer=execFileSync("ffmpeg",["-v","error","-i","public"+track.src,"-ac","2","-ar","16000","-f","s16le","-"],{maxBuffer:64000000});
  let result="";
  for(let i=0;i+8000<=buffer.length;i+=8000){
@@ -15,4 +15,6 @@ for(const track of JSON.parse(readFileSync("app/data/radio.json","utf8"))){
  }
  levels[track.id]=result;
 }
-writeFileSync("app/data/levels.json",JSON.stringify(levels)+"\n");
+writeFileSync("app/data/pulses.json",JSON.stringify(levels)+"\n");
+const studio=JSON.parse(readFileSync("app/data/radio.json","utf8")).filter(t=>t.universes.includes("studio"));
+writeFileSync("app/data/levels.json",JSON.stringify(Object.fromEntries(studio.map(t=>[t.id,levels[t.id]])))+"\n");

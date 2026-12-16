@@ -1,45 +1,67 @@
 "use client";
-import {useEffect,useState} from "react";
+import {MediaSlot,stopMedium} from "./PocketMedia";
+import {musicProviders,useMusicPreference,setMusicPreference,type MusicProvider} from "./MusicPreferences";
 import Image from "next/image";
-import {musicProviders as names, useMusicPreference, setMusicPreference, type MusicProvider as Provider} from "./MusicPreferences";
-type Source={provider:Provider;url:string};
-type Props={title:string;provider:"apple"|"spotify";url:string;artist?:string;cover?:string;alternatives?:Source[]};
-function getEmbed(source:Source){
- if(source.provider==="apple")return source.url.replace("https://music.apple.com/","https://embed.music.apple.com/");
- if(source.provider==="spotify")return "https://open.spotify.com/embed"+new URL(source.url).pathname;
- return null;
+import {useEffect,useRef,useState,useSyncExternalStore} from "react";
+import type {Work} from "../data/catalog";
+import {radioTracks} from "../data/media";
+
+function subscribe(update:()=>void){
+ window.addEventListener("storage",update);window.addEventListener("ltc:library",update);
+ return()=>{window.removeEventListener("storage",update);window.removeEventListener("ltc:library",update)};
 }
-export default function OfficialMusic({title,provider,url,artist,cover,alternatives=[]}:Props){
- const [active,setActive]=useState(false);
- const [blocked,setBlocked]=useState(false);
- const preferred=useMusicPreference();
- const sources:Source[]=[{provider,url},...alternatives.filter(s=>s.provider!==provider)];
- const selected=sources.find(s=>s.provider===preferred)??sources[0];
- const embed=getEmbed(selected);
+export function useLibrary(key:string){
+ const name="ltc.library."+key;
+ const value=useSyncExternalStore(subscribe,()=>{try{return localStorage.getItem(name)||""}catch{return ""}},()=>"");
+ const save=(next:string)=>{try{if(next)localStorage.setItem(name,next);else localStorage.removeItem(name);window.dispatchEvent(new Event("ltc:library"));return true}catch{return false}};
+ return [value,save] as const;
+}
+
+export function Library({items,label="Discographie"}:{items:Work[];label?:string}){
+ const choice=useMusicPreference(),preferred=choice?musicProviders[choice]:"";
+ return <div className="music-library">
+ <label>Plateforme préférée<select value={preferred} onChange={e=>setMusicPreference((Object.keys(musicProviders) as MusicProvider[]).find(k=>musicProviders[k]===e.target.value)??null)}>
+ <option value="">Automatique</option>{Object.values(musicProviders).map(name=><option key={name}>{name}</option>)}</select></label>
+ <small>Favoris et préférence sur cet appareil. Extraits ou écoute selon votre accès. Les services proposés varient par œuvre.</small>
+
+ <div role="group" className="music-grid" aria-label={label}>{items.map((item,i)=><OfficialMusic key={item.id} item={item} anchor={item.titles?"album-"+i:undefined}/>)}</div></div>
+}
+
+export default function OfficialMusic({item,anchor}:{item:Work;anchor?:string}){
+ const {id,artist,title,links,cover}=item;
+ const choice=useMusicPreference(),preferred=choice?musicProviders[choice]:"",[favorite,save]=useLibrary("fav."+id);
+ const [active,setActive]=useState("");
+ const [notice,setNotice]=useState("");
+ const [failed,setFailed]=useState(false);
+ const dialog=useRef<HTMLDialogElement>(null);
+ const local=radioTracks.findIndex(t=>t.id===item.radioId);
+ const canEmbed=(key:string)=>key==="Spotify"?links[key]?.startsWith("https://open.spotify.com/album/"):key==="Apple Music"&&links[key]?.startsWith("https://music.apple.com/fr/album/");
+ const service=Object.hasOwn(links,preferred)?preferred:Object.keys(links).find(canEmbed)||Object.keys(links)[0];
+ const primary=canEmbed(service)?service:Object.keys(links).find(canEmbed);
+ const url=links[active];
+ const embed=url&&(active==="Spotify"?"https://open.spotify.com/embed"+new URL(url).pathname:url.replace("https://music.apple.com/","https://embed.music.apple.com/"));
  useEffect(()=>{
-  const close=()=>setActive(false);
-  const onMusic=(e:Event)=>{if((e as CustomEvent<string>).detail!==selected.url)close()};
-  const onBlock=(e:SecurityPolicyViolationEvent)=>{if(embed&&e.disposition==="enforce"&&e.effectiveDirective==="frame-src"&&e.blockedURI.startsWith(new URL(embed).origin)){close();setBlocked(true)}};
-  window.addEventListener("ltc:audio",close);window.addEventListener("ltc:video",close);window.addEventListener("ltc:official-music",onMusic);document.addEventListener("securitypolicyviolation",onBlock);
-  return()=>{window.removeEventListener("ltc:audio",close);window.removeEventListener("ltc:video",close);window.removeEventListener("ltc:official-music",onMusic);document.removeEventListener("securitypolicyviolation",onBlock)};
- },[selected.url,embed]);
- useEffect(()=>{setActive(false);setBlocked(false)},[selected.url]);
- const stopOther=()=>{window.dispatchEvent(new Event("ltc:video"));window.dispatchEvent(new CustomEvent("ltc:official-music",{detail:selected.url}))};
- const choose=(p:Provider)=>setMusicPreference(p);
- return <article style={{padding:".8rem",border:"1px solid #8295ae66",borderRadius:8,minWidth:0}}>
-  <div style={{display:"grid",gridTemplateColumns:"minmax(58px,96px) minmax(0,1fr)",gap:".85rem",alignItems:"center"}}>
-   <div style={{aspectRatio:"1",overflow:"hidden",border:"1px solid #8295ae66",display:"grid",placeItems:"center",background:"#10151d",color:"#d5dce7",textAlign:"center"}}>
-    {cover?<Image src={cover} alt={"Pochette de "+title} width={96} height={96} style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<span style={{fontSize:".7rem",padding:".3rem"}}>VISUEL À VENIR</span>}
-   </div>
-   <div style={{minWidth:0}}>{artist&&<p className="eyebrow" style={{margin:0}}>{artist}</p>}<h3 style={{margin:".2rem 0",overflowWrap:"anywhere"}}>{title}</h3>
-   <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:".6rem"}}>
-    {embed?<button type="button" className="clip-inline" aria-expanded={active} onClick={()=>{if(active)setActive(false);else{stopOther();setActive(true);setBlocked(false)}}}>{active?"Fermer":"▶ Écouter"}</button>:<a className="clip-inline" href={selected.url} onClick={()=>{stopOther();setActive(false)}} target="_blank" rel="noopener noreferrer">Écouter sur {names[selected.provider]} ↗</a>}
-    {sources.length>1?<select aria-label={"Plateforme pour "+title} value={selected.provider} onChange={e=>choose(e.target.value as Provider)} style={{maxWidth:"100%",minWidth:0,font:"inherit",fontSize:".78rem",background:"#10151d",color:"#e5e9f1",border:"1px solid #8295ae88",padding:".4rem"}}>{sources.map(s=><option key={s.provider} value={s.provider}>{names[s.provider]}</option>)}</select>:<span style={{fontSize:".75rem"}}>{names[selected.provider]}</span>}
-   </div>
-   {embed&&<a className="text-link" style={{fontSize:".78rem"}} href={selected.url} onClick={()=>{stopOther();setActive(false)}} target="_blank" rel="noopener noreferrer">Ouvrir sur {names[selected.provider]} ↗</a>}
-   </div>
-  </div>
-  {active&&embed&&<><iframe key={embed} title={title+" — lecteur officiel"} src={embed} width="100%" height={selected.provider==="apple"?450:152} style={{border:0,maxWidth:"100%",marginTop:".7rem"}} allow="encrypted-media; fullscreen; picture-in-picture" loading="lazy"/><small>Lecture selon les conditions de {names[selected.provider]}.</small></>}
-  {blocked&&<p role="status">Lecteur bloqué. Utilisez le lien vers la plateforme.</p>}
+  if(!active)return;
+  const close=()=>setActive("");
+  const blocked=(e:SecurityPolicyViolationEvent)=>{if(e.disposition==="enforce"&&e.effectiveDirective==="frame-src"&&e.blockedURI.startsWith(new URL(embed).origin)){close();setNotice("Lecteur bloqué. Utilisez le lien direct.")}};
+  window.addEventListener("ltc:audio",close);window.addEventListener("ltc:video",close);window.addEventListener("ltc:official-music",close);document.addEventListener("securitypolicyviolation",blocked);
+  return()=>{window.removeEventListener("ltc:audio",close);window.removeEventListener("ltc:video",close);window.removeEventListener("ltc:official-music",close);document.removeEventListener("securitypolicyviolation",blocked)};
+ },[active,embed]);
+ function quiet(){stopMedium();window.dispatchEvent(new Event("ltc:video"));window.dispatchEvent(new CustomEvent("ltc:official-music",{detail:id}))}
+ function play(key:string){quiet();setNotice("");setActive(key)}
+ return <article className="music-card" id={anchor||"work-"+id}>
+ <div className="music-sleeve">
+ {cover&&!failed?<Image src={cover} unoptimized alt={"Pochette de "+title} width={280} height={280} onError={()=>setFailed(true)}/>:<div className="record-mark" aria-hidden="true">{artist==="SKYLEN."?"SKY":"LTC"}<br/>RELEASE</div>}
+ <div><small>{artist} {item.year&&"· "+item.year}</small><h3>{title}</h3>
+ <button className="work-info" onClick={()=>dialog.current?.showModal()}>Fiche de l’œuvre</button></div></div>
+ <div className="music-keys">
+ {active?<button className="clip-inline" onClick={()=>{stopMedium(embed);setActive("")}}>Fermer</button>:local>=0?<button className="clip-inline" onClick={()=>window.dispatchEvent(new CustomEvent("ltc:radio:station",{detail:{station:"ltc",index:local,play:true}}))}>▶ LTC</button>:primary&&<button className="clip-inline" aria-label={"Écouter "+title+" sur "+primary} onClick={()=>play(primary)}>▶ Écouter</button>}
+ <button aria-pressed={!!favorite} aria-label={"Favori · "+title} onClick={()=>setNotice(save(favorite?"":"1")?"":"Stockage local indisponible.")}>{favorite?"♥":"♡"}</button>
+ <details><summary aria-label={"Plateformes · "+title}>•••</summary><div>{Object.keys(links).map(key=><div key={key}><a href={links[key]} target="_blank" rel="noopener noreferrer" onClick={quiet}>{key} ↗</a>{canEmbed(key)&&<button aria-label={"Intégrer "+key} onClick={e=>{e.currentTarget.closest("details")!.open=false;play(key)}}>▶</button>}</div>)}</div></details>
+ </div>
+ <a className="music-direct" href={links[service]} onClick={quiet} target="_blank" rel="noopener noreferrer">{service} ↗</a>
+ {active&&<MediaSlot source={embed} service={active} title={title} artist={artist} onClose={()=>setActive("")}><iframe title={title+" — "+active} src={embed} width="100%" height={active==="Spotify"?152:450} allow="encrypted-media; fullscreen; picture-in-picture"/></MediaSlot>}
+ {notice&&<small role="status">{notice}</small>}
+ <dialog ref={dialog} aria-label={title}><form method="dialog"><button>Fermer ×</button></form><h3>{title}</h3><p>{artist} {item.year}</p>{item.info&&<p>{item.info}</p>}<ol>{item.titles?.map(t=><li key={t}>{t}</li>)}</ol><a href={links[service]} onClick={quiet} target="_blank" rel="noopener noreferrer">{service} ↗</a></dialog>
  </article>
 }

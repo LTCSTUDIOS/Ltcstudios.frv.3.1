@@ -10,6 +10,7 @@ import styles from "../components/carnet.module.css";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Mon espace", alternates: { canonical: "/espace" }, robots: { index: false, follow: false } };
 
+function sessionClock(){return Date.now()}
 export default async function MemberSpace({searchParams}: {searchParams: Promise<{acces?: string}>}) {
   const member = await currentMember();
   const url = listeningLink(member?.listeningUrl);
@@ -35,7 +36,7 @@ export default async function MemberSpace({searchParams}: {searchParams: Promise
     <h2 id="sessions-heading">Mes prochaines sessions.</h2>
     {member ? <>
       {(() => {
-        const upcoming = upcomingSessions(member, Date.now());
+        const upcoming = upcomingSessions(member, sessionClock());
         return upcoming.length ? upcoming.map(s=><article key={s.id}>
           <h3>{s.title}</h3>
           <p><time dateTime={s.startsAt}>{new Intl.DateTimeFormat("fr-FR",{dateStyle:"full",timeStyle:"short",timeZone:"Europe/Paris"}).format(new Date(s.startsAt))}</time> · Heure de Paris</p>
@@ -43,7 +44,7 @@ export default async function MemberSpace({searchParams}: {searchParams: Promise
           <p>{s.status==="confirmed"?"Session confirmée":"Demande en attente de confirmation"}</p>
         </article>) : <p>Aucune prochaine session renseignée dans votre espace.</p>;
       })()}
-      <p>Les demandes envoyées au studio apparaissent ici après leur enregistrement par LTC. Cet espace n'est pas encore synchronisé automatiquement avec l'agenda.</p>
+      <p>Les demandes envoyées au studio apparaissent ici après leur enregistrement par LTC. Cet espace n’est pas encore synchronisé automatiquement avec l’agenda.</p>
     </> : <p>Connectez-vous avec votre invitation personnelle pour consulter uniquement vos propres sessions.</p>}
     <Link href="/ingenieurs-son/tom-a-la-prod/reserver">Demander une nouvelle session →</Link>
   </section>

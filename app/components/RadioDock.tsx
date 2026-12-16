@@ -1,11 +1,14 @@
 "use client";
 import {useEffect,useRef,useState,useSyncExternalStore,type RefObject} from "react";
 import {createPortal} from "react-dom";
+import {MediaMount,PocketScreen,PocketPanel,useMedium} from "./PocketMedia";
+import {useLibrary} from "./OfficialMusic";
+import {Rift} from "./Rift";
+import {FavoriteButton,useFavorites} from "./RadioFavorites";
 import Image from "next/image";
 import Link from "next/link";
 import RadioSignal from "./RadioSignal";
 import TrackCredits from "./TrackCredits";
-import {FavoriteButton,useFavorites} from "./RadioFavorites";
 import {radioNames,radioRoutes,releaseStatusLabel,type RadioTrack,type RadioUniverse,type RadioStation} from "../data/media";
 const subscribe=()=>()=>{};
 const client=()=>true;
@@ -14,23 +17,35 @@ const stations=Object.keys(radioNames) as RadioStation[];
 function time(n:number){return Number.isFinite(n)?Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0"):"0:00"}
 type Props={seek:(time:number)=>void;adjustVolume:(value:number)=>void;skin:RadioUniverse;station:RadioStation;track?:RadioTrack;tracks:RadioTrack[];playing:boolean;audio:RefObject<HTMLAudioElement|null>;previous:()=>void;next:()=>void;status:string};
 export default function RadioDock({seek,adjustVolume,skin,station,track,tracks,playing,audio,previous,next,status}:Props){
- const mounted=useSyncExternalStore(subscribe,client,server);
  const favorites=useFavorites();
+ const [effects]=useLibrary("effects");
+ useEffect(()=>{
+   document.documentElement.toggleAttribute("data-ltc-still",effects==="off");
+   return()=>document.documentElement.removeAttribute("data-ltc-still");
+ },[effects]);
+ const medium=useMedium();
+ const mounted=useSyncExternalStore(subscribe,client,server);
  const [open,setOpen]=useState(false),[elapsed,setElapsed]=useState(0),[duration,setDuration]=useState(0),[volume,setVolume]=useState(1),[notice,setNotice]=useState("");
+ useEffect(()=>{
+   const fold=()=>setOpen(false);
+   window.addEventListener("ltc:dock:fold",fold);
+   return()=>{window.removeEventListener("ltc:dock:fold",fold)};
+ },[]);
  const trigger=useRef<HTMLButtonElement>(null);
  useEffect(()=>{const a=audio.current;if(!a)return;function sync(){if(!a)return;setElapsed(a.currentTime||0);setDuration(Number.isFinite(a.duration)?a.duration:0);setVolume(a.muted?0:a.volume)}const events=["timeupdate","loadedmetadata","durationchange","volumechange","emptied"];events.forEach(e=>a.addEventListener(e,sync));sync();return()=>events.forEach(e=>a.removeEventListener(e,sync))},[audio,track?.src]);
  useEffect(()=>{const show=()=>setOpen(true);window.addEventListener("ltc:radio:open",show);return()=>window.removeEventListener("ltc:radio:open",show)},[]);
  useEffect(()=>{if(!open)return;function close(e:KeyboardEvent){if(e.key==="Escape"){setOpen(false);trigger.current?.focus()}}document.addEventListener("keydown",close);return()=>document.removeEventListener("keydown",close)},[open]);
  function toggle(){const a=audio.current;if(!a)return;setNotice("");if(a.paused)void a.play().catch(()=>setNotice("La lecture n’a pas démarré. Réessayez."));else a.pause()}
  if(!mounted)return null;
- return createPortal(<aside className="radio-dock" data-skin={skin} data-playing={playing} aria-label="Lecteur radio portable">
- {open&&<div className="radio-dock__panel" id="radio-dock-panel"><div className="radio-dock__top"><span>{skin.toUpperCase()} / POCKET · {radioNames[station]}</span><button type="button" aria-label="Replier le lecteur" onClick={()=>{setOpen(false);trigger.current?.focus()}}>×</button></div>
- <div className="dock-signal-line"><RadioSignal playing={playing}/><span>{playing?"ON AIR":"STANDBY"}</span></div><div className="radio-dock__art">{track?.cover?<Image src={track.cover} alt="" width={120} height={120}/>:<div aria-hidden="true" style={{width:"100%",height:"100%",minHeight:100,display:"grid",placeContent:"center",textAlign:"center",padding:".65rem",background:"radial-gradient(circle at center, currentColor 0 2%, transparent 3% 12%), repeating-radial-gradient(circle at center, transparent 0 7px, #8883 8px 9px)",border:"1px solid currentColor"}}><small>{radioNames[station]}</small><strong>{track?.title??"POCKET"}</strong><small>VISUEL RADIO</small></div>}</div>
- <p className="radio-dock__title">{track?.title??"Aucun titre chargé"}</p><p className="radio-dock__artist">{track?.artist??radioNames[station]}</p>{track?.releaseStatus&&track.releaseStatus!=="unknown"&&<small>{releaseStatusLabel(track.releaseStatus)}</small>}
+ return createPortal(<aside className="radio-dock" data-skin={skin} data-playing={playing} aria-label="Lecteur multimédia POCKET"><MediaMount/><PocketScreen/>
+ {open&&<div className="radio-dock__panel" id="radio-dock-panel"><div className="radio-dock__top"><span>{skin.toUpperCase()} / POCKET · {medium&&!playing?medium.service:radioNames[station]}</span><button type="button" aria-label="Replier le lecteur" onClick={()=>{setOpen(false);trigger.current?.focus()}}>×</button></div>
+ <PocketPanel/><div className="dock-signal-line"><span>{radioNames[station]} · </span><RadioSignal playing={playing}/><span>{playing?"ON AIR":"STANDBY"}</span></div><div className="radio-dock__art" hidden={!!medium&&!playing}>{track?.cover?<Image src={track.cover} alt="" width={120} height={120}/>:<div aria-hidden="true" style={{width:"100%",height:"100%",minHeight:100,display:"grid",placeContent:"center",textAlign:"center",padding:".65rem",background:"radial-gradient(circle at center, currentColor 0 2%, transparent 3% 12%), repeating-radial-gradient(circle at center, transparent 0 7px, #8883 8px 9px)",border:"1px solid currentColor"}}><small>{radioNames[station]}</small><strong>{track?.title??"POCKET"}</strong><small>VISUEL RADIO</small></div>}</div>
+ <p className="radio-dock__title" hidden={!!medium&&!playing}>{track?.title??"Aucun titre chargé"}</p><p className="radio-dock__artist" hidden={!!medium&&!playing}>{track?.artist??radioNames[station]}</p>
+ {track?.releaseStatus&&track.releaseStatus!=="unknown"&&<small>{releaseStatusLabel(track.releaseStatus)}</small>}
  <input type="range" aria-label="Position de lecture" min={0} max={duration||1} step=".1" value={Math.min(elapsed,duration||1)} disabled={!track||!duration} onChange={e=>{seek(Number(e.target.value))}}/><div className="radio-dock__time"><span>{time(elapsed)}</span><span>{time(duration)}</span></div>
  <div className="radio-dock__transport"><button type="button" aria-label="Titre précédent" disabled={tracks.length<2} onClick={previous}>◀◀</button><button type="button" aria-label={playing?"Pause":"Lecture"} disabled={!track} onClick={toggle}>{playing?"Ⅱ":"▶"}</button><button type="button" aria-label="Titre suivant" disabled={tracks.length<2} onClick={next}>▶▶</button></div>
- <label className="radio-dock__volume">Volume<input type="range" min={0} max={1} step=".01" value={volume} disabled={!track} onChange={e=>{adjustVolume(Number(e.target.value))}}/></label>
+ <label className="radio-dock__volume">Volume radio {Math.round(volume*100)} %<input type="range" min={0} max={1} step=".01" value={volume} disabled={!track} onChange={e=>{adjustVolume(Number(e.target.value))}}/></label>
  <label className="radio-dock__station">Fréquence<select value={station} onChange={e=>{setNotice("");window.dispatchEvent(new CustomEvent("ltc:radio:station",{detail:{station:e.target.value}}))}}>{stations.map(s=><option key={s} value={s} disabled={s==="favorites"&&!favorites.length}>{radioNames[s]}</option>)}</select></label>
- {track&&<><FavoriteButton id={track.id}/><TrackCredits track={track}/></>}<Link className="radio-dock__library" href={radioRoutes[skin]} onClick={()=>setOpen(false)}>Bibliothèque complète →</Link>{(notice||status)&&<p role="status">{notice||status}</p>}</div>}
- <button ref={trigger} className="radio-dock__trigger" type="button" aria-expanded={open} aria-controls={open?"radio-dock-panel":undefined} onClick={()=>setOpen(v=>!v)}><span aria-hidden="true">{playing?"♫":"♪"}</span><small>POCKET / RADIO</small><RadioSignal playing={playing}/><span aria-hidden="true">{open?"−":"+"}</span></button></aside>,document.body)
+ {track&&<><FavoriteButton id={track.id}/><TrackCredits track={track}/></>}<Rift/><Link className="radio-dock__library" href={radioRoutes[skin]} onClick={()=>setOpen(false)}>Bibliothèque complète →</Link>{(notice||status)&&<p role="status">{notice||status}</p>}</div>}
+ <button ref={trigger} className="radio-dock__trigger" type="button" aria-expanded={open} aria-controls={open?"radio-dock-panel":undefined} onClick={()=>setOpen(v=>!v)}><span aria-hidden="true">{playing?"♫":"♪"}</span><small>POCKET / {medium&&!playing?medium.title:"RADIO"}</small><RadioSignal playing={playing}/><span aria-hidden="true">{open?"−":"+"}</span></button></aside>,document.body)
 }

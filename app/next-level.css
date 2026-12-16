@@ -1,0 +1,102 @@
+.music-library{margin-block:1.5rem;min-width:0}
+.music-library>label{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;font-size:.95rem}
+.music-library>label select{background:#12161e;color:#fff;padding:.7rem;border:1px solid #858e9d;min-height:44px;border-radius:4px}
+.music-library>small{display:block;margin-block:.6rem 1.4rem;line-height:1.5}
+.music-grid,.wolf-pads:has(.music-card){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:1rem;align-items:start}
+.music-grid .music-card,.wolf-bank .music-card{background:linear-gradient(135deg,#242d3b,#080e18);border:1px solid #596478;border-radius:.65rem;color:#f1f5ff;display:block;margin:0;padding:clamp(.65rem,1.3vw,1.2rem);min-width:0;scroll-margin-block:7rem;overflow-wrap:anywhere;text-align:left}
+.music-card .music-sleeve{display:flex;align-items:center;gap:1rem}
+.music-card .music-sleeve img{width:37%;height:auto;aspect-ratio:1;object-fit:cover;box-shadow:0 6px 12px #0006;flex:none}
+.music-card .music-sleeve small{font:500 .78rem/1.3 monospace;color:#cadbf6}
+.music-card .music-sleeve h3,.music-card dialog h3{margin:.35rem 0 0;font:650 clamp(1rem,1.45vw,1.35rem)/1.15 sans-serif;letter-spacing:-.03em;color:inherit}
+.music-card .music-keys,.music-card details>div>div{display:flex;align-items:center;gap:.45rem;justify-content:space-between}
+.music-card .music-keys{margin-top:1rem;position:relative}
+.music-card :is(button,summary),.wolf-bank .music-card button{min-width:44px;min-height:44px;background:#1f2936;color:#edf5ff;border:1px solid #77859a;padding:.4rem;border-radius:5px;cursor:pointer;text-align:center;list-style:none;display:grid;place-items:center;font:600 .94rem/1.2 sans-serif}
+.music-card button.work-info,.wolf-bank .music-card button.work-info{background:none;border:none;padding:0;box-shadow:none;text-decoration:underline;font-size:.78rem}
+.music-card .music-keys button.clip-inline{flex:auto;background:#e4ecfc;color:#101927}
+.music-card button[aria-pressed=true]{color:#ffbfc3;background:#58263a}
+.music-card button[aria-pressed]{font-size:1.4rem}
+.music-card details>div{position:absolute;z-index:5;right:0;top:100%;width:min(100%,280px);padding:.7rem;background:#0d1523;box-shadow:0 12px 30px #0007;border:1px solid #738698;max-height:42dvh;overflow:auto}
+.music-card a,.wolf-bank .music-card a{display:inline-flex;align-items:center;min-height:44px;color:#daeaff;font-size:.94rem;text-decoration:underline}
+.music-card iframe{display:block;border:none;width:100%;background:#fff;border-radius:8px}
+.music-card dialog{margin:auto;padding:1.5rem;max-width:min(90vw,480px);max-height:85dvh;background:#101826;color:white;border:1px solid #738698}
+.music-card dialog form{display:flex;justify-content:flex-end}
+.music-card dialog::backdrop{background:#020711ce}
+.music-card dialog ol{padding-left:1rem}
+.music-card :focus-visible,.radio-dock :focus-visible{outline:3px solid #ffdc65;outline-offset:3px}
+
+.media-slot,.media-origin,.media-host{width:100%;height:100%;min-width:0;min-height:0}
+.media-slot{position:relative}
+.music-card .media-slot{height:auto}
+.media-slot .back-screen{position:absolute!important;inset:0!important;margin:auto;width:100%;color:white;background:#101826}
+.radio-dock__trigger small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(40vw,155px)}
+.radio-dock .media-meta{display:grid;gap:.45rem;padding:.7rem;border:1px solid currentColor;border-radius:.55rem;overflow-wrap:anywhere}
+.media-meta>div{display:flex;flex-wrap:wrap;gap:.4rem}
+.media-meta button,.pocket-mini button{min-height:44px;min-width:44px;cursor:pointer;background:var(--dock-accent);color:var(--dock-bg);border-radius:5px;border:1px solid currentColor;padding:.45rem}
+.radio-dock .pocket-mini:not([hidden]){pointer-events:auto;background:#090c12;color:white;border:2px solid var(--dock-accent);border-radius:10px;overflow:auto;max-height:65dvh;margin-bottom:.6rem;box-shadow:0 10px 24px #0007}
+.pocket-mini>div:first-child{display:flex;align-items:center;justify-content:space-between;padding-left:.6rem}
+.pocket-mini>div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pocket-mini iframe,.pocket-mini video{width:100%;height:200px;display:block;border:0;object-fit:contain}
+.pocket-mini[data-service="Apple Music"] iframe{height:420px}
+.pocket-mini[data-service="Spotify"] iframe{height:152px}
+.radio-dock:has(.pocket-mini:not([hidden])) .radio-dock__panel{position:absolute;bottom:3.3rem;right:0;z-index:2;width:100%}
+.radio-dock[data-skin=seaklone] .radio-dock__panel{background:linear-gradient(150deg,#26394f,#040911 65%);border:2px solid #9aafc9;box-shadow:inset 0 0 0 4px #0f1926,0 1rem 2rem #0008}
+.radio-dock[data-skin=skylen] .radio-dock__art{border:6px ridge #908887;border-radius:22%;overflow:hidden}
+.radio-dock[data-skin=studio] .radio-dock__panel{border-inline:7px ridge #45534c;border-radius:5px}
+.radio-dock[data-skin=wolfibeat] .radio-dock__transport button{border-radius:5px;box-shadow:0 4px #050505,inset 0 2px #fff3}
+.radio-dock[data-skin=rdlo] .radio-dock__art{background:radial-gradient(circle at 30% 50%,#111 5%,#ddd 6% 11%,#111 12% 18%,transparent 19%),radial-gradient(circle at 70% 50%,#111 5%,#ddd 6% 11%,#111 12% 18%,transparent 19%);border:2px solid currentColor}
+.radio-dock[data-skin=ltc] .radio-dock__panel{border:5px solid #191917;border-bottom-color:#ffd730}
+@media(min-width:781px){.sky-tv-shell .sky-remote{max-width:290px;justify-self:center;padding:1rem}}
+@media(max-width:600px){.sky-remote .sky-remote__channels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.radio-dock__panel [hidden]{display:none!important}
+.radio-dock .media-meta button,.radio-dock .pocket-mini button{background:var(--dock-panel);color:var(--dock-fg)}
+.radio-dock__volume{flex-wrap:wrap}
+.radio-dock__volume input{min-width:0}
+.radio-dock[data-skin=seaklone] .radio-dock__panel{color:#eaf5ff}
+.radio-dock:has(.pocket-mini:not([hidden])){width:min(380px,calc(100vw - 1.4rem))}
+@media(max-width:600px){.radio-dock .radio-dock__trigger small{max-width:29vw}}
+
+.rift{--axis:50%;--gap:0px;--cut:0px;display:grid;justify-items:stretch;color:var(--dock-accent,#96d9ff);margin:.65rem 0;border-radius:6px;overflow:hidden;background:#080b12}
+.rift.wide{max-width:920px;margin:1.6rem auto;width:100%;border:1px solid #8793a655}
+.rift[data-open=true]{--cut:12px}
+.rift button.rift-key{position:relative;display:block;width:100%;padding:0;cursor:crosshair;height:54px;border:none;background:radial-gradient(ellipse at var(--axis) 50%,#abcfff30,transparent 58%),#04060a;color:inherit;overflow:hidden}
+.rift.wide button.rift-key{height:clamp(92px,15vw,184px)}
+.rift-key svg{width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 4px currentColor)}
+.rift-key path{stroke:currentColor;fill:none;stroke-width:.7;vector-effect:non-scaling-stroke}
+.rift-key g{transform:translateY(calc(var(--side)*(var(--cut) + var(--gap))));transition:transform .19s ease-out}
+.rift-key span{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);background:#06090e;color:#fff;border:1px solid currentColor;width:25px;height:25px;border-radius:50%;font:16px/22px monospace}
+.rift .fx-switch{color:#d8dfeb;min-height:44px;background:transparent;border:none;cursor:pointer;font:12px monospace}
+.rift-inside{display:grid;text-align:center;justify-items:center;gap:.4rem;padding:.65rem;color:white}
+.rift-inside a,.lab-channel{font:600 .9rem monospace;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+.lab-world{min-height:85dvh;background:radial-gradient(ellipse at 63% 45%,#202839,#07090f);color:#e7f2ff}
+.lab-world h1{font-size:clamp(3rem,12vw,11rem);line-height:1;letter-spacing:-.08em;margin:.4rem 0}
+.lab-world p{max-width:64ch;line-height:1.55}.lab-world summary{cursor:pointer;min-height:44px}
+.lab-world .eyebrow{margin-top:3rem}
+html[data-ltc-still] :is(.stage,.stage *,.pocket-device,.rift-key g,.universe-signal,.universe-signal *,.radio-dock__panel){animation:none!important;transition:none!important}
+html[data-ltc-still] :is(.stage,.stage *){--drift:0px!important}
+html[data-ltc-still] :is(.universe-signal,.splice:after,.tuning:after){display:none!important}
+@media(prefers-reduced-motion:no-preference){
+.rift[data-fx=on] .rift-inside{animation:arrival .28s ease-out}
+.radio-dock__panel{transition:background-color .28s,border-color .28s}
+}
+@media(prefers-reduced-motion:reduce){.rift-key g{transition:none}}
+.radio-dock[data-skin=studio] .rift{color:#85ffb0}
+.radio-dock[data-skin=wolfibeat] .rift{color:#ffb663}
+.radio-dock[data-skin=skylen] .rift{color:#eb93ff}
+.radio-dock[data-skin=ltc] .rift{color:#ffd740}
+.radio-dock[data-skin=rdlo] .rift{color:#eee}
+.radio-dock[data-skin=seaklone] .rift{color:#b4deff}
+
+.record-mark{flex:0 0 34%;aspect-ratio:1;display:grid;place-items:center;background:repeating-radial-gradient(#101720 1px,#455361 2px,#111 4px);color:white;font:bold 12px monospace;text-align:center}
+[data-console=tom]{background:linear-gradient(125deg,#06150f,#0b201d 60%,#080b0f)!important;color:#effff4!important}
+[data-console=tom] h2[data-inscription]{position:relative;font:700 clamp(3rem,9vw,9rem)/1.1 monospace;letter-spacing:-.09em;color:#bbffd2;text-shadow:0 0 28px #5affa345}
+[data-console=tom] h2[data-inscription]::after{content:attr(data-inscription);position:absolute;inset:0;pointer-events:none;color:#84fff5;clip-path:polygon(0 26%,100% 26%,100% 35%,0 35%,0 60%,100% 60%,100% 64%,0 64%);transform:translateX(3px)}
+@media(prefers-reduced-motion:no-preference){html:not([data-ltc-still]) [data-console=tom] h2[data-inscription]::after{animation:tom-arrival .42s steps(6)}}
+@keyframes tom-arrival{from{transform:translateX(-1rem) skewX(15deg)}65%{transform:translateX(10px)}}
+.radio-track-grid>div{min-width:0}.radio-track-grid>div button{overflow-wrap:anywhere}
+.rack>details[open]{max-height:52dvh;overflow:auto;scrollbar-color:#97d5a5 #0e1410}
+.rack>details>summary{position:sticky;top:0;background:#141d19;min-height:42px;padding:.5rem}
+.radio-dock .radio-dock__panel button.pocket-retune{background:#121920;color:#f8fafc;border:1px solid #8796aa;min-height:44px;padding:.65rem .85rem}
+.radio-dock .radio-dock__panel button.pocket-retune[aria-pressed=true]{color:#fff;background:#6c2840;border-color:#e096b3}
+.radio-dock .radio-dock__panel .radio-dock__top{position:sticky;top:0;background:var(--dock-panel);color:var(--dock-fg);z-index:3;min-height:44px}
+.radio-dock .radio-dock__panel .radio-dock__top button{min-width:44px;min-height:44px}

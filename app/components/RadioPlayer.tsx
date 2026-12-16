@@ -13,6 +13,14 @@ export default function RadioPlayer({universe}:{universe:RadioUniverse}){
  const [selection,setSelection]=useState<{station:RadioStation;index:number}>({station:"ltc",index:0});
  const [playing,setPlaying]=useState(false);const [status,setStatus]=useState("");
  const audio=useRef<HTMLAudioElement>(null),resume=useRef(false);
+ useEffect(()=>{
+   const a=audio.current;if(!a)return;
+   const key="ltc.radio.volume";
+   try{const saved=localStorage.getItem(key);if(saved!==null&&Number(saved)>=0&&Number(saved)<=1)a.volume=Number(saved)}catch{}
+   const remember=()=>{try{localStorage.setItem(key,String(a.muted?0:a.volume))}catch{}};
+   a.addEventListener("volumechange",remember);
+   return()=>a.removeEventListener("volumechange",remember);
+ },[]);
  const positions=useRef(new Map<string,number>());
  const last=useRef(new Map<RadioStation,number>());
  const restore=useRef(0);
