@@ -7,3 +7,5 @@
 .sleeve:global(.sky-disc){position:relative;background:#0b1628;border-color:#789dca;box-shadow:0 6px 18px #0008;overflow:hidden}
 .sleeve img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .sleeve>span{position:relative;align-self:end;justify-self:end;padding:.24rem .35rem;background:#081324dc;color:#e5f1ff}
+
+.screenCover{width:clamp(72px,24vmin,170px);height:auto;max-height:62%;aspect-ratio:1;object-fit:contain;display:block;margin-inline:auto;border-radius:4px}
