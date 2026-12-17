@@ -3,6 +3,7 @@ import Image from "next/image";
 import {Archive} from "./components/Stage";
 import {seaAlbums} from "./data/catalog";
 import shelf from "./catalog-shelf.module.css";
+import atlas from "./ecosysteme/directory.module.css";
 import {
   SectionHeading,
   TextLink,
@@ -52,7 +53,7 @@ export default function Home() {
           </p>
           <div className="action-row">
             <Link className="button button--ink" href="/ecosysteme">
-              Explorer les planètes
+              Explorer les univers
             </Link>
             <Link className="button-link" href="/reserver">
               Réserver une session
@@ -81,7 +82,7 @@ export default function Home() {
       </section>
 
       <div className="house-portal-label"><span>01 — IDENTITÉS</span><span>Choisissez votre univers ↓</span></div>
-      <nav className="universe-index" aria-label="Accès direct aux univers">
+      <nav className={"universe-index "+atlas.homeAtlas} aria-label="Accès direct aux univers">
         {creativeUniverses.map((brand) => (
           <Link key={brand.href} href={brand.href} data-portal={brand.index}>
             <span className="universe-index__meta">

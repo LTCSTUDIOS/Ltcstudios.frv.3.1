@@ -19,9 +19,9 @@ export default function Ecosystem() {
     <header className={s.hero}><div><p>LTC Studios · Univers 01</p><h1>Artistes &amp;<br/>créatifs.</h1></div>
       <Image src="/images/archive-artifact.webp" width={1200} height={1200} alt="" priority/></header>
     <section className="creative-directory" aria-labelledby="creative-directory-title">
-      <h2 id="creative-directory-title">Choisissez votre planète.</h2>
-      <nav className={s.planets} aria-label="Planètes des artistes et créatifs">{creativeUniverses.map(e =>
-        <Link key={e.href} href={e.href} data-portal={e.index}><span aria-hidden="true" className={s.planet}><i/></span><h3>{e.name}</h3><span>{e.role} · {e.cta} →</span></Link>)}</nav>
+      <h2 id="creative-directory-title">Atlas des univers.</h2>
+      <nav className={s.atlas} aria-label="Univers des artistes et créatifs">{creativeUniverses.map(e =>
+        <Link key={e.href} href={e.href}><span className={s.reference} aria-hidden="true">LTC / {e.index}</span><div><h3>{e.name}</h3><span>{e.role}</span></div><span className={s.destination}>{e.cta} <span aria-hidden="true">↗</span></span></Link>)}</nav>
     </section>
     <section className="creative-directory" aria-labelledby="creative-resources-title">
       <h2 id="creative-resources-title">La maison et ses ressources.</h2>
