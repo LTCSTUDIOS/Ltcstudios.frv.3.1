@@ -14,12 +14,30 @@ def scenario(browser, width, height):
     response = page.goto(origin + path, wait_until="domcontentloaded")
     assert response.ok, (response.status, page.url)
     page.locator(".radio-dock__trigger").wait_for()
-    play = page.locator('#toi-study ~ * button[aria-label^="Écouter"]' if rack else '[aria-label="Écouter TOI"]').first
+    play = page.locator('article[aria-labelledby=toi-study] button[aria-label^="Écouter"]' if rack else '[aria-label="Écouter TOI"]').first
     play.tap() if mobile else play.press("Enter")
     page.wait_for_function("""() => {
       const a = document.querySelector('#ltc-radio-player audio');
       return a?.currentSrc.includes('seaklone-toi-map-v2.mp3') && a.currentTime > .2
     }""")
+    if rack:
+        panel = page.locator('article[aria-labelledby=toi-study]')
+        expect(panel.locator('[data-on=true]')).to_have_text("Lecture")
+        seek = panel.get_by_label("Position dans TOI")
+        expect(seek).to_be_enabled()
+        seek.press("ArrowRight")
+        page.wait_for_function("document.querySelector('#ltc-radio-player audio').currentTime >= 1")
+        assert "linear-gradient" in seek.evaluate("e=>getComputedStyle(e).backgroundImage")
+        gain = panel.get_by_label("Volume POCKET")
+        gain.press("Home")
+        gain.press("ArrowRight")
+        page.wait_for_function("document.querySelector('#ltc-radio-player audio').volume === .01")
+        gain.press("End")
+        for summary in panel.locator("summary").all():
+            summary.press("Enter")
+            expect(summary.locator("..")).to_have_attribute("open", "")
+            summary.press("Enter")
+        assert page.locator("audio").count() == 1
     dock = page.locator(".radio-dock")
     if mobile:
         more = dock.get_by_role("button", name="Commandes détaillées")

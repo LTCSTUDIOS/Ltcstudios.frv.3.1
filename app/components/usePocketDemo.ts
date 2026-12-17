@@ -42,6 +42,14 @@ export function usePocketDemo(station:RadioStation,trackId:string){
    const root=element();const a=root?.querySelector("audio");
    if(a&&root?.dataset.track===trackId&&Number.isFinite(a.duration))a.currentTime=Math.max(0,Math.min(time,a.duration));
  }
- function adjustVolume(v:number){const a=element()?.querySelector("audio");if(a&&Number.isFinite(v)){a.volume=Math.max(0,Math.min(1,v));a.muted=v===0;}}
+ function adjustVolume(v:number){
+   const a=element()?.querySelector("audio");
+   if(!a||!Number.isFinite(v))return;
+   a.volume=Math.max(0,Math.min(1,v));
+   a.muted=a.volume===0;
+   // A controlled slider needs the new value before the next keydown.
+   const volume=a.muted?0:a.volume;
+   setState(previous=>({...previous,volume}));
+ }
  return {...state,error:failed===trackId,toggle,seek,adjustVolume};
 }
