@@ -100,3 +100,38 @@ html[data-ltc-still] :is(.universe-signal,.splice:after,.tuning:after){display:n
 .radio-dock .radio-dock__panel button.pocket-retune[aria-pressed=true]{color:#fff;background:#6c2840;border-color:#e096b3}
 .radio-dock .radio-dock__panel .radio-dock__top{position:sticky;top:0;background:var(--dock-panel);color:var(--dock-fg);z-index:3;min-height:44px}
 .radio-dock .radio-dock__panel .radio-dock__top button{min-width:44px;min-height:44px}
+
+/* Keep the mobile transport in the trigger's footprint during navigation. */
+.pocket-strip { display: none }
+@media (max-width: 600px) {
+  .radio-dock:not(:has(.pocket-mini:not([hidden]))) {
+    .pocket-strip {
+      display: flex;
+      align-items: center;
+      pointer-events: auto;
+      color: var(--dock-fg);
+      background: var(--dock-bg);
+      border: 1px solid var(--dock-accent);
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 16px #0004;
+      padding-inline: 1rem .25rem;
+    }
+    .pocket-strip strong {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pocket-strip button {
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 0;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .pocket-strip button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px }
+    .pocket-strip ~ .radio-dock__trigger,
+    #radio-dock-panel[data-expanded=false] { display: none }
+  }
+}
