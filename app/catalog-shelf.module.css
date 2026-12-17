@@ -1,0 +1,20 @@
+.room:global(.content-section){color:#f3eee1;background:radial-gradient(ellipse at 68% 0%,#28200e,transparent 58%),linear-gradient(140deg,#141318,#090a0d 74%);--line:#c5a77043;--copper:#eccb75}
+.room :global(.section-heading) p,.room :global(.section-heading) h2{color:#f5ebd7}
+.room:global(.projects-section)>.grid:global(.project-grid){grid-template-columns:repeat(3,minmax(0,1fr));border-color:#bca16b47}
+.release:global(.project-card){min-height:0;padding:clamp(.85rem,2.5vw,2rem);display:flex;flex-direction:column;border-color:#bca16b47}
+.release:global(.project-card) :global(.project-card__meta),.release :global(.project-card__owner){color:#eccb75}
+.release:global(.project-card) h3{margin:1rem 0 .45rem;font-size:clamp(2rem,4vw,3.8rem);color:#fff3dc}
+.release:global(.project-card)>p:not(:global(.project-card__owner)){color:#d8d1c5}
+.release :global(.project-card__links){margin-top:auto;padding-top:.45rem}
+.release :global(.project-card__links) a,.room>:global(.text-link){color:#ffdc81}
+.sleeve{width:min(100%,14rem);margin:.65rem auto .3rem}
+.sleeve :global(.archive){margin:0}.sleeve :global(.sleeves){display:grid;grid-template-columns:1fr;perspective:900px}
+.sleeve :global(.sleeves button){width:100%;padding:.4rem;border:0;background:transparent}
+.sleeve :global(.case-face){margin:0;transform:rotateY(-13deg) rotateX(3deg);border-radius:.13rem}
+.sleeve :global(.sleeves button>span:last-child){display:none}
+.sleeve :global(.sleeves button):focus-visible{outline:2px solid #ffdc81;outline-offset:3px}
+.room:global(.projects-section) :is(button,a):focus-visible{outline-color:#ffdc81}
+:global(body:has(main .home-hero) #ltc-radio-player){background:#1b1811;color:#ffe8a6;border-color:#927b41}
+:global(body:has(main .home-hero) #ltc-radio-player .ltc-radio__copy a),:global(body:has(main .home-hero) #ltc-radio-player .ltc-radio__copy>span){color:#ffe8a6}
+@media(max-width:850px){.room:global(.projects-section)>.grid:global(.project-grid){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.room:global(.projects-section)>.grid:global(.project-grid){grid-template-columns:1fr}.sleeve{width:min(66vw,12rem)}}
