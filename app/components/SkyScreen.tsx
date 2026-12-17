@@ -1,6 +1,7 @@
 "use client";
 import {MediaSlot,useMedium,stopMedium} from "./PocketMedia";
 import Image from "next/image";
+import dvdArt from "./sky-dvd-art.module.css";
 import YouTubeActions from "./YouTubeActions";
 import {useEffect,useRef,useState} from "react";
 import type {SkyDVD} from "../data/media";
@@ -24,7 +25,7 @@ export default function SkyScreen({disc,intro=false}:{disc:SkyDVD;intro?:boolean
   return <div className="sky-screen">
     {playing?<MediaSlot service="YouTube" artist="SKYLEN." title={disc.title} source={disc.videoId} onClose={()=>setPlaying(false)}><iframe title={disc.title} src={"https://www.youtube.com/embed/"+disc.videoId+"?playsinline=1&rel=0&autoplay=1"} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/></MediaSlot>:
     <button className="sky-launch" type="button" onClick={()=>{window.dispatchEvent(new Event("ltc:video"));setPlaying(true)}}>
-      <Image src="/media/skylen/logo.png" width={320} height={150} alt="SKYLEN."/>
+      {disc.cover ? <Image className={dvdArt.screenCover} src={disc.cover} width={300} height={300} alt="" unoptimized/> : <Image src="/media/skylen/logo.png" width={320} height={150} alt="SKYLEN."/>}
       <span>▶ {disc.title}</span>
     </button>}
     <YouTubeActions videoId={disc.videoId} title={disc.title} onOpen={()=>{setPlaying(false);window.dispatchEvent(new Event("ltc:video"))}}/>
