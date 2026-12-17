@@ -11,8 +11,8 @@ export type RadioTrack = { bpm?:number; musicalKey?:string; wolfBank?: WolfBank;
 import tracks from "./radio.json";
 const catalogue = tracks as RadioTrack[];
 export const radioTracks = ordered(catalogue);
-export type SkyDVD={id:string;title:string} & ({kind:"youtube";videoId:string}|{kind:"local";src:string;poster?:string;captions?:string});
-export const skylenClip:SkyDVD={id:"whatuwant",kind:"youtube",videoId:"kHncwO2sr4M",title:"SKYLEN. — WHATUWANT? (lyric visualizer)"};
+export type SkyDVD={id:string;title:string;cover?:string} & ({kind:"youtube";videoId:string}|{kind:"local";src:string;poster?:string;captions?:string});
+export const skylenClip:SkyDVD={id:"whatuwant",cover:"/api/artwork/2q8qWMEEHGYTxLoUm1fgrf",kind:"youtube",videoId:"kHncwO2sr4M",title:"SKYLEN. — WHATUWANT? (lyric visualizer)"};
 export function getRadioTracks(universe: RadioStation, favorites: readonly string[] = []): RadioTrack[] {
   if(universe==="laboratory")return [...catalogue.filter(labArchive),...laboratory()];
   return universe === "favorites" ? favorites.flatMap(id=>radioTracks.filter(t=>t.id===id)) : radioTracks.filter(track => stationEligible(universe,track) && (universe === "ltc" || track.universes.includes(universe)));
