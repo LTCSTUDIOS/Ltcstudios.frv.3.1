@@ -1,5 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
+import {Archive} from "./components/Stage";
+import {seaAlbums} from "./data/catalog";
+import shelf from "./catalog-shelf.module.css";
 import {
   SectionHeading,
   TextLink,
@@ -156,19 +159,23 @@ export default function Home() {
         <TextLink href="/services">Voir les services</TextLink>
       </section>
 
-      <section className="projects-section content-section">
-        <SectionHeading
+      <section id="catalogue-vivant" className={"projects-section content-section content-section--ink "+shelf.room}>
+        <SectionHeading light
           eyebrow="04 — Catalogue vivant"
           title="Des projets avant les promesses."
           introduction="Sorties, catalogues et réalisations sélectionnés : la preuve du travail se trouve dans les œuvres."
         />
-        <div className="project-grid">
-          {projects.map((project) => (
-            <article className="project-card" key={project.title}>
+        <div className={"project-grid "+shelf.grid}>
+          {projects.map((project) => {
+            const releaseIndex=seaAlbums.findIndex(album=>album.title===project.title);
+            const release=seaAlbums[releaseIndex];
+            return (
+            <article className={"project-card "+shelf.release} key={project.title}>
               <div className="project-card__meta">
                 <span>{project.year}</span>
                 <span>{project.kind}</span>
               </div>
+              {project.cover&&<div className={shelf.sleeve}><Archive cinematic items={[{title:project.title,cover:project.cover.src,tracks:release?.titles,serial:releaseIndex>=0?Math.max(1,releaseIndex+1):undefined,url:release?"/artistes/seaklone#album-"+releaseIndex:"/projets"}]}/></div>}
               <h3>{project.title}</h3>
               <p className="project-card__owner">{project.owner}</p>
               <p>{project.description}</p>
@@ -186,7 +193,7 @@ export default function Home() {
                 ))}
               </div>
             </article>
-          ))}
+          );})}
         </div>
         <TextLink href="/projets">Parcourir le catalogue</TextLink>
       </section>

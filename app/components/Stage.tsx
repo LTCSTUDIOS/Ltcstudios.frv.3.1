@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import record from "./record-reveal.module.css";
 import {useRef,useState,useEffect, type ReactNode, type MouseEvent} from "react";
 
@@ -27,11 +28,11 @@ export function Stage({children,className}:{children:ReactNode;className:string}
  }} onPointerLeave={()=>ref.current?.style.setProperty("--drift","0px")}>{children}</section>
 }
 
-export type Sleeve={title:string;cover?:string;url?:string;tracks?:string[]};
+export type Sleeve={title:string;cover?:string;url?:string;serial?:number;tracks?:string[]};
 export function Case({item,index}:{item:Sleeve;index:number}){
  return <><span className="case-face" aria-hidden="true">
  {item.cover?<Image src={item.cover} alt="" width={300} height={300}/>:<b>{item.title.split(" (")[0]}</b>}
- <i>0{index+1}</i></span><span>{item.title.split(" (")[0]}</span></>
+ <i>{String(item.serial??(index+1)).padStart(2,"0")}</i></span><span>{item.title.split(" (")[0]}</span></>
 }
 
 export function Archive({items,cinematic=false}:{items:Sleeve[];cinematic?:boolean}){
@@ -57,10 +58,10 @@ export function Archive({items,cinematic=false}:{items:Sleeve[];cinematic?:boole
  <dialog ref={viewer} className={cinematic?record.modal:undefined} aria-label="Pochettes et titres" onClick={e=>{if(e.target===viewer.current) viewer.current?.close()}}>
  {cinematic&&<span className={record.flightCover} key={"flight-"+item.title} aria-hidden="true">{item.cover&&<Image src={item.cover} alt="" width={300} height={300}/>}</span>}
  <div className={cinematic?record.panel:undefined}><form method="dialog"><button>Fermer ×</button></form>
- {cinematic?<div key={item.title} className={record.presentation} aria-hidden="true"><div className={record.jewel}><div className={record.disc}><b>{String(position+1).padStart(2,"0")}</b></div><div className={record.lid}>{item.cover?<Image src={item.cover} alt="" width={300} height={300}/>:<span>{item.title}</span>}</div></div></div>:<div key={item.title} className="unpack"><Case item={item} index={position}/></div>}
+ {cinematic?<div key={item.title} className={record.presentation} aria-hidden="true"><div className={record.jewel}><div className={record.disc}><b>{String(item.serial??(position+1)).padStart(2,"0")}</b></div><div className={record.lid}>{item.cover?<Image src={item.cover} alt="" width={300} height={300}/>:<span>{item.title}</span>}</div></div></div>:<div key={item.title} className="unpack"><Case item={item} index={position}/></div>}
  <h2 aria-live="polite">{item.title}</h2><ol>{item.tracks?.map(t=><li key={t}>{t}</li>)}</ol>
- <nav><button onClick={()=>step(-1)} aria-label="Disque précédent">←</button>
- <a href={"#album-"+position} onClick={()=>viewer.current?.close()}>Accéder au lecteur ↓</a>
- <button onClick={()=>step(1)} aria-label="Disque suivant">→</button></nav>
+ <nav>{items.length>1&&<button onClick={()=>step(-1)} aria-label="Disque précédent">←</button>}
+ {item.url?<Link href={item.url} onClick={()=>viewer.current?.close()}>Voir la fiche et écouter →</Link>:<a href={"#album-"+position} onClick={()=>viewer.current?.close()}>Accéder au lecteur ↓</a>}
+ {items.length>1&&<button onClick={()=>step(1)} aria-label="Disque suivant">→</button>}</nav>
  </div></dialog></div>
 }
