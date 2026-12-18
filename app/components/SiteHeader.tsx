@@ -1,5 +1,5 @@
 "use client";
-
+import {useLanguage,LanguagePicker} from "../i18n/Language";
 import Link from "next/link";
 import Image from "next/image";
 import {useUniversePath as usePathname} from "./useUniversePath";
@@ -11,26 +11,27 @@ import {radioRoutes} from "../data/media";
 import { primaryNavigation, universeThemes } from "../data/site";
 
 export function SiteHeader() {
+ const {t}=useLanguage();
+
   const pathname = usePathname();
   const universe = universeThemes.find(({ path }) => pathname === path || pathname?.startsWith(path + "/"));
-  const navigation = universe ? [...universe.navigation,{label:"Radio",href:radioRoutes[universe.key]}] : primaryNavigation;
+  const links = universe ? [...universe.navigation,{label:"Radio",href:radioRoutes[universe.key]}] : primaryNavigation;
+  const navigation=links.map(item=>({...item,label:t(item.label)}));
   return (
     <>
-      <a className="skip-link" href="#contenu">
-        Aller au contenu
-      </a>
+      <a className="skip-link" href="#contenu">{t("Aller au contenu")} </a>
       <header className="site-header" data-universe={universe?.key}>
         <div className="site-header__inner">
           <div className="universe-identity">
             {universe ? (
               <>
-                <Link className="wordmark universe-wordmark" key={universe.key} href={universe.path} aria-label={universe.name + " — Accueil"}>
+                <Link className="wordmark universe-wordmark" key={universe.key} href={universe.path} aria-label={universe.name+" — "+t("Accueil")}>
                   {universe.key==="skylen"? <Image className="skylen-wordmark-image" src="/media/skylen/logo-small.png" width={144} height={69} alt="SKYLEN." priority/> : <span>{universe.name}</span>}
                 </Link>
-                <Link className="universe-return" href="/" aria-label="Quitter cet univers et revenir à LTC Studios"><span className="universe-return__icon" aria-hidden="true">↖</span><span>LTC STUDIOS</span><span className="universe-return__label" aria-hidden="true"> / HUB</span></Link>
+                <Link className="universe-return" href="/" aria-label={t("Quitter cet univers et revenir à LTC Studios")}><span className="universe-return__icon" aria-hidden="true">↖</span><span>LTC STUDIOS</span><span className="universe-return__label" aria-hidden="true"> / HUB</span></Link>
               </>
             ) : (
-              <Link className="wordmark" href="/" aria-label="LTC Studios — Accueil">
+              <Link className="wordmark" href="/" aria-label={"LTC Studios — "+t("Accueil")}>
                 <span>LTC</span> Studios
               </Link>
             )}
@@ -38,7 +39,7 @@ export function SiteHeader() {
 
           <RadioPlayer universe={universe?.key ?? "ltc"} />
 
-          <nav className="desktop-nav" aria-label="Navigation principale">
+          <nav className="desktop-nav" aria-label={t("Navigation principale")}>
             {navigation.map((item) => (
               <Link key={item.href} href={item.href}>
                 {item.label}
@@ -46,14 +47,15 @@ export function SiteHeader() {
             ))}
           </nav>
 
+          <LanguagePicker/>
           <details key={"menu:"+(universe?.key??"ltc")} className="mobile-nav" data-controller={universe?.key??"ltc"}>
-            <summary aria-label="Ouvrir le menu">
+            <summary aria-label={t("Ouvrir le menu")}>
               <span>{universe?.key==="skylen"?"REMOTE":universe?.key==="studio"?"CONSOLE":universe?.key==="seaklone"?"ORBIT":universe?.key==="wolfibeat"?"PAD":universe?.key==="rdlo"?"SIGNAL":"REMOTE"}</span>
               <span className="mobile-nav__mark" aria-hidden="true">
                 +
               </span>
             </summary>
-            <nav aria-label="Navigation mobile">
+            <nav aria-label={t("Navigation mobile")}>
               {!universe&&<HubRemoteKeys/>}
               {universe&&navigation.map((item, index) => (
                 <Link key={item.href} href={item.href} onClick={e => e.currentTarget.closest("details")?.removeAttribute("open")}>

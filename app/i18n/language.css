@@ -1,0 +1,45 @@
+.site-language {
+  --accent: #fdd429;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 48px;
+  min-height: 46px;
+  gap: 5px;
+  position: relative;
+  font: 750 12px/1 ui-monospace,monospace;
+  letter-spacing: .04em;
+  color: var(--accent);
+  background: #131415;
+  border: 1px solid currentColor;
+  border-radius: 14px;
+}
+.site-language select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.site-language:focus-within { outline: 3px solid currentColor; outline-offset: 2px }
+.site-header[data-universe=skylen] .site-language { --accent:#fff; background:#1646bd; border-radius:6px }
+.site-header[data-universe=seaklone] .site-language { --accent:#c0e4ff; background:#142a42; border-radius:50% }
+.site-header[data-universe=wolfibeat] .site-language { --accent:#ffe1a2; background:#25262a; border-radius:7px; box-shadow:inset 0 -4px #070707 }
+.site-header[data-universe=studio] .site-language { --accent:#8cffac; background:#05160d; border-radius:2px }
+.site-header[data-universe=rdlo] .site-language { --accent:#d9d9dd; background:#17171a; border-radius:0; border-style:dashed }
+.language-note { padding:5px 8px; font:500 12px/1.3 system-ui,sans-serif; text-align:center; background:var(--universe-panel,#242421); color:var(--universe-fg,#fff) }
+@media(max-width:600px) {
+  .site-header .site-header__inner:has(.site-language) { padding-inline:8px; gap:5px }
+  .site-header .site-header__inner:has(.site-language) .mobile-nav summary { min-height:44px; gap:3px; padding-inline:0; font-size:10px }
+  .site-header .site-header__inner:has(.site-language) .ltc-radio { margin:0; min-width:0; padding:3px; gap:3px }
+  .site-header .site-header__inner:has(.site-language) .header-radio-mark { display:none }
+}
+@media(max-width:440px) {
+  .site-header .site-header__inner:has(.site-language) .wordmark { font-size:13px; letter-spacing:.04em }
+  .site-header .site-header__inner:has(.site-language) .universe-identity { max-width:31vw }
+  .site-header .site-header__inner:has(.site-language) .ltc-radio__copy { display:flex; justify-content:center; min-width:32px }
+  .site-header .site-header__inner:has(.site-language) .ltc-radio__copy :is(a,span) { display:none }
+  .site-header .site-header__inner:has(.site-language) .ltc-radio { flex:0 1 auto }
+  .site-header .site-header__inner:has(.site-language) .ltc-radio .header-radio-open { min-width:30px }
+}

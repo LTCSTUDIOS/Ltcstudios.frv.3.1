@@ -1,3 +1,4 @@
+import {Copy,LocalNav} from "../../i18n/Language";
 import {existsSync} from "node:fs";
 import {join} from "node:path";
 import CurrentDemos from "./CurrentDemos";
@@ -41,21 +42,21 @@ export default function SeaKlonePage() {
     <div className={styles.odyssey}>
       <Stage className={styles.cinema+" polar"}>
         <div className={styles.ridge} aria-hidden="true"><div/><div/></div>
-        <div className={styles.identity}><p className="eyebrow">CYCLONE ARCHIVE　/　01</p><h1>SeaKlone<span>.</span></h1><p className={styles.tagline}>Dire vrai, même quand la forme tremble.</p><p className={styles.intro}>Du rap français où le piano, les silences et la voix portent des textes sur le manque et les liens qui restent.</p><Archive items={records} cinematic/></div>
+        <div className={styles.identity}><p className="eyebrow">CYCLONE ARCHIVE　/　01</p><h1>SeaKlone<span>.</span></h1><p className={styles.tagline}><Copy text="Dire vrai, même quand la forme tremble."/></p><p className={styles.intro}><Copy text="Du rap français où le piano, les silences et la voix portent des textes sur le manque et les liens qui restent."/></p><Archive items={records} cinematic/></div>
         <OfficialClip featured />
         <div className={styles.actions}>
-        {listen && <a target="_blank" rel="noopener noreferrer" className="button button--paper" href={listen.href}>Écouter {latest?.title}</a>}
-        <Link href="#maquettes">Maquettes du moment ↓</Link>
-        <Link href="/projets/vide">Découvrir l’EP VIDE</Link>
+        {listen && <a target="_blank" rel="noopener noreferrer" className="button button--paper" href={listen.href}><Copy text="Écouter"/> {latest?.title}</a>}
+        <Link href="#maquettes"><Copy text="Maquettes du moment ↓"/></Link>
+        <Link href="/projets/vide"><Copy text="Découvrir l’EP VIDE"/></Link>
         <Link href="/artistes/seaklone/booking">Press kit · Booking</Link>
-        <a href="#clip">Voir le clip de VIDE ↓</a>
+        <a href="#clip"><Copy text="Voir le clip de VIDE ↓"/></a>
         <a target="_blank" rel="noopener noreferrer" href="https://linktr.ee/SeaKlone.ltc">Linktree ↗</a>
-        <Link href="/artistes/seaklone/sorties">Toutes les sorties →</Link>
-        <a href="#brief">Proposer une collaboration</a>
+        <Link href="/artistes/seaklone/sorties"><Copy text="Toutes les sorties →"/></Link>
+        <a href="#brief"><Copy text="Proposer une collaboration"/></a>
         </div>
       </Stage>
 
-      <nav className="sea-index" aria-label="Explorer SeaKlone"><Link href="#discographie"><small>01 / LES ŒUVRES</small>Discographie</Link><Link href="/artistes/seaklone/sorties"><small>02 / LE CATALOGUE</small>Toutes les sorties</Link><Link href="/artistes/seaklone/booking"><small>03 / LA SCÈNE</small>Concerts</Link></nav>
+      <LocalNav className="sea-index" label="Explorer SeaKlone"><Link href="#discographie"><small><Copy text="01 / LES ŒUVRES"/></small><Copy text="Discographie"/></Link><Link href="/artistes/seaklone/sorties"><small><Copy text="02 / LE CATALOGUE"/></small><Copy text="Toutes les sorties"/></Link><Link href="/artistes/seaklone/booking"><small><Copy text="03 / LA SCÈNE"/></small><Copy text="Concerts"/></Link></LocalNav>
       {existsSync(join(process.cwd(), "public/media/studio/studies/seaklone-toi-map-v2.mp3")) && (
         <CurrentDemos demos={[{id:"toi",title:"TOI",version:"Mise à plat · MAP V2",credits:"SeaKlone · prod. Prymus · réalisation et mise à plat : Tom à la Prod",trackId:"seaklone-toi-map-v2"}]}/>
       )}
@@ -82,7 +83,7 @@ export default function SeaKlonePage() {
       <section className="brand-manifesto content-section">
         <div className="brand-manifesto__title">
           <p className="eyebrow">Univers 01</p>
-          <h2>Dire vrai, même quand la forme tremble.</h2>
+          <h2><Copy text="Dire vrai, même quand la forme tremble."/></h2>
         </div>
         <div className="brand-manifesto__body">
           <p>

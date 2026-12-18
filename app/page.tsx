@@ -1,3 +1,4 @@
+import {Copy,LocalNav} from "./i18n/Language";
 import Link from "next/link";
 import Image from "next/image";
 import {Archive} from "./components/Stage";
@@ -40,23 +41,13 @@ export default function Home() {
 
       <section className="home-hero">
         <div className="home-hero__copy">
-          <p className="eyebrow house-signal"><span className="house-signal__dot" aria-hidden="true"/> Creative House indépendante</p>
-          <h1>
-            Créer. Produire.
-            <br />
-            Faire <em>durer.</em>
+          <p className="eyebrow house-signal"><span className="house-signal__dot" aria-hidden="true"/> <Copy text="Creative House indépendante"/></p>
+          <h1><Copy text="Créer. Produire."/> <br /><Copy text="Faire"/> <em><Copy text="durer."/></em>
           </h1>
-          <p className="home-hero__intro">
-            Production musicale, développement d’artistes et exploitation de
-            catalogues.
-          </p>
+          <p className="home-hero__intro"><Copy text="Production musicale, développement d’artistes et exploitation de catalogues."/> </p>
           <div className="action-row">
-            <Link className="button button--ink" href="/ecosysteme">
-              Explorer les planètes
-            </Link>
-            <Link className="button-link" href="/reserver">
-              Réserver une session
-              <span aria-hidden="true">→</span>
+            <Link className="button button--ink" href="/ecosysteme"><Copy text="Explorer les planètes"/> </Link>
+            <Link className="button-link" href="/reserver"><Copy text="Réserver une session"/> <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -74,30 +65,30 @@ export default function Home() {
             priority
           />
           <figcaption>
-            <span>Collection fondatrice</span>
+            <span><Copy text="Collection fondatrice"/></span>
             <span>France · MMXXVI</span>
           </figcaption>
         </figure>
       </section>
 
-      <div className="house-portal-label"><span>01 — IDENTITÉS</span><span>Choisissez votre univers ↓</span></div>
-      <nav className="universe-index" aria-label="Accès direct aux univers">
+      <div className="house-portal-label"><span><Copy text="01 — IDENTITÉS"/></span><span><Copy text="Choisissez votre univers ↓"/></span></div>
+      <LocalNav className="universe-index" label="Accès direct aux univers">
         {creativeUniverses.map((brand) => (
           <Link key={brand.href} href={brand.href} data-portal={brand.index}>
             <span className="universe-index__meta">
-              <small>{brand.role}</small>
+              <small><Copy text={brand.role}/></small>
               <small>{brand.index}</small>
             </span>
             <strong>{brand.name}</strong>
             <span className="universe-index__footer">
-              <small>{brand.cta}</small>
+              <small><Copy text={brand.cta}/></small>
 
             </span>
           </Link>
         ))}
-      </nav>
+      </LocalNav>
 
-      <section className="house-action-grid content-section" aria-label="Accès rapides"><Link href="/ingenieurs-son/tom-a-la-prod/reserver"><small>01 / STUDIO</small><strong>Réserver une session</strong><span>→</span></Link><Link href="/beatmakers/wolfibeat/store"><small>02 / PRODUCTION</small><strong>Choisir une instrumentale</strong><span>→</span></Link><Link href="/radio"><small>03 / RADIO</small><strong>Écouter la maison</strong><span>→</span></Link><Link href="/booking"><small>04 / LIVE</small><strong>Booker un artiste</strong><span>→</span></Link></section>
+      <section className="house-action-grid content-section" aria-label="Accès rapides"><Link href="/ingenieurs-son/tom-a-la-prod/reserver"><small>01 / STUDIO</small><strong><Copy text="Réserver une session"/></strong><span>→</span></Link><Link href="/beatmakers/wolfibeat/store"><small>02 / PRODUCTION</small><strong><Copy text="Choisir une instrumentale"/></strong><span>→</span></Link><Link href="/radio"><small>03 / RADIO</small><strong><Copy text="Écouter la maison"/></strong><span>→</span></Link><Link href="/booking"><small>04 / LIVE</small><strong><Copy text="Booker un artiste"/></strong><span>→</span></Link></section>
       <section className="statement-section content-section">
         <div className="statement-section__index">
           <span>01</span>
@@ -114,7 +105,7 @@ export default function Home() {
             pour accompagner moins de projets — mais les accompagner mieux et
             plus longtemps.
           </p>
-          <TextLink href="/ltc-studios">Comprendre notre approche</TextLink>
+          <TextLink href="/ltc-studios"><Copy text="Comprendre notre approche"/></TextLink>
         </div>
       </section>
 
@@ -129,11 +120,11 @@ export default function Home() {
             <Link className="brand-card identity-portal" key={brand.href} href={brand.href} data-portal={brand.index}>
               <div className="brand-card__meta">
                 <span>{brand.index}</span>
-                <span>{brand.role}</span>
+                <span><Copy text={brand.role}/></span>
               </div>
               <h3>{brand.name}</h3>
               <p>{brand.description}</p>
-              <span className="text-link">{brand.cta} <span aria-hidden="true">→</span></span>
+              <span className="text-link"><Copy text={brand.cta}/> <span aria-hidden="true">→</span></span>
             </Link>
           ))}
         </div>
@@ -150,13 +141,13 @@ export default function Home() {
           {services.map((service) => (
             <article key={service.title}>
               <span>{service.index}</span>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
+              <h3><Copy text={service.title}/></h3>
+              <p><Copy text={service.description}/></p>
               <small>{service.brand}</small>
             </article>
           ))}
         </div>
-        <TextLink href="/services">Voir les services</TextLink>
+        <TextLink href="/services"><Copy text="Voir les services"/></TextLink>
       </section>
 
       <section id="catalogue-vivant" className={"projects-section content-section content-section--ink "+shelf.room}>
@@ -195,7 +186,7 @@ export default function Home() {
             </article>
           );})}
         </div>
-        <TextLink href="/projets">Parcourir le catalogue</TextLink>
+        <TextLink href="/projets"><Copy text="Parcourir le catalogue"/></TextLink>
       </section>
 
       <section className="method-section content-section">

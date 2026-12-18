@@ -1,4 +1,5 @@
 "use client";
+import {useLanguage} from "../i18n/Language";
 import {useRef, useSyncExternalStore, type PointerEvent} from "react";
 import s from "./radio-volume.module.css";
 
@@ -33,6 +34,8 @@ function change(value: number) {
 }
 
 export default function RadioVolume({label="Volume POCKET", disabled=false}: {label?:string; disabled?:boolean}) {
+ const {t}=useLanguage();
+
   const value = useSyncExternalStore(subscribe, read, () => null);
   const track = useRef<HTMLSpanElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -64,7 +67,7 @@ export default function RadioVolume({label="Volume POCKET", disabled=false}: {la
     change(Math.round(Math.min(100, Math.max(0, next))));
   }
 
-  if (value === "hardware") return <div role="status" className={s.hint}>Volume · utilisez les boutons de votre appareil.</div>;
+  if (value === "hardware") return <div role="status" className={s.hint}>{t("Volume · utilisez les boutons de votre appareil.")}</div>;
   const percent = value ?? 0;
   return <div className={s.volume} onPointerDown={begin} onPointerMove={adjust}
       onPointerUp={adjust} onLostPointerCapture={()=>{gesture.current=null}}>
@@ -75,7 +78,7 @@ export default function RadioVolume({label="Volume POCKET", disabled=false}: {la
       <span>VOL <b>{value === null ? "—" : percent + " %"}</b></span>
       <span ref={track} className={s.track}><i style={{width:percent+"%"}}/></span>
     </span>
-    <input ref={input} type="range" aria-label={label} min={0} max={100} step={1}
+    <input ref={input} type="range" aria-label={t(label)} min={0} max={100} step={1}
       value={percent} aria-valuetext={percent+" %"} disabled={disabled || value===null}
       onChange={event=>change(event.currentTarget.valueAsNumber)}/>
   </div>;
