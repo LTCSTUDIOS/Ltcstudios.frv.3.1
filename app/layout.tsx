@@ -4,6 +4,8 @@ import "@fontsource-variable/bodoni-moda";
 import "./globals.css";
 import "./stage.css";
 import "./next-level.css";
+import "./i18n/language.css";
+import {Content,LanguageProvider} from "./i18n/Language";
 import ScrollStart from "./components/ScrollStart";
 import SceneMotion from "./components/SceneMotion";
 import { SiteFooter } from "./components/SiteFooter";
@@ -90,9 +92,11 @@ export default function RootLayout({
     <html lang="fr">
       <body>
         <ScrollStart />
-        <SiteHeader />
-        <main id="contenu"><SceneMotion/>{children}</main>
-        <SiteFooter />
+        <LanguageProvider>
+          <SiteHeader />
+          <Content><SceneMotion/>{children}</Content>
+          <SiteFooter />
+        </LanguageProvider>
       </body>
     </html>
   );

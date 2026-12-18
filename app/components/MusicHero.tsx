@@ -5,7 +5,7 @@ import styles from "./music.module.css";
 type MusicHeroProps = {
   name: string;
   role: string;
-  introduction: string;
+  introduction: React.ReactNode;
   cover?: ProjectCover;
   caption?: string;
   children: React.ReactNode;

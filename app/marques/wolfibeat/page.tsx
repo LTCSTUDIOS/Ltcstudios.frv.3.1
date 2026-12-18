@@ -1,3 +1,4 @@
+import {Copy,LocalNav} from "../../i18n/Language";
 import IdentityGallery from "../../components/IdentityGallery";
 import Link from "next/link";
 import MusicHero from "../../components/MusicHero";
@@ -24,17 +25,17 @@ export default function WolfibeatPage() {
   return (
     <>
       <MusicHero name="WOLFIBEAT" role="Beatmaker · LTC Studios"
-        introduction="Pianos mélancoliques, cordes et drums trap. Choisissez une instru pour poser votre voix, ou partons de votre maquette pour en composer une."
+        introduction={<Copy text="Pianos mélancoliques, cordes et drums trap. Choisissez une instru pour poser votre voix, ou partons de votre maquette pour en composer une."/>}
         >
-        {shop && <Link className="button button--paper" href="/beatmakers/wolfibeat/store">Écouter et acheter des productions</Link>}
-        <a href="#productions">Jouer les pads ↓</a>
-        <a href="#brief">Commander une prod sur mesure</a>
-        <a href="#artist-contact">Contact WOLFIBEAT ↓</a>
+        {shop && <Link className="button button--paper" href="/beatmakers/wolfibeat/store"><Copy text="Écouter et acheter des productions"/></Link>}
+        <a href="#productions"><Copy text="Jouer les pads ↓"/></a>
+        <a href="#brief"><Copy text="Commander une prod sur mesure"/></a>
+        <a href="#artist-contact"><Copy text="Contact WOLFIBEAT ↓"/></a>
       </MusicHero>
       <div className="sampler-desk"><WolfLibrary/></div>
 
-      <nav className="wolf-index" aria-label="Explorer WOLFIBEAT"><Link href="#productions"><small>01 / CATALOGUE</small>Instrumentales</Link><Link href="#brief"><small>02 / CUSTOM</small>Production sur mesure</Link><Link href="/beatmakers/wolfibeat/store"><small>03 / EXPLORE</small>Beat Store</Link></nav>
-      <section className="content-section" aria-labelledby="reperes"><p className="eyebrow">WOLFIBEAT / LISTEN</p><h2 id="reperes">Écouter les productions.</h2><p>Les licences sont proposées via BeatStars. Écoutez une sélection sur WOLF RADIO et retrouvez les licences disponibles dans le Beat Store.</p><div className="action-row"><Link className="button button--paper" href="/beatmakers/wolfibeat/radio">Écouter WOLF RADIO →</Link><Link className="text-link" href="/beatmakers/wolfibeat/store">Beat Store →</Link><a className="text-link" href="https://www.youtube.com/@WOLFIBEAT" target="_blank" rel="noopener">YouTube WOLFIBEAT ↗</a></div>
+      <LocalNav className="wolf-index" label="Explorer WOLFIBEAT"><Link href="#productions"><small>01 / CATALOGUE</small><Copy text="Instrumentales"/></Link><Link href="#brief"><small>02 / CUSTOM</small><Copy text="Production sur mesure"/></Link><Link href="/beatmakers/wolfibeat/store"><small>03 / EXPLORE</small>Beat Store</Link></LocalNav>
+      <section className="content-section" aria-labelledby="reperes"><p className="eyebrow">WOLFIBEAT / LISTEN</p><h2 id="reperes"><Copy text="Écouter les productions."/></h2><p>Les licences sont proposées via BeatStars. Écoutez une sélection sur WOLF RADIO et retrouvez les licences disponibles dans le Beat Store.</p><div className="action-row"><Link className="button button--paper" href="/beatmakers/wolfibeat/radio">Écouter WOLF RADIO →</Link><Link className="text-link" href="/beatmakers/wolfibeat/store">Beat Store →</Link><a className="text-link" href="https://www.youtube.com/@WOLFIBEAT" target="_blank" rel="noopener">YouTube WOLFIBEAT ↗</a></div>
       </section>
       <section className="brand-manifesto content-section">
         <div className="brand-manifesto__title">
@@ -65,7 +66,7 @@ export default function WolfibeatPage() {
         <div className="capability-grid">
           <article>
             <span>01</span>
-            <h3>Catalogue</h3>
+            <h3><Copy text="Catalogue"/></h3>
             <p>
               Parcourir les productions disponibles et choisir la licence
               adaptée à l’usage prévu.
