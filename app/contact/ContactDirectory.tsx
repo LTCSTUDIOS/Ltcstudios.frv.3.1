@@ -1,4 +1,5 @@
 "use client";
+import {useLanguage} from "../i18n/Language";
 import {useState} from "react";
 import Link from "next/link";
 import {PageHero,PlatformList} from "../components/Elements";
@@ -28,7 +29,7 @@ const copy={
 } as const;
 const artists=[{id:"seaklone",name:"SeaKlone"},{id:"skylen",name:"SKYLEN."},{id:"both",name:"SeaKlone × SKYLEN."}];
 export default function ContactDirectory(){
- const [locale,setLocale]=useState<keyof typeof copy>("fr");
+ const {locale,choose:setLocale}=useLanguage();
  const [artist,setArtist]=useState("");
  const t=copy[locale];
  const links=[`mailto:${site.email}?subject=${encodeURIComponent("Projet musical — LTC Studios")}`,"/beatmakers/wolfibeat#brief","/ingenieurs-son/tom-a-la-prod#brief",artist?"/booking?artiste="+artist+"#scene":"",`mailto:${site.email}?subject=${encodeURIComponent("Partenariat — LTC Studios")}`];

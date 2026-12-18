@@ -280,5 +280,14 @@
   "Sélection de la maison": ["House selection", "Selección de la casa"],
   "Versions de travail": ["Works in progress", "Versiones en proceso"],
   "Mes favoris": ["My favorites", "Mis favoritos"],
-  "Réalisations TOMALAPROD": ["TOMALAPROD productions", "Producciones TOMALAPROD"]
+  "Réalisations TOMALAPROD": ["TOMALAPROD productions", "Producciones TOMALAPROD"],
+  "Écrire à": ["Write to", "Escribir a"],
+  "À qui souhaitez-vous écrire ?": ["Who would you like to contact?", "¿Con quién quieres contactar?"],
+  "Fermer": ["Close", "Cerrar"],
+  "Adresse de réception du label": ["Label inbox", "Correo del sello"],
+  "Contacter le label": ["Contact the label", "Contactar con el sello"],
+  "Devis pour un clip": ["Request a music video quote", "Pedir presupuesto para un videoclip"],
+  "Production et licences": ["Production and licensing", "Producción y licencias"],
+  "Présenter un morceau": ["Share your track details", "Presentar un tema"],
+  "Préparez votre demande sur le site, puis confirmez l’envoi dans votre application e-mail.": ["Prepare your request here, then confirm sending in your email app.", "Prepara la solicitud aquí y confirma el envío en tu aplicación de correo."]
 }
