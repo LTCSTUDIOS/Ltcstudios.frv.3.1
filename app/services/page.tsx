@@ -6,7 +6,7 @@ import { services, site } from "../data/site";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Production musicale, réalisation artistique, enregistrement, mixage, mastering et développement de catalogue par LTC Studios.",
+    "Production musicale, réalisation artistique, enregistrement, mixage, mastering, réalisation de clips et développement de catalogue par LTC Studios.",
   alternates: { canonical: "/services" },
 };
 
@@ -41,6 +41,17 @@ export default function ServicesPage() {
             </a>
           </article>
         ))}
+        <article>
+          <div className="service-directory__index">
+            <span>05</span>
+            <small>Vidéo</small>
+          </div>
+          <div className="service-directory__body">
+            <h2>Clips</h2>
+            <p>Du tournage au montage, découvrez les formules des réalisateurs de clips.</p>
+          </div>
+          <Link href="/clips">Explorer les clips <span aria-hidden="true">→</span></Link>
+        </article>
       </section>
 
       <section className="working-rules content-section content-section--ink">
