@@ -1,1 +1,46 @@
-.modes{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin:.5rem 0}.modes button{min-height:44px;padding:.4rem .65rem;border:1px solid #6f879c;border-radius:.45rem;background:linear-gradient(180deg,#2c4151,#162633);color:#eaf5fc;font:650 .72rem ui-monospace,monospace;white-space:nowrap;box-shadow:inset 0 1px #fff3,0 2px 0 #070c12}.modes button[aria-pressed=true]{color:#102431;background:#b8e4f6;border-color:#def4ff}.modes button:focus-visible{outline:2px solid #ffca80;outline-offset:2px}.modes button:disabled{opacity:.52}
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin: 10px auto;
+  max-width: 310px;
+  border-radius: 16px;
+  background: #0b121a;
+  box-shadow: inset 0 2px 5px #000b, 0 1px #fff4;
+}
+.modes button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px;
+  border: 1px solid #4b6071;
+  border-radius: 12px;
+  background: linear-gradient(#31414f,#192632);
+  color: #e6eff7;
+  font: 650 11px system-ui,sans-serif;
+  box-shadow: inset 0 1px #fff2,0 2px 2px #0008;
+  cursor: pointer;
+}
+.modes svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.modes button[aria-pressed=true] {
+  color: #08202a;
+  background: linear-gradient(#b0f9fc,#66d6ed);
+  border-color: #caffff;
+  box-shadow: inset 0 2px 4px #00678455,0 0 8px #5de9ff44;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.modes button:focus-visible { outline: 2px solid #ffca80; outline-offset: 2px }
+.modes button:disabled { opacity: .55; cursor: default }

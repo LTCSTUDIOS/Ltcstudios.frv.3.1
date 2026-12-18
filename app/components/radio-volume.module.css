@@ -1,0 +1,70 @@
+.volume, .hint {
+  --lamp: #ffc16a;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+  color: #f4f1e9;
+  font: 600 11px/1.35 ui-monospace, monospace;
+  letter-spacing: .02em;
+  background: linear-gradient(165deg,#373d43,#14181c 75%);
+  border-radius: 10px;
+  box-shadow: inset 0 1px #fff3, 0 1px 3px #0007;
+  container-type: inline-size;
+}
+.volume {
+  display: grid;
+  grid-template-columns: 44px minmax(0,1fr);
+  gap: 9px;
+  align-items: center;
+  margin-block: 6px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: ew-resize;
+}
+.hint { padding: 10px }
+.dial {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 35%, #596068, #292d30 62%, #16181b 64%);
+  box-shadow: inset 0 1px #fff8, 0 3px 5px #000b, 0 0 0 2px #121417;
+}
+.dial i { position: absolute; inset: 3px; background: linear-gradient(var(--lamp),var(--lamp)) top center / 3px 11px no-repeat }
+.rail { display: grid; gap: 8px; padding: 0 4px 5px 0 }
+.rail span { display: flex; justify-content: space-between; white-space: nowrap }
+.rail b { color: var(--lamp) }
+.track { background: #61676e; height: 4px; border-radius: 2px }
+.track i { position: relative; background: var(--lamp); border-radius: inherit }
+.track i::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -4px;
+  width: 6px;
+  height: 12px;
+  border-radius: 2px;
+  background: #ffe1af;
+}
+.volume input[type=range] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.volume:focus-within { outline: 2px solid #ffcb81; outline-offset: 2px }
+.volume:has(:disabled) { opacity: .6 }
+@container (max-width: 123px) {
+  .dial, .rail { grid-column: 1 / -1; justify-self: center }
+  .rail { width: 100%; padding: 0 4px 5px; box-sizing: border-box }
+}
+@media (forced-colors: active) {
+  .volume input[type=range] { opacity: 1; pointer-events: auto }
+  .rail, .dial { visibility: hidden }
+}
