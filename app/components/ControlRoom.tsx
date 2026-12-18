@@ -1,4 +1,6 @@
 "use client";
+import TransportIcon from "./TransportIcon";
+import RadioVolume from "./RadioVolume";
 import {usePanelShortcut} from "./Stage";
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
@@ -12,7 +14,7 @@ const tune=(index:number)=>window.dispatchEvent(new CustomEvent("ltc:radio:stati
 const path="/ingenieurs-son/tom-a-la-prod/reserver";
 export default function ControlRoom(){
  const shortcut=usePanelShortcut();
- const [state,set]=useState({id:"",playing:false,time:0,duration:0,gain:1});
+ const [state,set]=useState({id:"",playing:false,time:0,duration:0});
  const rack=useRef<HTMLDivElement>(null);
  useEffect(()=>{
   const a=audio(),player=a?.closest<HTMLElement>("#ltc-radio-player");
@@ -20,10 +22,10 @@ export default function ControlRoom(){
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   function sync(){
     if(!a||!player)return;
-    const id=player.dataset.track||"",time=a.currentTime,gain=a.muted?0:a.volume;
-    set({id,playing:!a.paused,time,duration:Number.isFinite(a.duration)?a.duration:0,gain});
+    const id=player.dataset.track||"",time=a.currentTime;
+    set({id,playing:!a.paused,time,duration:Number.isFinite(a.duration)?a.duration:0});
   }
-  const events=["playing","pause","timeupdate","volumechange","loadedmetadata","emptied"];
+  const events=["playing","pause","timeupdate","loadedmetadata","emptied"];
   events.forEach(e=>a.addEventListener(e,sync));sync();
   const timer=setInterval(()=>{
     if(document.hidden||!rack.current)return;
@@ -41,14 +43,14 @@ export default function ControlRoom(){
  return <div className="rack" ref={rack}>
  <div className="rack-face">
  <div className="rack-readout">
- <div><small>{state.playing?"● PLAY":"Ⅱ STANDBY"}　/　{Math.floor(state.time/60)}:{String(Math.floor(state.time%60)).padStart(2,"0")}</small>
+ <div><small>{state.playing?"● PLAY":"STANDBY"}　/　{Math.floor(state.time/60)}:{String(Math.floor(state.time%60)).padStart(2,"0")}</small>
  <strong>{track?.title||"TA LP"}</strong><span>{track?.artist}</span></div>
  <div className="rack-vu" aria-hidden="true"><small>{index<0?"EXT":"RMS"}　L　R</small><div><i/><i/></div></div>
  </div>
  <label>SEEK<input type="range" min="0" max={state.duration||1} step=".1" value={state.time} disabled={!state.duration} onChange={e=>{const a=audio();if(a)a.currentTime=+e.target.value}}/></label>
- <label>GAIN<input type="range" min="0" max="1" step=".01" value={state.gain} onChange={e=>{const a=audio();if(a){a.volume=+e.target.value;a.muted=!a.volume}}}/></label>
+ <RadioVolume label="Gain studio"/>
  <div className="transport"><button aria-label="Titre studio précédent" onClick={()=>tune(index<=0?bank.length-1:index-1)}>◀◀</button>
- <button onClick={()=>{const a=audio();if(!a)return;if(!a.paused)a.pause();else void a.play().catch(()=>window.dispatchEvent(new Event("ltc:radio:open")))}}>{state.playing?"Ⅱ PAUSE":"▶ PLAY"}</button>
+ <button onClick={()=>{const a=audio();if(!a)return;if(!a.paused)a.pause();else void a.play().catch(()=>window.dispatchEvent(new Event("ltc:radio:open")))}}><TransportIcon playing={state.playing}/> {state.playing?"PAUSE":"PLAY"}</button>
  <button aria-label="Titre studio suivant" onClick={()=>tune((index+1)%bank.length)}>▶▶</button>
  <button ref={shortcut} onClick={()=>window.dispatchEvent(new Event("ltc:radio:open"))}>POCKET</button></div>
  </div>

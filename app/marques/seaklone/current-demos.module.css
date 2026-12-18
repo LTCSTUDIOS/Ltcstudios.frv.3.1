@@ -58,5 +58,5 @@
 .lcd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.22rem .7rem;padding:.38rem .55rem;margin-bottom:.35rem}
 .controls .lcd h3{color:#ffbd75;text-shadow:0 0 14px #db5e396b;line-height:1;margin:0;font:700 clamp(1.35rem,4vw,2.1rem) ui-monospace,monospace}
 .controls .eyebrow,.controls .credits{margin-block:.35rem}.controls .transport{margin-block:.4rem}.controls .link{margin-top:.25rem}
-.volume{width:100%;display:grid;gap:.15rem;text-align:center;color:#e0e9f4;font:.66rem ui-monospace,monospace;letter-spacing:.11em}.volume input{min-height:24px;width:100%;margin:0;accent-color:#fcae7b}
+.volume{width:100%;display:grid;gap:.15rem;text-align:center;color:#e0e9f4;font:.66rem ui-monospace,monospace;letter-spacing:.11em}
 @media(max-width:600px){.deck{grid-template-columns:minmax(0,1fr)}.plate{min-height:3.6rem}.volume{width:min(43%,9rem);align-self:center}.disc{width:3.35rem}.lcd{font-size:.64rem}}

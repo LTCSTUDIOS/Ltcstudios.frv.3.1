@@ -1,4 +1,6 @@
 "use client";
+import TransportIcon from "./TransportIcon";
+import RadioVolume from "./RadioVolume";
 import {usePocketDemo} from "./usePocketDemo";
 import styles from "./study-audio.module.css";
 
@@ -7,8 +9,7 @@ function clock(seconds: number) {
 }
 
 export default function StudyAudio({trackId, title}: {trackId: string; title: string}) {
-  const {playing, elapsed, duration, volume, error, toggle, seek, adjustVolume} = usePocketDemo("studio", trackId);
-  const percent = Math.round(volume * 100);
+  const {playing, elapsed, duration, error, toggle, seek} = usePocketDemo("studio", trackId);
   const position = duration ? Math.min(100, elapsed / duration * 100) : 0;
   return <article className={styles.rack} aria-labelledby="toi-study">
     <div className={styles.plate}>
@@ -28,18 +29,9 @@ export default function StudyAudio({trackId, title}: {trackId: string; title: st
           disabled={!duration} onChange={e=>seek(e.currentTarget.valueAsNumber)}/>
       </div>
       <button type="button" className={styles.play} aria-label={(playing?"Pause : ":"Écouter : ")+title} onClick={toggle}>
-        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-          <path fill="currentColor" d={playing?"M1 1h3v10H1zM8 1h3v10H8z":"M1 0l11 6-11 6z"}/>
-        </svg> {playing?"Pause":"Écouter"}
+        <TransportIcon playing={playing}/> {playing?"Pause":"Écouter"}
       </button>
-      <label className={styles.gain}>
-        <span className={styles.dial}>
-          <i style={{transform:"rotate(" + (volume * 270 - 135) + "deg)"}}/>
-          <input type="range" min={0} max={100} value={percent} aria-label="Volume POCKET"
-            aria-valuetext={percent+" %"} onChange={e=>adjustVolume(e.currentTarget.valueAsNumber / 100)}/>
-        </span>
-        Vol. {percent} %
-      </label>
+      <RadioVolume/>
     </div>
     {error && <p role="status">L’extrait est momentanément indisponible.</p>}
     <div className={styles.notes}>

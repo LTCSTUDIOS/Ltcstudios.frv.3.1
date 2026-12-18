@@ -1,4 +1,6 @@
 "use client";
+import TransportIcon from "./TransportIcon";
+import RadioVolume from "./RadioVolume";
 import PlaybackModeButtons from "./PlaybackModeButtons";
 import {Renewal} from "./RadioClock";
 import {useEffect,useRef,useState,useSyncExternalStore,type RefObject} from "react";
@@ -18,8 +20,8 @@ const client=()=>true;
 const server=()=>false;
 const stations=Object.keys(radioNames) as RadioStation[];
 function time(n:number){return Number.isFinite(n)?Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0"):"0:00"}
-type Props={seek:(time:number)=>void;adjustVolume:(value:number)=>void;skin:RadioUniverse;station:RadioStation;track?:RadioTrack;tracks:RadioTrack[];playing:boolean;audio:RefObject<HTMLAudioElement|null>;previous:()=>void;next:()=>void;status:string};
-export default function RadioDock({seek,adjustVolume,skin,station,track,tracks,playing,audio,previous,next,status}:Props){
+type Props={seek:(time:number)=>void;skin:RadioUniverse;station:RadioStation;track?:RadioTrack;tracks:RadioTrack[];playing:boolean;audio:RefObject<HTMLAudioElement|null>;previous:()=>void;next:()=>void;status:string};
+export default function RadioDock({seek,skin,station,track,tracks,playing,audio,previous,next,status}:Props){
  const favorites=useFavorites();
  const compact=skin==="seaklone"||skin==="studio";
  const [effects]=useLibrary("effects");
@@ -29,7 +31,7 @@ export default function RadioDock({seek,adjustVolume,skin,station,track,tracks,p
  },[effects]);
  const medium=useMedium();
  const mounted=useSyncExternalStore(subscribe,client,server);
- const [open,setOpen]=useState(false),[elapsed,setElapsed]=useState(0),[duration,setDuration]=useState(0),[volume,setVolume]=useState(1),[notice,setNotice]=useState("");
+ const [open,setOpen]=useState(false),[elapsed,setElapsed]=useState(0),[duration,setDuration]=useState(0),[notice,setNotice]=useState("");
  useEffect(()=>{
    const fold=()=>{setExpanded(false);setOpen(false)};
    window.addEventListener("ltc:dock:fold",fold);
@@ -37,7 +39,7 @@ export default function RadioDock({seek,adjustVolume,skin,station,track,tracks,p
  },[]);
  const [expanded,setExpanded]=useState(false);
  const trigger=useRef<HTMLButtonElement>(null);
- useEffect(()=>{const a=audio.current;if(!a)return;function sync(){if(!a)return;setElapsed(a.currentTime||0);setDuration(Number.isFinite(a.duration)?a.duration:0);setVolume(a.muted?0:a.volume)}const events=["timeupdate","loadedmetadata","durationchange","volumechange","emptied"];events.forEach(e=>a.addEventListener(e,sync));sync();return()=>events.forEach(e=>a.removeEventListener(e,sync))},[audio,track?.src]);
+ useEffect(()=>{const a=audio.current;if(!a)return;function sync(){if(!a)return;setElapsed(a.currentTime||0);setDuration(Number.isFinite(a.duration)?a.duration:0)}const events=["timeupdate","loadedmetadata","durationchange","emptied"];events.forEach(e=>a.addEventListener(e,sync));sync();return()=>events.forEach(e=>a.removeEventListener(e,sync))},[audio,track?.src]);
  useEffect(()=>{const show=()=>{setExpanded(false);setOpen(true)};window.addEventListener("ltc:radio:open",show);return()=>window.removeEventListener("ltc:radio:open",show)},[]);
  useEffect(()=>{if(!open)return;function close(e:KeyboardEvent){if(e.key==="Escape"){foldPanel()}}document.addEventListener("keydown",close);return()=>document.removeEventListener("keydown",close)},[open]);
  function foldPanel(){
@@ -46,13 +48,13 @@ export default function RadioDock({seek,adjustVolume,skin,station,track,tracks,p
  }
  function toggle(){const a=audio.current;if(!a)return;setNotice("");if(a.paused)void a.play().catch(()=>setNotice("La lecture n’a pas démarré. Réessayez."));else a.pause()}
  if(!mounted)return null;
- const settings=<> <label className="radio-dock__volume">Volume radio {Math.round(volume*100)} %<input type="range" min={0} max={1} step=".01" value={volume} disabled={!track} onChange={e=>{adjustVolume(Number(e.target.value))}}/></label>
+ const settings=<> <RadioVolume label="Volume radio" disabled={!track}/>
  <label className="radio-dock__station">Fréquence<select value={station} onChange={e=>{setNotice("");window.dispatchEvent(new CustomEvent("ltc:radio:station",{detail:{station:e.target.value}}))}}>{stations.map(s=><option key={s} value={s} disabled={s==="favorites"?!favorites.length:s==="laboratory"&&!getRadioTracks(s).length}>{radioNames[s]}</option>)}</select></label>
  {track&&<>{station!=="laboratory"&&<FavoriteButton id={track.id}/>}<TrackCredits track={track} cinematic={skin==="studio"||skin==="seaklone"}/></>}</>;
  return createPortal(<aside className="radio-dock" data-skin={skin} data-playing={playing} aria-label="Lecteur multimédia POCKET"><MediaMount/><PocketScreen/>
  {open&&<div className="pocket-strip">
    <strong>{track?.title??radioNames[station]}</strong>
-   <button type="button" disabled={!track} aria-label={playing?"Pause":"Lecture"} onClick={toggle}>{playing?"Ⅱ":"▶"}</button>
+   <button type="button" disabled={!track} aria-label={playing?"Pause":"Lecture"} onClick={toggle}><TransportIcon playing={playing}/></button>
    <button type="button" aria-label="Commandes détaillées" aria-expanded={expanded} aria-controls="radio-dock-panel" onClick={()=>setExpanded(v=>!v)}>•••</button>
    <button type="button" aria-label="Replier le lecteur" onClick={foldPanel}>×</button>
  </div>}
@@ -61,7 +63,7 @@ export default function RadioDock({seek,adjustVolume,skin,station,track,tracks,p
  <div className={compact?hardware.readout:undefined}><p className="radio-dock__title" hidden={!!medium&&!playing}>{track?.title??"Aucun titre chargé"}</p><p className="radio-dock__artist" hidden={!!medium&&!playing}>{track?.artist??radioNames[station]}</p>
  {track?.releaseStatus&&track.releaseStatus!=="unknown"&&<small>{releaseStatusLabel(track.releaseStatus)}</small>}</div></div>
  <input type="range" aria-label="Position de lecture" min={0} max={duration||1} step=".1" value={Math.min(elapsed,duration||1)} disabled={!track||!duration} onChange={e=>{seek(Number(e.target.value))}}/><div className="radio-dock__time"><span>{time(elapsed)}</span><span>{time(duration)}</span></div>
- <div className="radio-dock__transport"><button type="button" aria-label="Titre précédent" disabled={tracks.length<2} onClick={previous}>◀◀</button><button type="button" aria-label={playing?"Pause":"Lecture"} disabled={!track} onClick={toggle}>{playing?"Ⅱ":"▶"}</button><button type="button" aria-label="Titre suivant" disabled={tracks.length<2} onClick={next}>▶▶</button></div>
+ <div className="radio-dock__transport"><button type="button" aria-label="Titre précédent" disabled={tracks.length<2} onClick={previous}>◀◀</button><button type="button" aria-label={playing?"Pause":"Lecture"} disabled={!track} onClick={toggle}><TransportIcon playing={playing}/></button><button type="button" aria-label="Titre suivant" disabled={tracks.length<2} onClick={next}>▶▶</button></div>
  <PlaybackModeButtons track={!!track} multiple={tracks.length>1}/>
  {compact?<details className={hardware.settings}><summary>Réglages et crédits</summary><Renewal station={station}/>{settings}</details>:settings} <Rift/><Link className="radio-dock__library" href={radioRoutes[station]} onClick={()=>setOpen(false)}>Bibliothèque complète →</Link>{(notice||status)&&<p role="status">{notice||status}</p>}</div>}
  <button ref={trigger} className="radio-dock__trigger" type="button" aria-expanded={open} aria-controls={open?"radio-dock-panel":undefined} onClick={()=>{setExpanded(false);setOpen(v=>!v)}}><span aria-hidden="true">{playing?"♫":"♪"}</span><small>POCKET / {medium&&!playing?medium.title:"RADIO"}</small><RadioSignal playing={playing}/><span aria-hidden="true">{open?"−":"+"}</span></button></aside>,document.body)
