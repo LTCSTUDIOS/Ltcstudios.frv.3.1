@@ -4,6 +4,7 @@ import {skySongs} from "../../data/catalog";
 import SkylenGallery from "../../components/SkylenGallery";
 import {getSkyPresentation} from "../../data/skylen-media.server";
 import SkylenVideo from "../../components/SkylenVideo";
+import ClipOffers from "./ClipOffers";
 import SkylenBiography from "../../components/SkylenBiography";
 import s from "../../components/carnet.module.css";
 
@@ -13,6 +14,7 @@ export default function Skylen() {
   return <>
     <SkylenVideo presentation={getSkyPresentation()} />
     <nav className="sky-frame-nav" aria-label="Explorer Skylen"><Link href="/artistes/skylen/sorties"><small>01 / SOUND</small>Musique ↗</Link><a target="_blank" rel="noopener noreferrer" href="https://linktr.ee/skylenthecreator"><small>02 / WORLD</small>Créations ↗</a><Link href="/artistes/skylen/booking#scene"><small>03 / LIVE</small>Scène ↗</Link></nav>
+    <ClipOffers/>
     <section id="bio" className={s.cover}><div><p>Artiste · Beatmaker · Graphiste</p><h1>SKYLEN.</h1>
       <SkylenBiography/>
       <p>Retrouvez les chaînes musique, réseaux et booking sur la télécommande.</p></div>

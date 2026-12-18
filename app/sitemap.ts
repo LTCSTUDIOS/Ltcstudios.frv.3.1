@@ -11,6 +11,7 @@ const routes = [
   "/beatmakers/wolfibeat",
   "/ingenieurs-son/tom-a-la-prod",
   "/services",
+  "/clips",
   "/merch",
   "/radio",
   "/artistes/skylen/radio",
