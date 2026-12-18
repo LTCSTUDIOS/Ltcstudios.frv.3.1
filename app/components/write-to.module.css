@@ -1,0 +1,47 @@
+.trigger, .panel {
+  --accent: #ffda38;
+  --surface: #171715;
+  --curve: 16px;
+  color: #fafafa;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--curve);
+  text-align: left;
+  font: 600 14px/1.4 "Archivo Variable", sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+:is(.panel,.trigger)[data-theme=skylen] { --accent:#a8c7ff; --surface:#080d1a; --curve:8px }
+:is(.panel,.trigger)[data-theme=studio] { --accent:#8cffac; --surface:#04130a; --curve:3px; font-family:monospace }
+:is(.panel,.trigger)[data-theme=seaklone] { --accent:#aedefe; --surface:#122338; --curve:24px }
+:is(.panel,.trigger)[data-theme=wolfibeat] { --accent:#ffdf98; --surface:#22262a; --curve:9px }
+:is(.panel,.trigger)[data-theme=rdlo] { --accent:#cfd2db; --surface:#131416; --curve:0 }
+.trigger, .panel a, .heading { display:flex; align-items:center; gap:10px }
+.trigger {
+  width:100%;
+  padding:6px 10px;
+  min-height:48px;
+  cursor:pointer;
+  flex-shrink:0;
+}
+.panel { margin:auto; padding:16px; width:min(390px,94vw); max-height:90dvh; overflow:auto; overscroll-behavior:contain }
+.panel::backdrop { background:#010409bb }
+.heading { justify-content:space-between }
+.heading h2 { font:inherit; font-size:20px; margin:0 }
+.heading button {
+  background:transparent;
+  color:inherit;
+  border:1px solid #fff5;
+  border-radius:50%;
+  width:44px;
+  height:44px;
+  cursor:pointer;
+  font-size:22px;
+}
+.panel p { color:#d5d9df; font:400 13px/1.45 system-ui,sans-serif; overflow-wrap:anywhere; margin:12px 0 }
+.panel p:last-child { margin-bottom:0 }
+.panel a { padding:9px; border:1px solid #fff4; border-radius:var(--curve); margin-top:6px; background:#fff1 }
+.panel a small { display:block; color:var(--accent); font-size:13px }
+.panel svg { flex:none; margin-left:auto; color:var(--accent) }
+.panel a:hover, .trigger:hover { border-color:#fff }
+.panel :focus-visible, .trigger:focus-visible { outline:2px solid var(--accent); outline-offset:2px }

@@ -5,6 +5,7 @@ import Image from "next/image";
 import {useUniversePath as usePathname} from "./useUniversePath";
 import UniverseController from "./UniverseController";
 import HubRemote,{HubRemoteKeys} from "./HubRemote";
+import WriteTo from "./WriteTo";
 import RadioPlayer from "./RadioPlayer";
 import UniverseSignal from "./UniverseSignal";
 import {radioRoutes} from "../data/media";
@@ -56,7 +57,7 @@ export function SiteHeader() {
               </span>
             </summary>
             <nav aria-label={t("Navigation mobile")}>
-              {!universe&&<HubRemoteKeys/>}
+              {universe ? <WriteTo identity={universe.key}/> : <HubRemoteKeys/>}
               {universe&&navigation.map((item, index) => (
                 <Link key={item.href} href={item.href} onClick={e => e.currentTarget.closest("details")?.removeAttribute("open")}>
                   <span className="menu-index" aria-hidden="true">{universe?.key==="skylen"&&/^CH\d+/.test(item.label)?item.label.slice(2,4):String(index + 1).padStart(2, "0")}.</span>{" "}<span className="menu-label">{universe?.key==="skylen"?item.label.replace(/^CH\d+\s*·\s*/,""):item.label}</span>
