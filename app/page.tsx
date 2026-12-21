@@ -46,35 +46,23 @@ export default function Home() {
           </h1>
           <p className="home-hero__intro"><Copy text="Production musicale, développement d’artistes et exploitation de catalogues."/> </p>
           <div className="action-row">
-            <Link className="button button--ink" href="/ecosysteme"><Copy text="Explorer les planètes"/> </Link>
+            <Link className="button button--ink" href="/ecosysteme"><Copy text="Artistes & créatifs"/> </Link>
             <Link className="button-link" href="/reserver"><Copy text="Réserver une session"/> <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
 
-        <figure className="home-hero__art">
-          <div className="archive-registration" aria-hidden="true">
-            <span>LTC—001</span>
-            <span>ARCHIVE ACTIVE</span>
-          </div>
-          <Image
-            src="/images/archive-artifact.webp"
-            width={1200}
-            height={1200}
-            alt="Composition éditoriale d’une pochette d’archive et d’un disque vinyle"
-            priority
-          />
-          <figcaption>
-            <span><Copy text="Collection fondatrice"/></span>
-            <span>France · MMXXVI</span>
-          </figcaption>
-        </figure>
+        <Link className="edition" href="/artistes/seaklone#discographie">
+          <span>SeaKlone　/　EP <span>2026 →</span></span>
+          <Image src="/media/seaklone/vide-cover.webp" alt="VIDE" width={960} height={960} unoptimized priority />
+          <span>VIDE <span>LTC　/　01</span></span>
+        </Link>
       </section>
 
       <div className="house-portal-label"><span><Copy text="01 — IDENTITÉS"/></span><span><Copy text="Choisissez votre univers ↓"/></span></div>
       <LocalNav className="universe-index" label="Accès direct aux univers">
         {creativeUniverses.map((brand) => (
-          <Link key={brand.href} href={brand.href} data-portal={brand.index}>
+          <Link key={brand.href} href={brand.href}>
             <span className="universe-index__meta">
               <small><Copy text={brand.role}/></small>
               <small>{brand.index}</small>
