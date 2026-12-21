@@ -1,0 +1,114 @@
+/* LTC Devices — shared hardware, with each room's own finish */
+.pocket-radio[data-skin=ltc] {
+  --player-shell:#292b2e;
+  --player-edge:#646668;
+  --player-light:#ffdd69;
+  --player-ink:#fff9e7;
+  --player-accent:#ffda42;
+}
+.pocket-radio[data-skin=ltc] .pocket-device {
+  background:linear-gradient(121deg,#ffffff12,transparent 25%),
+    repeating-linear-gradient(#fff0 0 2px,#ffffff04 2px 3px),
+    linear-gradient(160deg,#414346,#222427 48%,#141518);
+  color:#fff9e7;
+  border:1px solid #77797a;
+  border-radius:28px;
+  box-shadow:inset 0 1px 2px #fffc,inset 0 -5px 3px #101113,0 3px 0 #08090a,0 18px 35px #0006;
+}
+.pocket-radio[data-skin=ltc] .pocket-screen {
+  color:#fff5cf;
+  background:linear-gradient(155deg,#ffffff12,transparent 42%),#0c0e10;
+  border:2px solid #080809;
+  box-shadow:inset 0 6px 14px #000a,0 1px #ffffff60;
+}
+.pocket-radio[data-skin=ltc] .pocket-frequency select {background:#18191c;color:#fff6d6}
+.pocket-radio[data-skin=ltc] .pocket-wheel {
+  position:relative; isolation:isolate;
+  background:conic-gradient(var(--player-accent) var(--progress),#515358 0);
+  box-shadow:0 1px 1px #fff7,0 -2px 1px #080809,inset 0 0 0 1px #090909;
+  border:0;color:white;
+}
+.pocket-radio[data-skin=ltc] .pocket-wheel::before {
+  position:absolute;content:"";inset:4px;z-index:-1;border-radius:50%;
+  background:radial-gradient(circle,#111 0 27%,transparent 28%),
+    conic-gradient(#35383a,#15171a 21%,#47494c 46%,#212327 65%,#45474a 89%,#35383a);
+  box-shadow:inset 0 1px 1px #ffffff80,inset 0 -2px 1px #000;
+}
+.pocket-radio[data-skin=ltc] .pocket-wheel .wheel-play,
+.radio-dock:not([data-skin=skylen]) #radio-dock-panel .radio-dock__transport button:nth-child(2) {
+  color:#131416; background:linear-gradient(#ffea8a,#ffcd19);
+  border:1px solid #101114;box-shadow:inset 0 2px #fff9,0 3px #8b6811,0 5px 7px #0008;
+}
+.pocket-radio[data-playing=true][data-skin=ltc] .wheel-play {outline:2px solid #ffdc65;outline-offset:4px}
+.pocket-radio[data-skin=ltc] .pocket-wheel :is(button,a):hover {color:#ffde70}
+.pocket-radio[data-skin=ltc] .pocket-wheel .wheel-play:hover {color:#111}
+.radio-dock:not([data-skin=skylen]) {
+  --key:#ffda42;
+  --shell:linear-gradient(170deg,#393b40,#191a1d 64%);
+}
+.radio-dock[data-skin=studio] {--key:#90ffba}
+.radio-dock[data-skin=seaklone] {--key:#a3e3ff}
+.radio-dock[data-skin=wolfibeat] {--key:#ffca87}
+.radio-dock:not([data-skin=skylen]) :is(.radio-dock__trigger,.pocket-strip) {
+  background:var(--shell);color:#fff;border:1px solid #74777c;
+  box-shadow:inset 0 1px #fff5,inset 0 -3px #0006,0 6px 14px #0004;
+}
+.radio-dock:not([data-skin=skylen]) .radio-dock__trigger {
+  min-height:44px;letter-spacing:.08em;
+}
+.radio-dock:not([data-skin=skylen]) .radio-dock__trigger > span:first-child {
+  font-size:0;width:8px;height:8px;border-radius:50%;background:#87898e;box-shadow:0 0 0 2px #111;
+}
+.radio-dock[data-playing=true]:not([data-skin=skylen]) .radio-dock__trigger > span:first-child {
+  background:var(--key);box-shadow:0 0 0 2px #111,0 0 8px var(--key);
+}
+.radio-dock:not([data-skin=skylen]) .pocket-strip button:first-of-type {
+  border-radius:50%;background:var(--key);color:#111;border:4px solid #222327;
+}
+.radio-dock:not([data-skin=skylen]) .pocket-strip strong {font:600 .85rem system-ui}
+#ltc-radio-player:not([data-skin=skylen]) .compact-play {
+  box-shadow:inset 0 1px #fff9,0 2px 2px #0005;
+}
+#ltc-radio-player[data-playing=true]:not([data-skin=skylen]) .compact-play {
+  outline:1px solid currentColor;outline-offset:2px;
+}
+.home-hero .button--ink,.studio-console .console-body .button {
+  border-radius:8px;min-height:48px;
+  box-shadow:inset 0 2px #ffffff70,inset 0 -3px #0003,0 5px 10px #0005;
+}
+.home-hero .action-row .button-link {min-height:44px;display:inline-flex;align-items:center;gap:.5rem}
+#mise-a-plat {min-width:0;scroll-margin-top:6rem}
+#mise-a-plat > article {margin:0 auto 1rem}
+#mise-a-plat .studio-bank > summary,#methode-studio summary {
+  cursor:pointer;min-height:48px;padding:.85rem 1rem;
+  color:#b6ffcd;background:#0b1c14;border:1px solid #44654f;border-radius:8px;
+}
+#mise-a-plat .rack {transform:none;margin-top:.6rem}
+#methode-studio .brand-card {min-height:auto;padding:1.4rem}
+#methode-studio .brand-grid {margin-block:1.5rem}
+@media(min-width:960px){#methode-studio .brand-grid {grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){
+  .studio-console.room .console-body {gap:1.5rem;padding-block:1.2rem}
+  .studio-console.room .console-body h1 {font-size:clamp(2.5rem,11vw,4rem)}
+}
+:is(.home-hero,.studio-console,#toi,.wolf-bank,.pocket-device,.radio-dock) :is(button,a,summary,input):focus-visible {
+  outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #171719;
+}
+@media(prefers-reduced-motion:no-preference){
+  :is(.home-hero .button,.studio-console .button,.radio-dock__trigger,.compact-play,.pocket-wheel button,.pocket-strip button) {
+    transition:filter .14s,translate .12s;
+  }
+  :is(.home-hero .button,.studio-console .button,.radio-dock__trigger,.compact-play,.pocket-wheel button,.pocket-strip button):active {
+    translate:0 2px;filter:brightness(.88);
+  }
+}
+
+@media(max-width:600px) {
+  body main .home-hero {padding-top:1.8rem}
+  body main .home-hero h1 {font-size:min(13.5vw,4rem);margin-bottom:1.5rem}
+  .home-hero .home-hero__intro {font-size:1rem;margin-bottom:1.25rem}
+  .home-hero .action-row {gap:.7rem}
+  .radio-dock:not([data-skin=skylen]):not(:has(.pocket-mini:not([hidden]))) .pocket-strip {
+    background:var(--shell);color:#fff;border-color:#73777c;
+  }
+}

@@ -1,4 +1,5 @@
 "use client";
+import TransportIcon from "./TransportIcon";
 import {usePanelShortcut} from "./Stage";
 import {rooms} from "../data/rooms";
 import Image from "next/image";
@@ -41,7 +42,7 @@ export default function WolfLibrary(){
             if(playing)document.querySelector<HTMLAudioElement>("#ltc-radio-player audio")?.pause();
             else window.dispatchEvent(new CustomEvent("ltc:radio:station",{detail:{station:"wolfibeat",index,play:true}}));
           }}>
-          {t.cover?<Image alt="" width={200} height={200} src={t.cover}/>:<span className="wolf-pad-face" aria-hidden="true"><small>WOLF / {String(index+1).padStart(2,"0")}</small><b>{playing?"Ⅱ":"▶"}</b></span>}
+          {t.cover?<Image alt="" width={200} height={200} src={t.cover}/>:<span className="wolf-pad-face" aria-hidden="true"><small>WOLF / {String(index+1).padStart(2,"0")}</small><b><TransportIcon playing={playing}/></b></span>}
           <strong>{t.title}</strong><small>{t.artist}</small>{facts(t)&&<small className={styles.telemetry}>{facts(t)}</small>}
         </button>
       })}</div>

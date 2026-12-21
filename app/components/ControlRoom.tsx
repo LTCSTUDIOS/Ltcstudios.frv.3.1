@@ -1,5 +1,5 @@
 "use client";
-import TransportIcon from "./TransportIcon";
+import TransportIcon, {SkipIcon} from "./TransportIcon";
 import RadioVolume from "./RadioVolume";
 import {usePanelShortcut} from "./Stage";
 import Link from "next/link";
@@ -13,6 +13,14 @@ const audio=()=>document.querySelector<HTMLAudioElement>("#ltc-radio-player audi
 const tune=(index:number)=>window.dispatchEvent(new CustomEvent("ltc:radio:station",{detail:{station:"studio",index,play:true}}));
 const path="/ingenieurs-son/tom-a-la-prod/reserver";
 export default function ControlRoom(){
+ const [open,setOpen]=useState(false);
+ return <details className="studio-bank" onToggle={e=>setOpen(e.currentTarget.open)}>
+   <summary>POCKET · Radio studio</summary>
+   {open && <Monitor/>}
+ </details>;
+}
+
+function Monitor(){
  const shortcut=usePanelShortcut();
  const [state,set]=useState({id:"",playing:false,time:0,duration:0});
  const rack=useRef<HTMLDivElement>(null);
@@ -49,12 +57,12 @@ export default function ControlRoom(){
  </div>
  <label>SEEK<input type="range" min="0" max={state.duration||1} step=".1" value={state.time} disabled={!state.duration} onChange={e=>{const a=audio();if(a)a.currentTime=+e.target.value}}/></label>
  <RadioVolume label="Gain studio"/>
- <div className="transport"><button aria-label="Titre studio précédent" onClick={()=>tune(index<=0?bank.length-1:index-1)}>◀◀</button>
+ <div className="transport"><button aria-label="Titre studio précédent" onClick={()=>tune(index<=0?bank.length-1:index-1)}><SkipIcon previous/></button>
  <button onClick={()=>{const a=audio();if(!a)return;if(!a.paused)a.pause();else void a.play().catch(()=>window.dispatchEvent(new Event("ltc:radio:open")))}}><TransportIcon playing={state.playing}/> {state.playing?"PAUSE":"PLAY"}</button>
- <button aria-label="Titre studio suivant" onClick={()=>tune((index+1)%bank.length)}>▶▶</button>
+ <button aria-label="Titre studio suivant" onClick={()=>tune((index+1)%bank.length)}><SkipIcon/></button>
  <button ref={shortcut} onClick={()=>window.dispatchEvent(new Event("ltc:radio:open"))}>POCKET</button></div>
  </div>
  <nav aria-label="Réservations studio">{[["REC","calendrier"],["MIX","mixage"],["MASTER","mastering"]].map(([label,id])=><Link key={id} href={path+"#"+id}>{label}</Link>)}</nav>
- <details><summary>Bandes studio　/　Titres et crédits</summary>{bank.map((t,i)=><div key={t.id}><button aria-pressed={index===i&&state.playing} onClick={()=>index===i&&state.playing?audio()?.pause():tune(i)}>{index===i&&state.playing?"Ⅱ":"▶"}　{t.title}</button><TrackCredits track={t}/></div>)}</details>
+ <details><summary>Bandes studio　/　Titres et crédits</summary>{bank.map((t,i)=>t.id==="seaklone-toi-map-v2"?null:<div key={t.id}><button aria-pressed={index===i&&state.playing} onClick={()=>index===i&&state.playing?audio()?.pause():tune(i)}>{index===i&&state.playing?"Ⅱ":"▶"}　{t.title}</button><TrackCredits track={t}/></div>)}</details>
  </div>
 }

@@ -49,3 +49,15 @@
   box-shadow:inset 0 4px 9px #000a,0 1px #ffffff52;
 }
 .chassis:global(.wolf-bank):focus-within {outline:1px solid var(--signal);outline-offset:4px}
+
+.chassis :global(.wolf-pads button .wolf-pad-face) {
+  background:linear-gradient(145deg,#555a5f 0%,#313439 60%,#25272b);
+  border:1px solid #797e82;border-bottom:4px solid #171819;
+  box-shadow:inset 0 1px #fff4,0 3px 7px #0007;
+  color:#fff1d3;
+}
+.chassis :global(.wolf-pads button[aria-pressed=true] .wolf-pad-face) {
+  background:linear-gradient(145deg,#ffda99,#dc9d4c);
+  color:#20160a;box-shadow:inset 0 3px 6px #612f0980;
+}
+.chassis .lcd {border-left:3px solid #edbb73}

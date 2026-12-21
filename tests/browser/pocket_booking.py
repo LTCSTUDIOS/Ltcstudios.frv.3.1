@@ -15,6 +15,11 @@ def scenario(browser, width, height):
     assert response.ok, (response.status, page.url)
     page.locator(".radio-dock__trigger").wait_for()
     play = page.locator('article[aria-labelledby=toi-study] button[aria-label^="Écouter"]' if rack else '[aria-label="Écouter TOI"]').first
+    if rack:
+        expect(page.locator("#toi-study")).to_have_count(1)
+        expect(page.locator("#mise-a-plat #toi-study")).to_have_count(1)
+        expect(page.locator(".studio-bank")).not_to_have_attribute("open", "")
+        expect(page.locator("#methode-studio input[type=range]")).to_have_count(0)
     play.tap() if mobile else play.press("Enter")
     page.wait_for_function("""() => {
       const a = document.querySelector('#ltc-radio-player audio');
@@ -77,6 +82,6 @@ def scenario(browser, width, height):
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path="/usr/bin/chromium")
-    for size in [(360, 740), (390, 844), (1440, 900)]:
+    for size in [(320, 700), (360, 740), (390, 844), (768, 1024), (1440, 900)]:
         scenario(browser, *size)
     browser.close()

@@ -72,3 +72,12 @@
   box-shadow:inset 0 4px 9px #000a,0 1px #ffffff52;
 }
 .deck:focus-within {outline:1px solid var(--signal);outline-offset:4px}
+
+.section .deck {
+  background:linear-gradient(123deg,#456780 0,#253f58 15%,#102436 56%,#182733);
+  border:1px solid #7f9bab;
+}
+.deck .lcd {background:linear-gradient(145deg,#122736,#030e18);color:#d2f1ff;padding:.8rem}
+.deck[data-on-air=true] .lcd {border-color:#89dfff}
+.deck .play {min-height:48px;background:linear-gradient(#dcf4ff,#80b0cd);color:#091727}
+.deck[data-on-air=true] .play {box-shadow:inset 0 3px 6px #03294288}
