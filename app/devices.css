@@ -112,3 +112,9 @@
     background:var(--shell);color:#fff;border-color:#73777c;
   }
 }
+
+@media(max-width:480px) {
+  .content-section.remote-service {grid-template-columns:minmax(0,1fr)}
+  .remote-service :is(form,label,input,textarea) {min-width:0}
+  .remote-service .button {max-width:100%;white-space:normal}
+}
