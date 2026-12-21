@@ -60,3 +60,15 @@
 .controls .eyebrow,.controls .credits{margin-block:.35rem}.controls .transport{margin-block:.4rem}.controls .link{margin-top:.25rem}
 .volume{width:100%;display:grid;gap:.15rem;text-align:center;color:#e0e9f4;font:.66rem ui-monospace,monospace;letter-spacing:.11em}
 @media(max-width:600px){.deck{grid-template-columns:minmax(0,1fr)}.plate{min-height:3.6rem}.volume{width:min(43%,9rem);align-self:center}.disc{width:3.35rem}.lcd{font-size:.64rem}}
+
+.deck {
+  --signal:#74cfff;
+  border-top:1px solid #ffffff73;
+  box-shadow:inset 0 2px 2px #ffffff1c,inset 0 -5px 3px #0007,0 5px 0 #101113,0 19px 32px #0006;
+}
+.deck .lcd {
+  border:2px solid #0b0d10;
+  background-image:linear-gradient(158deg,#ffffff12 0%,transparent 42%),linear-gradient(transparent 64%,#0002);
+  box-shadow:inset 0 4px 9px #000a,0 1px #ffffff52;
+}
+.deck:focus-within {outline:1px solid var(--signal);outline-offset:4px}
