@@ -115,6 +115,7 @@
 
 @media(max-width:480px) {
   .content-section.remote-service {grid-template-columns:minmax(0,1fr)}
-  .remote-service :is(form,label,input,textarea) {min-width:0}
+  .remote-service :is(form,label,input,textarea,select) {min-width:0}
+  .remote-service select {width:100%;max-width:100%}
   .remote-service .button {max-width:100%;white-space:normal}
 }
