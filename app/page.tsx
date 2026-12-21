@@ -105,7 +105,7 @@ export default function Home() {
         />
         <div className="brand-grid">
           {[brands[0], ...creativeUniverses].map((brand) => (
-            <Link className="brand-card identity-portal" key={brand.href} href={brand.href}>
+            <Link className="brand-card identity-portal" key={brand.href} href={brand.href} data-portal={brand.index}>
               <div className="brand-card__meta">
                 <span>{brand.index}</span>
                 <span><Copy text={brand.role}/></span>

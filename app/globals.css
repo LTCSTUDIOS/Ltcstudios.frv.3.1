@@ -3012,3 +3012,7 @@ body .universe-index small {color:#ebce93}
   body main .home-hero { grid-template-columns:1.12fr 1fr;gap:1.5rem }
   body main .home-hero h1 { font-size:6.8vw }
 }
+@media(max-width:480px){
+  .home-hero ~ section .brand-grid {grid-template-columns:minmax(0,1fr)}
+  .brand-grid .identity-portal {min-width:0; overflow-wrap:anywhere; padding-inline:1rem}
+}
