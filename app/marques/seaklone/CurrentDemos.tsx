@@ -1,4 +1,5 @@
 "use client";
+import TransportIcon from "../../components/TransportIcon";
 import {useLanguage} from "../../i18n/Language";
 import RadioVolume from "../../components/RadioVolume";
 
@@ -28,7 +29,7 @@ export default function CurrentDemos({demos}:{demos:Demo[]}){
    <div className={s.controls}>
     <div className={s.lcd}><span>LTC / CD RECEIVER</span><span>{playing?"ON AIR":"STANDBY"}</span><h3>{demo.title}</h3><span>{number} / MP3</span></div><p className={s.eyebrow}>{t(demo.version)}</p><p className={s.credits}>{t(demo.credits)}</p>
     <div className={s.transport}>
-     <button type="button" className={s.play} aria-label={t(playing?"Mettre en pause":"Écouter")+" "+demo.title} onClick={toggle}>{playing?t("Pause"):"▶ "+t("Écouter")}</button>
+     <button type="button" className={s.play} aria-label={t(playing?"Mettre en pause":"Écouter")+" "+demo.title} onClick={toggle}><TransportIcon playing={playing}/> {t(playing?"Pause":"Écouter")}</button>
      <label className={s.seek}><span className={s.sr}>{t("Position dans")} {demo.title}</span><input type="range" min={0} max={duration||1} step={0.1} value={Math.min(elapsed,duration||1)} disabled={!duration} onChange={e=>seek(Number(e.currentTarget.value))}/></label>
      <span className={s.time}>{clock(elapsed)} / {clock(duration)}</span>
     </div>

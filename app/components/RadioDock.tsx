@@ -1,6 +1,6 @@
 "use client";
 import {useLanguage} from "../i18n/Language";
-import TransportIcon from "./TransportIcon";
+import TransportIcon, {SkipIcon} from "./TransportIcon";
 import RadioVolume from "./RadioVolume";
 import PlaybackModeButtons from "./PlaybackModeButtons";
 import {Renewal} from "./RadioClock";
@@ -66,7 +66,7 @@ export default function RadioDock({seek,skin,station,track,tracks,playing,audio,
  <div className={compact?hardware.readout:undefined}><p className="radio-dock__title" hidden={!!medium&&!playing}>{track?.title??"Aucun titre chargé"}</p><p className="radio-dock__artist" hidden={!!medium&&!playing}>{track?.artist??radioNames[station]}</p>
  {track?.releaseStatus&&track.releaseStatus!=="unknown"&&<small>{releaseStatusLabel(track.releaseStatus)}</small>}</div></div>
  <input type="range" aria-label={t("Position de lecture")} min={0} max={duration||1} step=".1" value={Math.min(elapsed,duration||1)} disabled={!track||!duration} onChange={e=>{seek(Number(e.target.value))}}/><div className="radio-dock__time"><span>{time(elapsed)}</span><span>{time(duration)}</span></div>
- <div className="radio-dock__transport"><button type="button" aria-label={t("Titre précédent")} disabled={tracks.length<2} onClick={previous}>◀◀</button><button type="button" aria-label={t(playing?"Pause":"Lecture")} disabled={!track} onClick={toggle}><TransportIcon playing={playing}/></button><button type="button" aria-label={t("Titre suivant")} disabled={tracks.length<2} onClick={next}>▶▶</button></div>
+ <div className="radio-dock__transport"><button type="button" aria-label={t("Titre précédent")} disabled={tracks.length<2} onClick={previous}><SkipIcon previous/></button><button type="button" aria-label={t(playing?"Pause":"Lecture")} disabled={!track} onClick={toggle}><TransportIcon playing={playing}/></button><button type="button" aria-label={t("Titre suivant")} disabled={tracks.length<2} onClick={next}><SkipIcon/></button></div>
  <PlaybackModeButtons track={!!track} multiple={tracks.length>1}/>
  {compact?<details className={hardware.settings}><summary>{t("Réglages et crédits")}</summary><Renewal station={station}/>{settings}</details>:settings} <Rift/><Link className="radio-dock__library" href={radioRoutes[station]} onClick={()=>setOpen(false)}>{t("Bibliothèque complète →")}</Link>{(notice||status)&&<p role="status">{notice||status}</p>}</div>}
  <button ref={trigger} className="radio-dock__trigger" type="button" aria-expanded={open} aria-controls={open?"radio-dock-panel":undefined} onClick={()=>{setExpanded(false);setOpen(v=>!v)}}><span aria-hidden="true">{playing?"♫":"♪"}</span><small>POCKET / {medium&&!playing?medium.title:"RADIO"}</small><RadioSignal playing={playing}/><span aria-hidden="true">{open?"−":"+"}</span></button></aside>,document.body)

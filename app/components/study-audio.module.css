@@ -119,3 +119,13 @@
   box-shadow:inset 0 4px 9px #000a,0 1px #ffffff52;
 }
 .rack:focus-within {outline:1px solid var(--signal);outline-offset:4px}
+
+.rack .screen {
+  background:linear-gradient(154deg,#ffffff0f,transparent 38%),#110f0c;
+  padding:1rem;
+}
+.rack .screen .line h3 {font:600 clamp(2rem,8cqw,3.6rem)/1 monospace;letter-spacing:-.06em;color:#ffbc60}
+.rack .line {margin:.55rem 0;font-variant-numeric:tabular-nums}
+.rack:has([data-on=true]) .screen {border-color:#bd8948}
+.rack:has([data-on=true]) .play {background:#ffdc9d;box-shadow:inset 0 2px 5px #70350088}
+.rack .notes summary {min-height:44px}

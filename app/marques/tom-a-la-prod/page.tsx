@@ -28,14 +28,16 @@ export default function TomALaProdPage() {
   return (
     <>
       <MatrixRain />
-      <div className="studio-terminal-ticker" aria-hidden="true"><span>SYS / ONLINE · RECORDING · MIXING · MASTERING · LTC AUDIO ENGINE · SIGNAL / ACTIVE · 01001100 01010100 01000011 · TOMALAPROD</span></div>
       <Stage className="studio-console room">
         <div className="console-top"><span>03 / LTC AUDIO SYSTEM</span><span>STUDIO · MOBILE · REMOTE</span></div>
         <div className="console-body">
           <div><p className="console-kicker">[ SIGNAL / HUMAN ]</p><h1 id="studio-console-title">Tom à la<br/>Prod<span className="console-cursor">_</span></h1>
           <p><Copy text="L’ingé son préféré de ton ingé son préféré."/></p>
           <p><Copy text="REC / MIX / MASTER — Du premier souffle au master final."/></p><Link className="button button--ink" href="/ingenieurs-son/tom-a-la-prod/reserver"><Copy text="Réserver une session →"/></Link></div>
-          <ControlRoom/>
+          <div id="mise-a-plat">
+            {existsSync(join(process.cwd(),"public/media/studio/studies/seaklone-toi-map-v2.mp3"))&&<StudyAudio trackId="seaklone-toi-map-v2" title="SeaKlone — TOI, mise à plat V2"/>}
+            <ControlRoom/>
+          </div>
         </div>
         <LocalNav className="console-routing" label="Parcours studio">
           <Link href="/ingenieurs-son/tom-a-la-prod/reserver"><small>01 / REC</small><strong><Copy text="Enregistrement"/></strong><span>→</span></Link>
@@ -55,7 +57,7 @@ export default function TomALaProdPage() {
       <section className={"content-section "+inventoryStyles.dense} aria-labelledby="hq-title"><p className="eyebrow">HQ / SIGNAL CHAIN</p><h2 id="hq-title">Un studio hybride. Pas une collection de gadgets.</h2><p>Le studio principal s’appuie sur une Antelope Discrete 8 Pro Synergy Core, une chaîne analogique modulaire au format 500 et des outils numériques de production, d’édition et de mixage. Le choix du micro et des traitements dépend de la voix, du morceau et de l’intention artistique.</p><p>Le parc comprend notamment le RØDE NT2-A, le Shure SM7B et l’Antelope Edge Duo. Ce dernier permet d’explorer plusieurs signatures de microphones et directivités grâce à la modélisation Antelope. </p><a className="text-link" href="https://en.antelopeaudio.com/products/edge-duo/" target="_blank" rel="noopener noreferrer">Découvrir la technologie de modélisation ↗</a></section>
       <StudioEquipment />
       <section className={"content-section "+inventoryStyles.dense} aria-labelledby="method-talp"><p className="eyebrow">HUMAN / CRAFT</p><h2 id="method-talp">L’oreille avant la machine.</h2><p>Dix ans de musique, d’expérimentation et de recherche sonore. Mon parcours mêle pratique indépendante, développement de mon propre studio, rencontres artistiques et expériences professionnelles, dont un stage en studio en 2026. Artiste, producteur et ingénieur du son, j’aborde chaque morceau avec cette double sensibilité : celle du créateur et celle du technicien.</p><p>Je travaille autant sur la confiance et l’interprétation que sur la précision du signal. L’objectif : une session fluide, un son identifiable et des fichiers propres pour la suite du projet.</p><Link className="text-link" href="/ingenieurs-son/tom-a-la-prod/radio">Écouter les réalisations →</Link></section>
-      <section id="mise-a-plat" className="content-section" aria-labelledby="talp-map-title">
+      <section id="methode-studio" className="content-section" aria-labelledby="talp-map-title">
         <p className="eyebrow">TaLP / CONTINUOUS WORKFLOW</p>
         <h2 id="talp-map-title"><Copy text="De la prise à une mise à plat déjà produite."/></h2>
         <p>Chez TaLP, le travail de réalisation et de mixage commence pendant l’enregistrement : sélection et nettoyage des prises, montage, traitements de voix, équilibre de l’instrumentale et écoute des bus. Le morceau avance pendant que l’artiste crée, au lieu de repousser toute la technique à la fin de la session.</p>
@@ -64,8 +66,7 @@ export default function TomALaProdPage() {
           <article className="brand-card"><p className="eyebrow">02 / MIX IN THE BOX</p><h3>Construire le son en continu.</h3><p>Travailler les traitements de piste et les bus pendant la session. Si nécessaire, alléger la charge du processeur en figeant les pistes traitées, tout en conservant une session modifiable.</p></article>
           <article className="brand-card"><p className="eyebrow">03 / CONTROL & FINISH</p><h3>Réécouter avant de livrer.</h3><p>La mise à plat peut déjà être proche du résultat final. Les dernières coupes, transitions, écoutes de contrôle et décisions de mastering restent adaptées au morceau et à la prestation convenue.</p></article>
         </div>
-        {existsSync(join(process.cwd(),"public/media/studio/studies/seaklone-toi-map-v2.mp3"))&&<StudyAudio trackId="seaklone-toi-map-v2" title="SeaKlone — TOI, mise à plat V2"/>}
-        <h3>Comprendre le chemin du signal.</h3>
+        <details><summary>Comprendre le chemin du signal.</summary>
         <p>Un futur comparateur sonore permettra d’écouter le même passage avec les traitements ajoutés progressivement, à niveau comparable.</p>
         <ol>
           <li>Prises brutes et instrumentale, sans traitements ajoutés à la session.</li>
@@ -76,6 +77,7 @@ export default function TomALaProdPage() {
         </ol>
         <p className="eyebrow">Comparateur audio · En préparation</p>
         <p>Les extraits d’étude seront disponibles après validation artistique et des droits de diffusion. Une mise à plat déjà traitée n’est pas assimilée à un signal brut.</p>
+        </details>
         <Link className="text-link" href="/ingenieurs-son/tom-a-la-prod/academy">Approfondir la méthode avec TaLP Academy →</Link>
       </section>
 

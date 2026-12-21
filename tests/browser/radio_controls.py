@@ -43,9 +43,13 @@ def radio(browser, width, height):
         assert page.evaluate("scrollY") > before + 40
         expect(volume).to_have_value("100")
         volume.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+        page.wait_for_timeout(450)
+        rail = volume.locator("..").locator("span:has(> i)").last.bounding_box()
+        x, y = rail["x"] + rail["width"]/2, rail["y"] + rail["height"]/2
         page.touchscreen.tap(x, y)
     else:
-        page.mouse.click(x, y)
+        page.mouse.click(x, y+2)
+    page.wait_for_function("e=>e.value!=='100'",arg=volume.element_handle())
     assert 48 <= int(volume.input_value()) <= 52, volume.input_value()
     if touch:
         swipe(page, x, y, rail["width"]*.3, 0)
@@ -93,6 +97,7 @@ def radio(browser, width, height):
     visit("/artistes/seaklone")
     expect(page.get_by_label("Volume de l’autoradio")).to_have_value("2")
     visit("/ingenieurs-son/tom-a-la-prod")
+    page.locator(".studio-bank > summary").press("Enter")
     expect(page.get_by_label("Gain studio")).to_have_value("2")
     expect(volume).to_have_value("2")
     volume.press("End")
@@ -109,6 +114,6 @@ def radio(browser, width, height):
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path="/usr/bin/chromium")
-    for size in [(360, 740), (390, 844), (1440, 900)]:
+    for size in [(320, 700), (360, 740), (390, 844), (768, 1024), (1440, 900)]:
         radio(browser, *size)
     browser.close()

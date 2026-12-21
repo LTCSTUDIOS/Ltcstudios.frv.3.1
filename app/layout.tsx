@@ -4,6 +4,7 @@ import "@fontsource-variable/bodoni-moda";
 import "./globals.css";
 import "./stage.css";
 import "./next-level.css";
+import "./devices.css";
 import "./i18n/language.css";
 import {Content,LanguageProvider} from "./i18n/Language";
 import ScrollStart from "./components/ScrollStart";
