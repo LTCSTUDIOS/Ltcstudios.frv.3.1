@@ -49,6 +49,7 @@ export default function Home() {
             <Link className="button button--ink" href="/ecosysteme"><Copy text="Artistes & créatifs"/> </Link>
             <Link className="button-link" href="/reserver"><Copy text="Réserver une session"/> <span aria-hidden="true">→</span>
             </Link>
+            <Link className="button-link" href="/services"><Copy text="Kits pro"/> →</Link>
           </div>
         </div>
 
