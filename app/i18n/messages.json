@@ -1,4 +1,12 @@
 {
+  "Artistes": ["Artists", "Artistas"],
+  "Dernière sortie": ["Latest release", "Último lanzamiento"],
+  "Voir le clip": ["Watch the video", "Ver el vídeo"],
+  "Écouter le projet": ["Listen now", "Escuchar el proyecto"],
+  "Fiche du projet": ["Release details", "Ficha del proyecto"],
+  "Disque suivant": ["Next record", "Disco siguiente"],
+  "Disque précédent": ["Previous record", "Disco anterior"],
+  "Sélection des disques": ["Record selection", "Selección de discos"],
   "Langue du site": ["Site language", "Idioma del sitio"],
   "Certains contenus restent en français.": ["Some content is still in French.", "Parte del contenido sigue en francés."],
   "Aller au contenu": ["Skip to content", "Saltar al contenido"],
