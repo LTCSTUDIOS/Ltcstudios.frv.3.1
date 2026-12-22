@@ -1,4 +1,8 @@
 {
+  "Copier la fiche": ["Copy kit", "Copiar ficha"],
+  "Fiche copiée": ["Kit copied", "Ficha copiada"],
+  "Sélectionnez et copiez le texte": ["Select and copy the text", "Selecciona y copia el texto"],
+  "Toute date ou session reste à confirmer.": ["Dates and sessions are subject to confirmation.", "Las fechas y sesiones quedan pendientes de confirmación."],
   "Presse & scène": ["Press & live", "Prensa y directo"],
   "Rap introspectif en français. Concert, showcase ou live filmé.": ["Introspective rap in French. Concerts, showcases or filmed sessions.", "Rap introspectivo en francés. Conciertos, showcases o sesiones en directo grabadas."],
   "Proposer une date": ["Propose a date", "Proponer una fecha"],
