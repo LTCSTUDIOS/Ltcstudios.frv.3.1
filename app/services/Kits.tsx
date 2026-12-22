@@ -1,11 +1,36 @@
+import {useState} from "react";
+import {site} from "../data/site";
 import Link from "next/link";
 import Image from "next/image";
 import {useLanguage} from "../i18n/Language";
 import {minimumStudioHours, studioRate} from "../data/studio";
 import s from "./kits.module.css";
 
-export default function Kits() {
+function CopyKit({name, text}: {name: string; text: string}) {
   const {t} = useLanguage();
+  const [result, setResult] = useState<"idle" | "copied" | "manual">("idle");
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setResult("copied");
+    } catch {
+      setResult("manual");
+    }
+  }
+  return <div className={s.copy}>
+    <button type="button" onClick={copy} aria-label={t("Copier la fiche") + " · " + name}>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <rect x="7" y="6" width="10" height="12" rx="2"/><path d="M4 14H3V2h10v1"/>
+      </svg>
+      {t("Copier la fiche")}
+    </button>
+    <span role="status">{result === "copied" ? t("Fiche copiée") : result === "manual" ? t("Sélectionnez et copiez le texte") : ""}</span>
+    {result === "manual" && <textarea readOnly rows={6} aria-label={name} value={text} onFocus={e=>e.currentTarget.select()}/>}
+  </div>;
+}
+
+export default function Kits() {
+  const {t, locale} = useLanguage();
   const kits = [
     {
       name: "SeaKlone", role: t("Presse & scène"),
@@ -50,8 +75,15 @@ export default function Kits() {
             ? <a key={href} href={href}>{label}</a>
             : <Link key={href} href={href}>{label}</Link>)}
         </div>
+        <CopyKit name={kit.name} key={locale} text={[
+          kit.name + " · " + kit.role, kit.detail, site.domain + kit.profile,
+          ...kit.links.map(([label, href]) => label + " — " + site.domain + href),
+          "LTC Studios · " + site.email,
+          t("Toute date ou session reste à confirmer."),
+        ].join("\n")}/>
       </article>)}
     </div>
+    <a className={s.contact} href={"mailto:" + site.email}>LTC Studios · {site.email}</a>
     <p>{t("Chaque mission commence par un diagnostic du projet. Le périmètre, les livrables, le calendrier et le devis sont confirmés avant toute production.")}</p>
   </section>;
 }
