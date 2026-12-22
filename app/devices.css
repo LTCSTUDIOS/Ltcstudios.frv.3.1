@@ -119,3 +119,52 @@
   .remote-service select {width:100%;max-width:100%}
   .remote-service .button {max-width:100%;white-space:normal}
 }
+
+/* The home page uses the existing radio button as a labelled, full-width control. */
+.compact-play :is(.home-play-label,.home-play-track) { display:none }
+@media (max-width:440px) {
+  .site-header:has(.ltc-radio[data-home]) .site-header__inner {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    height:auto;
+    padding-block:4px 8px;
+  }
+  .site-header:has(.ltc-radio[data-home]) .site-language { min-width:48px; margin-right:12px }
+  .site-header:has(.ltc-radio[data-home]) .mobile-nav nav { top:100% }
+  #ltc-radio-player[data-home] {
+    grid-area:2/1/3/-1;
+    max-width:none;
+    color:#ffdf60;
+    background:#101113;
+    gap:6px;
+    padding:3px;
+  }
+  #ltc-radio-player[data-home] .ltc-radio__copy { display:flex; flex-direction:column; min-width:0 }
+  #ltc-radio-player[data-home] .ltc-radio__copy > [role=status] { display:block; white-space:normal; font-size:13px }
+  #ltc-radio-player[data-home] .compact-play {
+    width:100%;
+    min-height:46px;
+    display:flex;
+    align-items:center;
+    font-size:14px;
+    padding:4px 10px;
+    gap:8px;
+    border-radius:8px;
+    background:var(--ltc-yellow);
+    color:var(--ink);
+  }
+  #ltc-radio-player[data-home] .compact-play svg { flex:none }
+  #ltc-radio-player[data-home] .home-play-label { display:block; font-weight:700; flex:none }
+  #ltc-radio-player[data-home] .home-play-track {
+    display:grid;
+    min-width:0;
+    padding-left:10px;
+    border-left:1px solid #16161655;
+    text-align:left;
+  }
+  #ltc-radio-player .home-play-track :is(strong,small) { white-space:normal; overflow-wrap:anywhere }
+  .home-play-track small { font-size:12px }
+  .home-hero .action-row .button { padding-inline:.65rem }
+  #ltc-radio-player[data-home] .header-radio-open { min-height:44px; min-width:44px }
+  #ltc-radio-player[data-home] button:focus-visible { outline:3px solid white; outline-offset:1px }
+}

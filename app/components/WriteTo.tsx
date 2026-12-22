@@ -7,7 +7,7 @@ import {site} from "../data/site";
 import {useLanguage} from "../i18n/Language";
 import s from "./write-to.module.css";
 
-const channels = {
+export const channels = {
   ltc: {name:"LTC Studios Label", href:"/contact", action:"Contacter le label"},
   skylen: {name:"SKYLEN.", href:"/artistes/skylen#clips", action:"Devis pour un clip"},
   seaklone: {name:"SeaKlone", href:"/artistes/seaklone#brief", action:"Proposer une collaboration"},
@@ -17,7 +17,11 @@ const channels = {
 type Destination = keyof typeof channels;
 
 
-export default function WriteTo({identity="ltc"}:{identity?:Destination | "rdlo"}) {
+export default function WriteTo({identity="ltc", label, className=s.trigger}:{
+  identity?:Destination | "rdlo";
+  label?:string;
+  className?:string;
+}) {
   const {t,enabled}=useLanguage();
   const [open,setOpen]=useState(false);
   const trigger=useRef<HTMLButtonElement>(null);
@@ -30,9 +34,9 @@ export default function WriteTo({identity="ltc"}:{identity?:Destination | "rdlo"
     setOpen(false);
   }
   return <>
-    <button type="button" ref={trigger} className={s.trigger} data-theme={identity}
+    <button type="button" ref={trigger} className={className} data-theme={identity}
       aria-haspopup="dialog" onClick={()=>setOpen(true)}>
-      {title}
+      {label ?? title}
     </button>
     {open && createPortal(
       <dialog className={s.panel} data-theme={identity} aria-labelledby="write-title"
