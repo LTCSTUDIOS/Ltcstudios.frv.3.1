@@ -4,7 +4,7 @@ import WriteTo from "./WriteTo";
 import Link from "next/link";
 import {useUniversePath as usePathname} from "./useUniversePath";
 import {universeThemes} from "../data/site";
-const channels=[["1","Sorties","/projets"],["2","Radio","/radio"],["3","Studio","/reserver"],["4","Catalogue","/ecosysteme"],["5","Merch","/merch"],["6","Club","/club"],["7","Services","/services"],["8","Résidences","/residences"],["9","Mon espace","/espace"],["0","Accueil","/"]];
+const channels=[["1","Catalogue","/projets"],["2","Radio","/radio"],["3","Studio","/reserver"],["4","Artistes","/ecosysteme"],["5","Merch","/merch"],["6","Club","/club"],["7","Services","/services"],["8","Résidences","/residences"],["9","Mon espace","/espace"],["0","Accueil","/"]];
 export function HubRemoteKeys(){
  const {t}=useLanguage();
 function close(e:React.MouseEvent<HTMLAnchorElement>){e.currentTarget.closest("details")?.removeAttribute("open")}
