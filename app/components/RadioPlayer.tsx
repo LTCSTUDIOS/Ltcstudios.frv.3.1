@@ -12,7 +12,7 @@ import {favoriteIds,useFavorites} from "./RadioFavorites";
 import {useEffect,useEffectEvent,useRef,useState} from "react";
 import {getRadioTracks,radioNames,radioRoutes,type RadioUniverse,type RadioStation} from "../data/media";
 type Tune={station:RadioStation;index?:number;play?:boolean;single?:boolean};
-export default function RadioPlayer({universe}:{universe:RadioUniverse}){
+export default function RadioPlayer({universe,home}:{universe:RadioUniverse;home:boolean}){
  const {t}=useLanguage();
 
  const [manual,setManual]=useState<RadioStation|null>(null);
@@ -77,9 +77,18 @@ export default function RadioPlayer({universe}:{universe:RadioUniverse}){
    window.addEventListener("ltc:radio:step",handleStep);
    return()=>window.removeEventListener("ltc:radio:step",handleStep);
  },[]);
- return <><div id="ltc-radio-player" data-station={station} data-track={track?.id} data-skin={universe} data-pinned={manual!==null} data-playing={playing} className="ltc-radio" aria-label={radioNames[station]}><div className="header-radio-mark"><RadioSignal playing={playing}/></div><div className="ltc-radio__copy">
+ return <><div id="ltc-radio-player" data-home={home || undefined} data-station={station} data-track={track?.id} data-skin={universe} data-pinned={manual!==null} data-playing={playing} className="ltc-radio" aria-label={radioNames[station]}><div className="header-radio-mark"><RadioSignal playing={playing}/></div><div className="ltc-radio__copy">
  <Link href={radioRoutes[station]}><strong>{radioNames[station]}</strong><small className="header-radio-state">{playing?"ON AIR":"STANDBY"}</small></Link>
- {track?<><span>{track.artist} — {track.title}</span><audio ref={audio} src={src} hidden loop={repeat} preload="none" aria-label={track.title} onLoadedMetadata={e=>{const a=e.currentTarget;if(restore.current>0&&restore.current<a.duration-.5)a.currentTime=restore.current;restore.current=0}} onTimeUpdate={e=>{const a=e.currentTarget;if(a.currentTime>0&&!a.ended&&a.currentSrc.endsWith(track.src)){last.current.set(station,index);positions.current.set(track.id,a.currentTime)}}} onPause={()=>setPlaying(false)} onEmptied={()=>setPlaying(false)} onPlay={()=>{setSelection({station,index});setPlaying(true);setManual(station);window.dispatchEvent(new Event("ltc:audio"));document.querySelectorAll("video").forEach(v=>{if(!v.muted)v.pause()});setStatus("")}} onError={()=>setStatus("Audio indisponible")} onEnded={()=>{positions.current.delete(track.id);if(!single.current||shuffle)move(1,true);else setPlaying(false)}}/><button type="button" className="compact-play" aria-label={t(playing?"Pause radio":"Lecture radio")} onClick={()=>{const a=audio.current;if(!a)return;if(a.paused)void a.play().catch(()=>setStatus("Lecture indisponible"));else a.pause()}}><TransportIcon playing={playing}/></button></>:<span>Programmation à venir</span>}
+ {track?<><span>{track.artist} — {track.title}</span><audio ref={audio} src={src} hidden loop={repeat} preload="none" aria-label={track.title} onLoadedMetadata={e=>{const a=e.currentTarget;if(restore.current>0&&restore.current<a.duration-.5)a.currentTime=restore.current;restore.current=0}} onTimeUpdate={e=>{const a=e.currentTarget;if(a.currentTime>0&&!a.ended&&a.currentSrc.endsWith(track.src)){last.current.set(station,index);positions.current.set(track.id,a.currentTime)}}} onPause={()=>setPlaying(false)} onEmptied={()=>setPlaying(false)} onPlay={()=>{setSelection({station,index});setPlaying(true);setManual(station);window.dispatchEvent(new Event("ltc:audio"));document.querySelectorAll("video").forEach(v=>{if(!v.muted)v.pause()});setStatus("")}} onError={()=>setStatus("Audio indisponible")} onEnded={()=>{positions.current.delete(track.id);if(!single.current||shuffle)move(1,true);else setPlaying(false)}}/>
+ <button type="button" className="compact-play"
+   aria-label={home ? [t(playing?"Pause":"Écouter"), track.title, track.artist].join(" · ") : t(playing?"Pause radio":"Lecture radio")}
+   onClick={()=>{const a=audio.current;if(!a)return;if(a.paused)void a.play().catch(()=>setStatus("Lecture indisponible"));else a.pause()}}>
+   <TransportIcon playing={playing}/>
+   {home && <>
+     <span className="home-play-label">{t(playing?"Pause":"Écouter")}</span>
+     <span className="home-play-track"><strong>{track.title}</strong><small>{track.artist}</small></span>
+   </>}
+ </button></>:<span>Programmation à venir</span>}
  {status&&<span role="status">{status}</span>}</div>
  <button type="button" className="header-radio-open" aria-label={t("Ouvrir les commandes radio")} onClick={()=>window.dispatchEvent(new Event("ltc:radio:open"))}>＋</button>
  {tracks.length>1&&<div className="radio-skip"><button type="button" onClick={()=>move(-1)} aria-label={t("Morceau précédent")}>‹</button><button type="button" onClick={()=>move(1)} aria-label={t("Morceau suivant")}>›</button></div>}

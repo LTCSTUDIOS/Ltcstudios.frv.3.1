@@ -1,0 +1,43 @@
+.contacts {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px 10px;
+  padding-bottom:12px;
+  margin-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.contacts small {
+  width:100%;
+  font:650 .75rem/1.5 var(--font-sans);
+  letter-spacing:.03em;
+  overflow-wrap:anywhere;
+}
+.contacts > a[href], .choose {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:6px 11px;
+  font:650 .88rem/1.35 var(--font-sans);
+  border-radius:6px;
+  color:var(--paper-soft);
+  background:var(--ink);
+  border:0;
+  cursor:pointer;
+  text-decoration:none;
+}
+.contacts a span { color:var(--ltc-yellow); margin-left:6px }
+.contacts a ~ .choose {
+  color:inherit;
+  background:transparent;
+  padding-inline:2px;
+  text-decoration:underline;
+  text-underline-offset:.25em;
+}
+.contacts :focus-visible { outline:3px solid var(--ink); outline-offset:2px }
+@media (max-width:600px) {
+  section.booking { gap:16px; padding-block:20px }
+  .booking p:last-child { margin-bottom:0 }
+  section.booking aside { padding:12px }
+  .booking aside > a, .booking aside > p a { font-size:14px; min-height:44px; padding-block:11px }
+}

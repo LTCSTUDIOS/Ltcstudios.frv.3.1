@@ -38,7 +38,7 @@ export function SiteHeader() {
             )}
           </div>
 
-          <RadioPlayer universe={universe?.key ?? "ltc"} />
+          <RadioPlayer universe={universe?.key ?? "ltc"} home={pathname === "/"} />
 
           <nav className="desktop-nav" aria-label={t("Navigation principale")}>
             {navigation.map((item) => (
