@@ -1,7 +1,8 @@
 "use client";
 import {useLanguage} from "../i18n/Language";
 import Link from "next/link";
-import { PageHero, SectionHeading } from "../components/Elements";
+import Kits from "./Kits";
+import { SectionHeading } from "../components/Elements";
 import { services, site } from "../data/site";
 
 export default function ServicesPage() {
@@ -9,12 +10,7 @@ export default function ServicesPage() {
 
   return (
     <>
-      <PageHero
-        index="04"
-        eyebrow={t("Services")}
-        title={t("Une chaîne de production courte, claire et responsable.")}
-        introduction={t("Chaque mission commence par un diagnostic du projet. Le périmètre, les livrables, le calendrier et le devis sont confirmés avant toute production.")}
-      />
+      <Kits/>
 
       <section className="service-directory content-section">
         {services.map((service) => (
