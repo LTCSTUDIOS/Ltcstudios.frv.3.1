@@ -7,10 +7,11 @@ import {minimumStudioHours, studioPrice, studioRate, validStudioHours} from "../
 import {adjacentMonth, googleStamp, monthDays, dayOpen, locations, residency, minimumHoursAt, sessionStart, startTimes, type LocationId, studioZone} from "./dates";
 import s from "./calendar.module.css";
 
-const display = new Intl.DateTimeFormat("fr-FR",{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:studioZone});
+const displayFor = (locale: string) => new Intl.DateTimeFormat(locale,{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:studioZone});
 
 export default function Calendar({today,now}: {today:string;now:number}) {
   const {locale,t}=useLanguage();
+  const display = displayFor(locale);
   const monthName = new Intl.DateTimeFormat(locale,{month:"long",year:"numeric",timeZone:"UTC"});
   const dateLabel = new Intl.DateTimeFormat(locale,{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
   const [location,setLocation]=useState<LocationId>("hq");
@@ -71,16 +72,25 @@ export default function Calendar({today,now}: {today:string;now:number}) {
         {today<=residency.last&&<p>Du 14 au 18 décembre 2026 inclus, sessions à Madrid sur devis. Reprise au QG le 19 décembre.</p>}
         {location!=="hq"&&<><p>Studio mobile en France et à l’international : domicile, studio, résidence ou lieu de votre choix. 4 h minimum hors résidence confirmée. Devis personnalisé selon la distance, le transport, le matériel et les disponibilités.</p><label>{location==="other"||location==="home"?"Ville, pays et type de lieu":"Lieu proposé (studio, résidence, domicile…)" }<input name="proposedPlace" required={location==="other"||location==="home"} placeholder={location==="other"||location==="home"?"Ex. Sydney, Australie — domicile":"Ex. studio partenaire, quartier…"} maxLength={180}/></label><small>Pas besoin de communiquer votre adresse privée exacte à cette étape. Les horaires sont exprimés en heure de Paris ; l’heure locale sera confirmée avec Tom.</small></>}
       </>
-      <div lang={locale} className={s.month}><button type="button" aria-label={t("Mois précédent")} disabled={month<=today.slice(0,7)} onClick={()=>{setMonth(adjacentMonth(month,-1));setDay("");setTime("");clear()}}>←</button>
+      <div lang={locale} className={s.month}><button type="button" aria-label={t("Mois précédent")} disabled={month<=today.slice(0,7)} onClick={()=>{setMonth(adjacentMonth(month,-1))}}>←</button>
         <strong aria-live="polite">{monthName.format(new Date(month+"-01T12:00:00Z"))}</strong>
-        <button type="button" aria-label={t("Mois suivant")} onClick={()=>{setMonth(adjacentMonth(month,1));setDay("");setTime("");clear()}}>→</button></div>
+        <button type="button" aria-label={t("Mois suivant")} onClick={()=>{setMonth(adjacentMonth(month,1))}}>→</button></div>
       <div lang={locale} className={s.grid}>{({fr:["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"],en:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],es:["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"]}[locale]).map(d=><small key={d}>{d}</small>)}
         {Array.from({length:offset},(_,i)=><span key={"empty"+i}/>)}
         {Array.from({length},(_,i)=>{
           const iso=month+"-"+String(i+1).padStart(2,"0");
           return <button type="button" key={iso} disabled={iso<today||!dayOpen(location,iso)} aria-pressed={day===iso}
-            aria-label={dateLabel.format(new Date(iso+"T12:00:00Z"))} onClick={()=>{setDay(iso);setTime("");clear();}}>{i+1}</button>;
+            aria-label={dateLabel.format(new Date(iso+"T12:00:00Z"))} onClick={()=>{if(day!==iso){setDay(iso);setTime("");clear();}}}>{i+1}</button>;
         })}
+      </div>
+      <div lang={locale} role="status" className={s.selection}>
+        {day ? <>
+          <strong>{t("Date souhaitée · à confirmer")}</strong>
+          <span>{dateLabel.format(new Date(day+"T12:00:00Z"))}{time && " · "+time}</span>
+          {month !== day.slice(0,7) && <button type="button" onClick={()=>setMonth(day.slice(0,7))}>
+            {t("Revoir le jour choisi")}
+          </button>}
+        </> : t("Choisissez un jour pour indiquer une heure.")}
       </div>
       <div className={s.pair}><label lang={locale}>{t("Début · heure de Paris")}
         <select required disabled={!day} value={time} onChange={e=>setTime(e.target.value)}>
