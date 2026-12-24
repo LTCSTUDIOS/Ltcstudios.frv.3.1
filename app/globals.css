@@ -2642,7 +2642,9 @@ body:has(.site-header[data-universe="studio"]) .controller-shell:not([data-contr
 .radio-console .radio-console__dial button[aria-pressed=true]{background:var(--radio-accent);color:#111;border-color:var(--radio-accent)}
 .radio-track-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:.6rem;margin-top:1rem}
 .radio-track-grid button{display:grid;grid-template-columns:2rem minmax(0,1fr) 1rem;gap:.65rem;align-items:center;text-align:left;min-height:64px;padding:.65rem;border:1px solid #666;background:#191c1b;color:white;cursor:pointer}
-.radio-track-grid button[aria-pressed=true]{border-color:var(--radio-accent);box-shadow:inset 3px 0 var(--radio-accent)}
+.radio-track-grid .track-action{font-size:.84rem;line-height:1.45;color:#f5f5ef}
+.radio-track-grid button:focus-visible{outline:3px solid white;outline-offset:2px}
+.radio-track-grid button[aria-current=true]{border-color:var(--radio-accent);box-shadow:inset 3px 0 var(--radio-accent)}
 .radio-track-grid small{display:block;color:#ccc;margin-top:.25rem}
 .radio-track-index{color:var(--radio-accent);font-family:monospace}.radio-skip{display:flex;gap:.25rem}
 

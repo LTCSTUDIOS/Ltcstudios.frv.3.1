@@ -19,7 +19,7 @@ const stations=[
 function formatTime(n:number){return Number.isFinite(n)?Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0"):"0:00"}
 function playerAudio(){return document.querySelector<HTMLAudioElement>("#ltc-radio-player audio")}
 export default function RadioConsole({initialStation}:{initialStation?:RadioUniverse}){
- const {t}=useLanguage();
+ const {t,locale}=useLanguage();
 
  const [station,setStation]=useState<RadioStation>(initialStation??"ltc"),[current,setCurrent]=useState(""),[playing,setPlaying]=useState(false),[elapsed,setElapsed]=useState(0),[duration,setDuration]=useState(0),[notice,setNotice]=useState("");
 
@@ -58,6 +58,25 @@ export default function RadioConsole({initialStation}:{initialStation?:RadioUniv
  {tracks.length>count&&<button type="button" className="pocket-retune" aria-expanded={expanded===station} onClick={()=>setExpanded(expanded===station?null:station)}>
    {expanded===station?"Revenir à la sélection":"Voir tout le catalogue"} · {count} en rotation / {tracks.length} titres
  </button>}
- {tracks.length?<div className="radio-track-grid" aria-label={t("Titres")}>{visible.map((t,i)=><div key={t.id} style={{display:"flex",alignItems:"center",gap:".4rem"}}><button type="button" style={{flex:1,minWidth:0}} aria-pressed={current===t.id} onClick={()=>tune(station,tracks.indexOf(t),true)}>{t.cover?<Image src={t.cover} alt="" width={42} height={42}/>:<span className="radio-track-index" aria-hidden="true">{String(i+1).padStart(2,"0")}</span>}<span><strong>{t.title}</strong><small>{t.artist}</small>{t.releaseStatus&&t.releaseStatus!=="unknown"&&<small>{releaseStatusLabel(t.releaseStatus)}</small>}</span><span aria-hidden="true">▶</span></button>{station!=="laboratory"&&<FavoriteButton id={t.id}/>}</div>)}</div>:<p className="pocket-empty">Aucun enregistrement chargé sur cette station. Retrouvez les sorties et les liens officiels dans l’univers de l’artiste.</p>}
+ {tracks.length?<div className="radio-track-grid" aria-label={t("Titres")}>{visible.map((item,i)=>{
+   const active=current===item.id;
+   const running=active && playing;
+   const action=running?t("Mettre en pause"):active && elapsed>0?t("Reprendre"):t("Écouter");
+   return <div key={item.id} style={{display:"flex",alignItems:"center",gap:".4rem"}}>
+     <button type="button" style={{flex:1,minWidth:0}} aria-current={active?"true":undefined}
+       onClick={()=>active && (playing || elapsed>0) ? toggle() : tune(station,tracks.indexOf(item),true)}>
+       {item.cover?<Image src={item.cover} alt="" width={42} height={42}/>:<span className="radio-track-index" aria-hidden="true">{String(i+1).padStart(2,"0")}</span>}
+       <span><strong>{item.title}</strong><small>{item.artist}</small>
+         {item.releaseStatus&&item.releaseStatus!=="unknown"&&<small>{releaseStatusLabel(item.releaseStatus)}</small>}
+         <small lang={locale} className="track-action">
+           {active && <>{running?t("En lecture"):elapsed>0?t("En pause"):t("Titre sélectionné")} · </>}
+           <b>{action}</b>
+         </small>
+       </span>
+       <TransportIcon playing={running}/>
+     </button>
+     {station!=="laboratory"&&<FavoriteButton id={item.id}/>}
+   </div>;
+ })}</div>:<p className="pocket-empty">Aucun enregistrement chargé sur cette station. Retrouvez les sorties et les liens officiels dans l’univers de l’artiste.</p>}
  <div className="pocket-links"><Link href={selected.href}>Découvrir l’univers →</Link>{station==="skylen"&&<Link href="/artistes/skylen/dvd">DVD / vidéothèque →</Link>}<button type="button" onClick={()=>{window.dispatchEvent(new Event("ltc:radio:follow"))}}>Revenir à la station de cet univers</button></div></div></div></section>;
 }

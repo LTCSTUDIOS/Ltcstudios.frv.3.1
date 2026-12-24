@@ -1,4 +1,11 @@
 {
+  "Date souhaitée · à confirmer": ["Requested date · pending confirmation", "Fecha solicitada · por confirmar"],
+  "Revoir le jour choisi": ["Show selected day", "Ver el día elegido"],
+  "Choisissez un jour pour indiquer une heure.": ["Choose a day to select a time.", "Elige un día para indicar la hora."],
+  "Reprendre": ["Resume", "Reanudar"],
+  "En lecture": ["Playing", "En reproducción"],
+  "En pause": ["Paused", "En pausa"],
+  "Titre sélectionné": ["Selected track", "Pista seleccionada"],
   "Copier la fiche": ["Copy kit", "Copiar ficha"],
   "Fiche copiée": ["Kit copied", "Ficha copiada"],
   "Sélectionnez et copiez le texte": ["Select and copy the text", "Selecciona y copia el texto"],
