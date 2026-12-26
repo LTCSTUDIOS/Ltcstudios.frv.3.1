@@ -1,4 +1,7 @@
 {
+  "Lecture impossible. Réessayez.": ["Playback failed. Try again.", "No se pudo reproducir. Inténtalo de nuevo."],
+  "Maquette": ["Demo", "Maqueta"],
+  "Rap français": ["French rap", "Rap francés"],
   "Date souhaitée · à confirmer": ["Requested date · pending confirmation", "Fecha solicitada · por confirmar"],
   "Revoir le jour choisi": ["Show selected day", "Ver el día elegido"],
   "Choisissez un jour pour indiquer une heure.": ["Choose a day to select a time.", "Elige un día para indicar la hora."],

@@ -35,3 +35,14 @@
 .depth{position:relative;isolation:isolate;overflow:hidden}
 .depth::before{content:"";position:absolute;inset:-30% -9%;z-index:-1;pointer-events:none;background:conic-gradient(from 133deg at 51% 1%,transparent 8deg,#4bb5c83b 24deg,transparent 40deg,#3b86ba35 62deg,transparent 83deg);opacity:.68}
 @media(prefers-reduced-motion:no-preference){html:not([data-ltc-still]) .depth::before{animation:deep-current 14s ease-in-out infinite alternate}@keyframes deep-current{from{transform:translateX(-11%) rotate(-7deg);opacity:.44}to{transform:translateX(9%) rotate(9deg);opacity:.9}}}
+
+.entry{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:1.2rem 0;max-width:31rem}
+.entry button,.entry a{display:flex;align-items:center;justify-content:space-between;gap:.55rem;min-width:0;min-height:64px;padding:.7rem .85rem;border-radius:12px;border:1px solid #fff5;background:linear-gradient(#192738,#0b121d);color:white;box-shadow:inset 0 1px #ffffff26,0 4px 10px #0003;text-align:left;font:650 .94rem/1.2 system-ui;text-decoration:none;cursor:pointer}
+.entry button{justify-content:flex-start;background:linear-gradient(#ffdf68,#ffd12e);color:#111;border-color:#f8d464}
+.entry button>span:first-child{flex:none;display:grid;place-items:center;background:#12171d;color:white;border-radius:50%;width:2rem;height:2rem;font-size:.85rem}
+.entry small{display:block;font:650 .66rem/1.4 system-ui;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem}
+.entry a small{color:#b9cee8}.entry svg{flex:none}
+.entry :is(a,button):focus-visible{outline:3px solid white;outline-offset:3px}
+.entry :is(a,button):active{box-shadow:inset 0 2px 6px #0005}
+.entry [role=alert]{grid-column:1/-1;color:white;background:#101923;padding:.65rem}
+@media(max-width:480px){.entry button,.entry a{padding:.6rem;gap:.4rem;font-size:.875rem}}

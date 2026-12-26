@@ -1,6 +1,7 @@
 import {Copy,LocalNav} from "../../i18n/Language";
 import {existsSync} from "node:fs";
 import {join} from "node:path";
+import FirstListen from "./FirstListen";
 import CurrentDemos from "./CurrentDemos";
 import IdentityGallery from "../../components/IdentityGallery";
 import Link from "next/link";
@@ -31,6 +32,8 @@ export default function SeaKlonePage() {
     (project) => project.owner === "SeaKlone",
   );
 
+  const demo = existsSync(join(process.cwd(), "public/media/studio/studies/seaklone-toi-map-v2.mp3"))
+    ? {id:"toi",title:"TOI",version:"Mise à plat · MAP V2",credits:"SeaKlone · prod. Prymus · réalisation et mise à plat : Tom à la Prod",trackId:"seaklone-toi-map-v2"} : null;
   const records = (["VIDE","FAUX DÉPART","RÉSIDENTS"] as const).map((title,i)=>({
     title,cover:"/media/seaklone/"+["vide-cover.webp","faux-depart.jpg","residents.jpg"][i],
     tracks:tracks.filter(t=>t.ep&&t.release===title).map(t=>t.title)
@@ -42,7 +45,10 @@ export default function SeaKlonePage() {
     <div className={styles.odyssey}>
       <Stage className={styles.cinema+" polar"}>
         <div className={styles.ridge} aria-hidden="true"><div/><div/></div>
-        <div className={styles.identity}><p className="eyebrow">CYCLONE ARCHIVE　/　01</p><h1>SeaKlone<span>.</span></h1><p className={styles.tagline}><Copy text="Dire vrai, même quand la forme tremble."/></p><p className={styles.intro}><Copy text="Du rap français où le piano, les silences et la voix portent des textes sur le manque et les liens qui restent."/></p><Archive items={records} cinematic/></div>
+        <div className={styles.identity}><p className="eyebrow">CYCLONE　/　<Copy text="Rap français"/></p><h1>SeaKlone<span>.</span></h1><p className={styles.tagline}><Copy text="Dire vrai, même quand la forme tremble."/></p><p className={styles.intro}><Copy text="Du rap français où le piano, les silences et la voix portent des textes sur le manque et les liens qui restent."/></p>
+          {demo && <FirstListen trackId={demo.trackId} title={demo.title}/>}
+          <Archive items={records} cinematic/>
+        </div>
         <OfficialClip featured />
         <div className={styles.actions}>
         {listen && <a target="_blank" rel="noopener noreferrer" className="button button--paper" href={listen.href}><Copy text="Écouter"/> {latest?.title}</a>}
@@ -57,9 +63,7 @@ export default function SeaKlonePage() {
       </Stage>
 
       <LocalNav className="sea-index" label="Explorer SeaKlone"><Link href="#discographie"><small><Copy text="01 / LES ŒUVRES"/></small><Copy text="Discographie"/></Link><Link href="/artistes/seaklone/sorties"><small><Copy text="02 / LE CATALOGUE"/></small><Copy text="Toutes les sorties"/></Link><Link href="/artistes/seaklone/booking"><small><Copy text="03 / LA SCÈNE"/></small><Copy text="Concerts"/></Link></LocalNav>
-      {existsSync(join(process.cwd(), "public/media/studio/studies/seaklone-toi-map-v2.mp3")) && (
-        <CurrentDemos demos={[{id:"toi",title:"TOI",version:"Mise à plat · MAP V2",credits:"SeaKlone · prod. Prymus · réalisation et mise à plat : Tom à la Prod",trackId:"seaklone-toi-map-v2"}]}/>
-      )}
+      {demo && <CurrentDemos demos={[demo]}/>}
       <section id="discographie" className={"projects-section content-section content-section--ink "+styles.depth}>
         <SectionHeading
           light
