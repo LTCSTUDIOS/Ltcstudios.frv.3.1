@@ -36,7 +36,11 @@
   }
   :global(body:has(.radio-dock[data-skin="seaklone"] .pocket-strip)) .brief:global(#scene) h2 {
     font-size: 2rem;
-    margin-block: .75rem;
+    margin-block: .5rem;
+  }
+  :global(body:has(.radio-dock[data-skin="seaklone"] .pocket-strip)) .brief:global(#scene) p:not(:global(.eyebrow)) {
+    line-height: 1.35;
+    margin-block: .5rem;
   }
 }
 @media (min-width: 601px) {
