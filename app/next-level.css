@@ -135,3 +135,10 @@ html[data-ltc-still] :is(.universe-signal,.splice:after,.tuning:after){display:n
     #radio-dock-panel[data-expanded=false] { display: none }
   }
 }
+
+/* The SeaKlone scene form has no bottom navigation below the compact player. */
+@media (max-width: 600px) {
+  body:has(#scene) .radio-dock[data-skin="seaklone"]:has(.pocket-strip):not(:has(.pocket-mini:not([hidden]))) {
+    bottom: max(.5rem, env(safe-area-inset-bottom));
+  }
+}
