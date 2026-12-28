@@ -54,6 +54,28 @@ with sync_playwright() as pw:
         p.wait_for_url(origin+"/artistes/seaklone/booking#scene")
         expect(p.locator("#scene [name=artist]")).to_have_value("SeaKlone")
         p.wait_for_timeout(1200)
+        # Measure before focus or Playwright's automatic scroll can move the field.
+        artist=p.locator("#scene select[name=artist]")
+        clearance=artist.evaluate("""field=>{
+          const a=field.getBoundingClientRect()
+          const dock=[...document.querySelectorAll('.radio-dock .pocket-strip,#radio-dock-panel')]
+            .map(node=>node.getBoundingClientRect()).find(r=>r.height && r.width)
+          if (!dock) throw Error("POCKET closed")
+          return Math.max(dock.left-a.right,dock.top-a.bottom,a.left-dock.right,a.top-dock.bottom)
+        }""")
+        print(width,"artist to POCKET gap",clearance,flush=True)
+        if len(sys.argv)>2:
+            p.screenshot(path=Path(sys.argv[2])/f"scene-{width}.jpg")
+        assert clearance>=0 and visible(artist)
+        formation=p.locator("#scene select[name=formation]")
+        assert visible(formation)
+        if mobile:
+            artist.tap()
+            p.keyboard.press("Escape")
+        else:
+            artist.focus()
+            p.keyboard.press("Tab")
+            expect(p.locator("#scene [name=formation]")).to_be_focused()
         assert p.evaluate("song===document.querySelector('#ltc-radio-player audio')&&!song.paused&&!stops.length")
         print(width,"booking + same audio",audio.evaluate("a=>a.currentTime"),flush=True)
         assert not errors,errors

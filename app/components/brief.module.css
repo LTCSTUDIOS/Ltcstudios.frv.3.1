@@ -27,3 +27,26 @@
 
 .form fieldset { display:grid; gap:.75rem; min-width:0; border:1px solid currentColor; padding:1rem }
 .form input,.form select { min-width:0; max-width:100% }
+
+/* SeaKlone live booking only. Keep the first choice clear of the open POCKET. */
+@media (max-width: 600px) {
+  :global(body:has(.radio-dock[data-skin="seaklone"] .pocket-strip)) .brief:global(#scene) {
+    padding-block-start: 1rem;
+    row-gap: 1rem;
+  }
+  :global(body:has(.radio-dock[data-skin="seaklone"] .pocket-strip)) .brief:global(#scene) h2 {
+    font-size: 2rem;
+    margin-block: .75rem;
+  }
+}
+@media (min-width: 601px) {
+  :global(body:has(.radio-dock[data-skin="seaklone"] .pocket-strip)) .brief:global(#scene) {
+    padding-inline-end: calc(330px + max(2rem, env(safe-area-inset-right) + 1rem));
+    column-gap: 2rem;
+  }
+}
+@media (601px <= width < 1100px) {
+  :global(body:has(.radio-dock[data-skin="seaklone"] .pocket-strip)) .brief:global(#scene) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
