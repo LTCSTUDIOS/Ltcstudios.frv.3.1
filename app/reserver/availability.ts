@@ -2,7 +2,7 @@
 
 import { sign } from "node:crypto";
 import { validStudioHours } from "../data/studio";
-import { sessionStart, type LocationId } from "./dates";
+import { intakePaused, studioDay, sessionStart, type LocationId } from "./dates";
 
 export type Availability = "invalid" | "free" | "busy" | "manual" | "unavailable";
 let cachedToken: { value: string; until: number } | undefined;
@@ -25,6 +25,7 @@ async function accessToken(email: string, key: string) {
 }
 
 export async function checkSlot(day: string, time: string, hours: number, location: LocationId): Promise<Availability> {
+  if (intakePaused(studioDay(new Date()))) return "invalid";
   const id = process.env.LTC_GOOGLE_STUDIO_CALENDAR_ID;
   const email = process.env.LTC_GOOGLE_SERVICE_EMAIL;
   const key = process.env.LTC_GOOGLE_PRIVATE_KEY;
