@@ -68,7 +68,21 @@ export function minimumHoursAt(location:LocationId,day:string){return location==
 export const residency = {first: "2026-12-14", last: "2026-12-18"};
 export const startTimes = Array.from({length:24}, (_, hour)=>String(hour).padStart(2,"0")+":00");
 
+// Paris civil dates, exclusive ends. Intake closes even for later sessions.
+export const studioBreak = {
+  from: "2026-12-29", reopen: "2027-03-09",
+  blockedFrom: "2027-05-01", resume: "2027-06-01",
+} as const;
+export function intakePaused(today:string) {
+  return today>=studioBreak.from && today<studioBreak.reopen;
+}
+function blocked(first:string,last:string) {
+  return (first<studioBreak.reopen && last>=studioBreak.from) ||
+    (first<studioBreak.resume && last>=studioBreak.blockedFrom);
+}
+
 export function dayOpen(location: LocationId, day: string) {
+  if (blocked(day,day)) return false;
   const away = day >= residency.first && day <= residency.last;
   return Object.hasOwn(locations,location) && (location === "hq" ? !away : true);
 }
@@ -81,6 +95,6 @@ export function sessionStart(location: LocationId, day: string, time: string, ho
   if (!Number.isFinite(last.getTime())) return;
   const endDay = studioDay(last);
   if (location!=="hq" && endDay!==day) return;
-  if (!dayOpen(location,endDay) || (location==="hq" && day < residency.first && endDay >= residency.first)) return;
+  if (blocked(day,endDay) || !dayOpen(location,endDay) || (location==="hq" && day < residency.first && endDay >= residency.first)) return;
   return start;
 }

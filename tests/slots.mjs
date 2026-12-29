@@ -20,3 +20,21 @@ test("Résidence, limites incluses et nuits",()=>{
 test("Heure inexistante ou ambiguë",()=>{
   for(const d of ["2027-03-28","2027-10-31"]) assert.ok(!slot("hq",d,"02:00",2));
 });
+
+import {intakePaused,studioDay,dayOpen} from "../app/reserver/dates.ts";
+test("Studio intake follows Paris midnight, independently of requested day",()=>{
+  assert.equal(intakePaused(studioDay(new Date("2027-03-08T22:59:59Z"))),true);
+  assert.equal(intakePaused(studioDay(new Date("2027-03-08T23:00:00Z"))),false);
+  assert.equal(intakePaused("2027-05-10"),false);
+});
+test("Studio break, May and overnight boundaries",()=>{
+  for(const location of ["hq","madrid","other"]){
+    for(const d of ["03-08",...Array.from({length:31},(_,i)=>"05-"+String(i+1).padStart(2,"0"))]){
+      assert.equal(dayOpen(location,"2027-"+d),false);
+      assert.equal(slot(location,"2027-"+d,"14:00",4),undefined);
+    }
+    for(const d of ["03-09","04-30","06-01"])assert.ok(slot(location,"2027-"+d,"14:00",4));
+  }
+  assert.ok(slot("hq","2027-04-30","22:00",2));
+  assert.equal(slot("hq","2027-04-30","23:00",2),undefined);
+});
