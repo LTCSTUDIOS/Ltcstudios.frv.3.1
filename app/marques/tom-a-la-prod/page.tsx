@@ -1,3 +1,4 @@
+import {StudioAction} from "../../reserver/StudioAction";
 import {Copy,LocalNav} from "../../i18n/Language";
 import {existsSync} from "node:fs";
 import {join} from "node:path";
@@ -33,7 +34,7 @@ export default function TomALaProdPage() {
         <div className="console-body">
           <div><p className="console-kicker">[ SIGNAL / HUMAN ]</p><h1 id="studio-console-title">Tom à la<br/>Prod<span className="console-cursor">_</span></h1>
           <p><Copy text="L’ingé son préféré de ton ingé son préféré."/></p>
-          <p><Copy text="REC / MIX / MASTER — Du premier souffle au master final."/></p><Link className="button button--ink" href="/ingenieurs-son/tom-a-la-prod/reserver"><Copy text="Réserver une session →"/></Link></div>
+          <p><Copy text="REC / MIX / MASTER — Du premier souffle au master final."/></p><Link className="button button--ink" href="/ingenieurs-son/tom-a-la-prod/reserver"><StudioAction label="Réserver une session →"/></Link></div>
           <div id="mise-a-plat">
             {existsSync(join(process.cwd(),"public/media/studio/studies/seaklone-toi-map-v2.mp3"))&&<StudyAudio trackId="seaklone-toi-map-v2" title="SeaKlone — TOI, mise à plat V2"/>}
             <ControlRoom/>
@@ -47,7 +48,7 @@ export default function TomALaProdPage() {
         </LocalNav>
       </Stage>
 
-      <section className="studio-quick-actions content-section" aria-label="Réservations rapides"><Link href="/ingenieurs-son/tom-a-la-prod/reserver#calendrier"><small>01 / RECORD</small><strong>2 h de studio</strong><span>80 € · Demander un créneau →</span></Link><Link href="/ingenieurs-son/tom-a-la-prod/reserver#mixage"><small>02 / MIX</small><strong>Mixage à distance</strong><span>100 € · Voir le forfait →</span></Link><Link href="/ingenieurs-son/tom-a-la-prod/reserver#mastering"><small>03 / MASTER</small><strong>Mastering stéréo</strong><span>40 € · Demander un master →</span></Link></section>
+      <section className="studio-quick-actions content-section" aria-label="Réservations rapides"><Link href="/ingenieurs-son/tom-a-la-prod/reserver#calendrier"><small>01 / RECORD</small><strong>2 h de studio</strong><span>80 € · <StudioAction label="Demander un créneau →"/></span></Link><Link href="/ingenieurs-son/tom-a-la-prod/reserver#mixage"><small>02 / MIX</small><strong>Mixage à distance</strong><span>100 € · Voir le forfait →</span></Link><Link href="/ingenieurs-son/tom-a-la-prod/reserver#mastering"><small>03 / MASTER</small><strong>Mastering stéréo</strong><span>40 € · Demander un master →</span></Link></section>
       <section id="session-mobile" className={"content-section studio-mobile-info "+inventoryStyles.dense}>
         <p className="eyebrow">MOBILE / RECORD</p><h2>Studio mobile.</h2><p>Votre studio, partout dans le monde. À domicile, en studio partenaire ou en résidence artistique : enregistrement et production sur place, selon les conditions techniques. Chaque déplacement fait l’objet d’un devis personnalisé et d’une confirmation préalable.</p>
         <div className="brand-grid"><article className="brand-card"><p className="eyebrow">FIELD / COMPACT</p><h3>Studio nomade.</h3><p>Antelope Zen Go Synergy Core, microphones adaptés aux voix, monitoring et traitement en temps réel selon la configuration. Un espace de création transportable pour enregistrer sans interrompre l’inspiration.</p></article><article className="brand-card"><p className="eyebrow">RESIDENCY / EXTENDED</p><h3>Résidence longue durée.</h3><p>Pour les projets plus ambitieux, le parc mobile peut intégrer le RØDE NT2-A ou l’Antelope Edge Duo, selon les besoins et les conditions du lieu. Captation, direction, production et suivi du projet sur plusieurs jours ou semaines.</p></article><article className="brand-card"><p className="eyebrow">RESIDENCY / FULL RACK</p><h3>Le studio en déplacement.</h3><p>Pour les résidences longue durée, une configuration sur mesure peut inclure la Discrete 8 Pro, le rack Midas Legend L10 et ses modules série 500 ainsi que le TL Audio FAT-2. Déploiement selon le lieu, le transport et les besoins du projet, sur devis.</p></article></div>
