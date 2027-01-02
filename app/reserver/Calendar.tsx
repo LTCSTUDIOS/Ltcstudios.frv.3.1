@@ -1,6 +1,7 @@
 "use client";
 import {useLanguage} from "../i18n/Language";
 import {useState, useRef, type FormEvent} from "react";
+import {useReopening} from "./StudioAction";
 import {checkSlot} from "./availability";
 import {site} from "../data/site";
 import {minimumStudioHours, studioPrice, studioRate, validStudioHours} from "../data/studio";
@@ -11,10 +12,7 @@ const displayFor = (locale: string) => new Intl.DateTimeFormat(locale,{weekday:"
 
 export function Reopening(){
   const {locale}=useLanguage();
-  const date=new Intl.DateTimeFormat(locale,{dateStyle:"long",timeZone:studioZone})
-    .format(new Date(studioBreak.reopen+"T12:00:00Z"));
-  const prefix={fr:"Réouverture prévue le",en:"Scheduled to reopen on",es:"Reapertura prevista para el"};
-  return <span lang={locale}>{prefix[locale]} {date}</span>;
+  return <span lang={locale}>{useReopening()}</span>;
 }
 
 export default function Calendar({today,now}: {today:string;now:number}) {

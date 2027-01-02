@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import {StudioAction} from "../reserver/StudioAction";
 import Link from "next/link";
 import { site } from "../data/site";
 import styles from "./brief.module.css";
@@ -59,7 +60,7 @@ export default function ProjectBrief({ brand, reservation = false }: { brand: ke
           <label>{brief.field}<textarea required name="project" rows={4} maxLength={1200} placeholder={brief.hint}
             onInput={e => e.currentTarget.setCustomValidity("")} /></label>
           <label>{brief.link} (facultatif)<input type="url" name="listen" maxLength={500} placeholder="https://" /></label>
-          {isRecording && <Link href="/ingenieurs-son/tom-a-la-prod/reserver#calendrier">Choisir un créneau et demander une session REC →</Link>}
+          {isRecording && <Link href="/ingenieurs-son/tom-a-la-prod/reserver#calendrier"><StudioAction label="Choisir un créneau et demander une session REC →"/></Link>}
           {reservation && <label>Email de réponse<input required name="contact" type="email" autoComplete="email" maxLength={180}/></label>}
           <label>Échéance (facultatif)<input name="deadline" maxLength={100} placeholder="Par exemple, avant ma session de décembre" /></label>
           <button type="submit" className="button button--ink">Relire mon message</button>

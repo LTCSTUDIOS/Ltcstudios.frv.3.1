@@ -1,3 +1,4 @@
+import {useStudioAction} from "../reserver/StudioAction";
 import {useState} from "react";
 import {site} from "../data/site";
 import Link from "next/link";
@@ -31,6 +32,7 @@ function CopyKit({name, text}: {name: string; text: string}) {
 
 export default function Kits() {
   const {t, locale} = useLanguage();
+  const studio=useStudioAction();
   const kits = [
     {
       name: "SeaKlone", role: t("Presse & scène"),
@@ -44,9 +46,9 @@ export default function Kits() {
     {
       name: "Tom à la Prod", role: t("Sessions & postproduction"),
       image: "/media/residences/madrid/portraits/micro.webp", profile: "/ingenieurs-son/tom-a-la-prod",
-      detail: t("Au QG") + " · " + studioRate + " €/h · " + minimumStudioHours + " h min. " + t("Studio mobile sur devis."),
+      detail: t("Au QG") + " · " + studioRate + " €/h · " + minimumStudioHours + " h min. " + t("Studio mobile sur devis.") + (studio.notice ? " · "+studio.notice : ""),
       links: [
-        [t("Demander une session"), "/reserver#calendrier"],
+        [studio.open?t("Demander une session"):studio.view, "/reserver#calendrier"],
         [t("Mixage"), "/reserver#mixage"], ["Mastering", "/reserver#mastering"],
       ],
     },
